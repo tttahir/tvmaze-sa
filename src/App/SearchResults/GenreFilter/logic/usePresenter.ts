@@ -1,13 +1,19 @@
-import type { GenreFilterProps } from "../types";
+import { selectGenres, selectSelectedGenre } from "App/store/selectors";
+import { useSearchStore } from "App/store/useSearchStore";
+import { changeGenre } from "./tasks/changeGenre";
 
-export function usePresenter(props: GenreFilterProps) {
+export function usePresenter() {
+  const genres = useSearchStore(selectGenres);
+  const selectedGenre = useSearchStore(selectSelectedGenre);
+
   return {
-    genres: props.genres.map((genre) => ({
+    genres: genres.map((genre) => ({
       name: genre,
-      isSelected: genre === props.selectedGenre,
-      handleClick: () => props.onGenreChange(genre),
+      isSelected: genre === selectedGenre,
+      handleClick: () => changeGenre(genre),
     })),
-    isResetSelected: props.selectedGenre === null,
-    handleReset: () => props.onGenreChange(null),
+    isVisible: genres.length > 0,
+    isResetSelected: selectedGenre === null,
+    handleReset: () => changeGenre(null),
   };
 }

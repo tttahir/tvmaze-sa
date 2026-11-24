@@ -1,11 +1,18 @@
 import { Button } from "uikit/Button/Button";
-import type { PaginationProps } from "./types";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./Pagination.module.css";
 
-export function Pagination(props: PaginationProps) {
-  const { pages, isFirstPage, isLastPage, handlePreviousPage, handleNextPage } =
-    usePresenter(props);
+export function Pagination() {
+  const {
+    pages,
+    isVisible,
+    isFirstPage,
+    isLastPage,
+    handlePreviousPage,
+    handleNextPage,
+  } = usePresenter();
+
+  if (!isVisible) return null;
 
   return (
     <nav className={styles.pagination} aria-label="Страницы результатов поиска">

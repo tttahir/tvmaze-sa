@@ -1,6 +1,16 @@
-export async function searchShows(showName: string): Promise<unknown> {
+import type { Show } from "@tvmaze-sa/types/shows";
+import { TvMazeApiError } from "./TvMazeApiError.ts";
+
+interface ShowSearchResult {
+  score: number;
+  show: Show;
+}
+
+export async function searchTvMazeShows(
+  showName?: string,
+): Promise<ShowSearchResult[]> {
   const url = new URL("/search/shows", process.env.TVMAZE_API_URL);
-  url.searchParams.set("q", showName);
+  if (showName !== undefined) url.searchParams.set("q", showName);
 
   const response = await fetch(url, {
     headers: { Accept: "application/json" },
@@ -8,8 +18,9 @@ export async function searchShows(showName: string): Promise<unknown> {
   });
 
   if (!response.ok) {
-    throw new Error(`TVmaze returned status ${response.status}`);
+    const error = (await response.json()) as { message: string };
+    throw new TvMazeApiError(response.status, error.message);
   }
 
-  return response.json();
+  return (await response.json()) as ShowSearchResult[];
 }

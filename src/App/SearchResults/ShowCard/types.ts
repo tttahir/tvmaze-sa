@@ -1,4 +1,4 @@
-import type { Show } from "api/tvMaze/tvMaze.types";
+import type { Show } from "@tvmaze-sa/types/shows";
 
 export interface ShowCardProps {
   show: Show;

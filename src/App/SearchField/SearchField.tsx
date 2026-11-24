@@ -1,13 +1,12 @@
 import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
 import { Button } from "uikit/Button/Button";
 import { Input } from "uikit/Input/Input";
-import type { SearchFieldProps } from "./types";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./SearchField.module.css";
 
-export function SearchField(props: SearchFieldProps) {
+export function SearchField() {
   const { query, hasQuery, inputRef, handleQueryChange, handleClearQuery } =
-    usePresenter(props);
+    usePresenter();
 
   return (
     <div role="search">

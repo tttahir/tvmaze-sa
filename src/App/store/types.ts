@@ -1,21 +1,27 @@
-import type { Show } from "api/tvMaze/tvMaze.types";
+import type {
+  Show,
+  SearchShowsError,
+  SearchShowsParams,
+  SearchShowsResponse,
+} from "@tvmaze-sa/types/shows";
 
 export interface SearchState {
-  query: string;
   searchQuery: string;
   shows: Show[];
+  genres: string[];
   currentPage: number;
+  pageSize: number;
+  totalShows: number;
+  totalPages: number;
   selectedGenre: string | null;
+  error: SearchShowsError | null;
   isLoading: boolean;
   hasError: boolean;
   hasSearched: boolean;
 }
 
 export interface SearchStore extends SearchState {
-  setQuery: (query: string) => void;
-  startSearch: (searchQuery: string) => void;
-  setCurrentPage: (page: number) => void;
-  setSelectedGenre: (genre: string | null) => void;
-  completeSearch: (shows: Show[]) => void;
-  failSearch: () => void;
+  startSearch: (params: SearchShowsParams) => void;
+  completeSearch: (result: SearchShowsResponse) => void;
+  failSearch: (error?: SearchShowsError) => void;
 }

@@ -1,56 +1,36 @@
 import {
   selectShows,
-  selectCurrentPage,
-  selectSelectedGenre,
+  selectTotalShows,
   selectIsLoading,
   selectHasError,
+  selectError,
   selectHasSearched,
-  selectSetCurrentPage,
-  selectSetSelectedGenre,
 } from "App/store/selectors";
 import { useSearchStore } from "App/store/useSearchStore";
-import type { SearchResultsProps } from "../types";
+import { errorMessages } from "./errorMessages";
 
-const SHOWS_PER_PAGE = 3;
-
-export function usePresenter(_props: SearchResultsProps) {
+export function usePresenter() {
   const shows = useSearchStore(selectShows);
-  const currentPage = useSearchStore(selectCurrentPage);
-  const selectedGenre = useSearchStore(selectSelectedGenre);
+  const totalShows = useSearchStore(selectTotalShows);
   const isLoading = useSearchStore(selectIsLoading);
   const hasError = useSearchStore(selectHasError);
+  const error = useSearchStore(selectError);
   const hasSearched = useSearchStore(selectHasSearched);
-  const handlePageChange = useSearchStore(selectSetCurrentPage);
-  const handleGenreChange = useSearchStore(selectSetSelectedGenre);
-  const genres = Array.from(new Set(shows.flatMap((show) => show.genres))).sort(
-    (left, right) => left.localeCompare(right),
-  );
-  const filteredShows =
-    selectedGenre === null
-      ? shows
-      : shows.filter((show) => show.genres.includes(selectedGenre));
-  const startIndex = (currentPage - 1) * SHOWS_PER_PAGE;
   let statusMessage = "";
 
   if (isLoading) {
     statusMessage = "Ищем шоу…";
-  } else if (hasSearched) {
+  } else if (hasSearched && !hasError) {
     statusMessage =
-      shows.length === 0
+      totalShows === 0
         ? "Ничего не найдено. Попробуйте другое название."
-        : `Найдено шоу: ${filteredShows.length}`;
+        : `Найдено шоу: ${totalShows}`;
   }
 
   return {
     isLoading,
-    hasError,
-    currentPage,
-    selectedGenre,
-    handlePageChange,
-    handleGenreChange,
-    genres,
+    errorMessage: error ? errorMessages[error] : "",
     statusMessage,
-    visibleShows: filteredShows.slice(startIndex, startIndex + SHOWS_PER_PAGE),
-    totalPages: Math.ceil(filteredShows.length / SHOWS_PER_PAGE),
+    shows,
   };
 }

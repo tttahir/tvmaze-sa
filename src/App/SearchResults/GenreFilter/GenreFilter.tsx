@@ -1,10 +1,11 @@
 import { Button } from "uikit/Button/Button";
-import type { GenreFilterProps } from "./types";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./GenreFilter.module.css";
 
-export function GenreFilter(props: GenreFilterProps) {
-  const { genres, isResetSelected, handleReset } = usePresenter(props);
+export function GenreFilter() {
+  const { genres, isVisible, isResetSelected, handleReset } = usePresenter();
+
+  if (!isVisible) return null;
 
   return (
     <div className={styles.filter} role="group" aria-label="Фильтр по жанру">

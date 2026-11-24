@@ -1,0 +1,21 @@
+{
+  "name": "@tvmaze-sa/types",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    "./shows": {
+      "types": "./dist/shows.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsc --build --watch",
+    "build": "tsc --build"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}

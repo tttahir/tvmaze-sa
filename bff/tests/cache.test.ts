@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { createServers } from "./fixtures/createServers.ts";
+
+test("reuses a search for different pages and genres for exactly five minutes", async (context) => {
+  const server = await createServers(context);
+  let now = 1_700_000_000_000;
+  context.mock.method(Date, "now", () => now);
+
+  await server.search("q=%20CaChE-TTL%20");
+  now += 5 * 60 * 1000 - 1;
+  await server.search("q=cache-ttl&page=2");
+  await server.search("q=cache-ttl&genre=Drama");
+  assert.equal(server.requests.length, 1);
+
+  now += 1;
+  await server.search("q=cache-ttl");
+  assert.equal(server.requests.length, 2);
+});
+
+test("keeps different searches separate", async (context) => {
+  const server = await createServers(context);
+  await server.search("q=first-query");
+  await server.search("q=second-query");
+  assert.equal(server.requests.length, 2);
+});
+
+test("caches empty results", async (context) => {
+  const server = await createServers(context);
+  server.clearResults();
+  const result = await server.search("q=no-shows");
+  await server.search("q=no-shows");
+
+  assert.deepEqual(result.items, []);
+  assert.deepEqual(result.genres, []);
+  assert.equal(result.pagination.totalElements, 0);
+  assert.equal(result.pagination.totalPages, 0);
+  assert.equal(result.pagination.page, 1);
+  assert.equal(server.requests.length, 1);
+});
+
+test("does not cache failures and retries TVmaze on the next request", async (context) => {
+  const server = await createServers(context);
+  server.setStatus(503);
+  const response = await server.request("?q=retry");
+  assert.equal(response.status, 502);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/plain\b/);
+  assert.equal(await response.text(), "TVMAZE_UNAVAILABLE");
+
+  server.setStatus(200);
+  const result = await server.search("q=retry");
+  assert.equal(result.pagination.totalElements, 7);
+  assert.equal(server.requests.length, 2);
+});

@@ -5,21 +5,38 @@ import type { SearchStore } from "./types";
 export const useSearchStore = create<SearchStore>()((set) => ({
   ...initialState,
 
-  setQuery: (query) => set({ query }),
-  startSearch: (searchQuery) =>
+  startSearch: ({ q = "", page = 1, genre }) =>
     set((state) => ({
-      ...initialState,
-      query: state.query,
-      searchQuery,
-      isLoading: Boolean(searchQuery),
+      ...(q === state.searchQuery ? {} : initialState),
+      searchQuery: q,
+      currentPage: page,
+      selectedGenre: genre ?? null,
+      isLoading: Boolean(q),
+      hasError: false,
+      error: null,
     })),
-  setCurrentPage: (currentPage) => set({ currentPage }),
-  setSelectedGenre: (selectedGenre) =>
-    set((state) =>
-      selectedGenre === state.selectedGenre
-        ? state
-        : { selectedGenre, currentPage: 1 },
-    ),
-  completeSearch: (shows) => set({ shows, hasSearched: true, isLoading: false }),
-  failSearch: () => set({ hasError: true, isLoading: false }),
+  completeSearch: ({ items, genres, pagination }) =>
+    set({
+      shows: items,
+      genres,
+      currentPage: pagination.page,
+      pageSize: pagination.size,
+      totalShows: pagination.totalElements,
+      totalPages: pagination.totalPages,
+      error: null,
+      hasSearched: true,
+      isLoading: false,
+      hasError: false,
+    }),
+  failSearch: (error = "TVMAZE_UNAVAILABLE") =>
+    set({
+      error,
+      shows: [],
+      genres: [],
+      currentPage: 1,
+      totalShows: 0,
+      totalPages: 0,
+      hasError: true,
+      isLoading: false,
+    }),
 }));

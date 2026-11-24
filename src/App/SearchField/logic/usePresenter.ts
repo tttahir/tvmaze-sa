@@ -1,9 +1,8 @@
 import { useRef, useState } from "react";
 import type { ChangeEvent } from "react";
-import type { SearchFieldProps } from "../types";
 import { useSearch } from "./useSearch";
 
-export function usePresenter(_props: SearchFieldProps) {
+export function usePresenter() {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const { search, flushSearch } = useSearch();

@@ -6,14 +6,20 @@ export function usePresenter() {
   const genres = useSearchStore(selectGenres);
   const selectedGenre = useSearchStore(selectSelectedGenre);
 
+  function handleValueChange(values: string[]) {
+    return changeGenre(values[0] ?? null);
+  }
+
+  function handleReset() {
+    return changeGenre(null);
+  }
+
   return {
-    genres: genres.map((genre) => ({
-      name: genre,
-      isSelected: genre === selectedGenre,
-      handleClick: () => changeGenre(genre),
-    })),
+    genres,
     isVisible: genres.length > 0,
-    isResetSelected: selectedGenre === null,
-    handleReset: () => changeGenre(null),
+    hasSelectedGenre: selectedGenre !== null,
+    selectedValues: selectedGenre === null ? [] : [selectedGenre],
+    handleValueChange,
+    handleReset,
   };
 }

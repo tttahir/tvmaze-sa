@@ -16,7 +16,6 @@ export interface SearchState {
   selectedGenre: string | null;
   error: SearchShowsError | null;
   isLoading: boolean;
-  hasError: boolean;
   hasSearched: boolean;
 }
 

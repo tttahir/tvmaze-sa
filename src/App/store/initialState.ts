@@ -11,6 +11,5 @@ export const initialState: SearchState = {
   totalPages: 0,
   selectedGenre: null,
   isLoading: false,
-  hasError: false,
   hasSearched: false,
 };

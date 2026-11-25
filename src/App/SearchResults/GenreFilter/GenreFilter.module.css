@@ -1,19 +1,26 @@
 .filter {
-  display: flex;
+  min-width: 0;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
 }
 
 .chip {
   border-radius: var(--radius-xl);
 }
 
-.chip[aria-pressed="true"] {
+.filter .resetButton {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
   border-color: var(--accent);
-  background: var(--accent-subtle);
-  color: var(--accent);
+  border-radius: var(--radius-xl);
+  background: var(--accent);
+  color: var(--bg-primary);
 }
 
-.chip[aria-pressed="true"]:hover {
-  background: var(--accent-subtle);
+.filter .resetButton:hover:not([data-disabled]) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
 }

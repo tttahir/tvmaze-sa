@@ -12,7 +12,6 @@ export const useSearchStore = create<SearchStore>()((set) => ({
       currentPage: page,
       selectedGenre: genre ?? null,
       isLoading: Boolean(q),
-      hasError: false,
       error: null,
     })),
   completeSearch: ({ items, genres, pagination }) =>
@@ -26,7 +25,6 @@ export const useSearchStore = create<SearchStore>()((set) => ({
       error: null,
       hasSearched: true,
       isLoading: false,
-      hasError: false,
     }),
   failSearch: (error = "TVMAZE_UNAVAILABLE") =>
     set({
@@ -36,7 +34,6 @@ export const useSearchStore = create<SearchStore>()((set) => ({
       currentPage: 1,
       totalShows: 0,
       totalPages: 0,
-      hasError: true,
       isLoading: false,
     }),
 }));

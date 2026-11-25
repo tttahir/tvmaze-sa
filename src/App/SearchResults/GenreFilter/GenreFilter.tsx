@@ -1,33 +1,50 @@
+import { XIcon } from "@phosphor-icons/react";
 import { Button } from "uikit/Button/Button";
+import { Toggle } from "uikit/Toggle/Toggle";
+import { ToggleGroup } from "uikit/ToggleGroup/ToggleGroup";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./GenreFilter.module.css";
 
 export function GenreFilter() {
-  const { genres, isVisible, isResetSelected, handleReset } = usePresenter();
+  const {
+    genres,
+    isVisible,
+    hasSelectedGenre,
+    selectedValues,
+    handleValueChange,
+    handleReset,
+  } = usePresenter();
 
   if (!isVisible) return null;
 
   return (
-    <div className={styles.filter} role="group" aria-label="Фильтр по жанру">
-      <Button
-        className={styles.chip}
-        aria-pressed={isResetSelected}
-        aria-controls="search-results"
-        onClick={handleReset}
-      >
-        Все жанры
-      </Button>
-      {genres.map((genre) => (
+    <ToggleGroup
+      className={styles.filter}
+      aria-label="Фильтр по жанру"
+      multiple={false}
+      value={selectedValues}
+      onValueChange={handleValueChange}
+    >
+      {hasSelectedGenre && (
         <Button
-          key={genre.name}
-          className={styles.chip}
-          aria-pressed={genre.isSelected}
+          className={styles.resetButton}
+          aria-label="Сбросить фильтр по жанру"
           aria-controls="search-results"
-          onClick={genre.handleClick}
+          onClick={handleReset}
         >
-          {genre.name}
+          <XIcon size={20} aria-hidden="true" />
         </Button>
+      )}
+      {genres.map((genre) => (
+        <Toggle
+          key={genre}
+          value={genre}
+          className={styles.chip}
+          aria-controls="search-results"
+        >
+          {genre}
+        </Toggle>
       ))}
-    </div>
+    </ToggleGroup>
   );
 }

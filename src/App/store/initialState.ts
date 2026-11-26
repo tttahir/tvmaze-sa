@@ -2,14 +2,14 @@ import type { SearchState } from "./types";
 
 export const initialState: SearchState = {
   error: null,
-  searchQuery: "",
-  shows: [],
+  query: "",
+  items: [],
   genres: [],
-  currentPage: 1,
-  pageSize: 3,
-  totalShows: 0,
+  page: 1,
+  size: 3,
+  totalElements: 0,
   totalPages: 0,
-  selectedGenre: null,
+  genre: null,
   isLoading: false,
   hasSearched: false,
 };

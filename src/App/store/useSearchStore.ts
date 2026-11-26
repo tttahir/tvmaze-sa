@@ -1,39 +1,24 @@
 import { create } from "zustand";
 import { initialState } from "./initialState";
-import type { SearchStore } from "./types";
+import type { SearchState } from "./types";
 
-export const useSearchStore = create<SearchStore>()((set) => ({
+export const useSearchStore = create<SearchState>()(() => ({
   ...initialState,
-
-  startSearch: ({ q = "", page = 1, genre }) =>
-    set((state) => ({
-      ...(q === state.searchQuery ? {} : initialState),
-      searchQuery: q,
-      currentPage: page,
-      selectedGenre: genre ?? null,
-      isLoading: Boolean(q),
-      error: null,
-    })),
-  completeSearch: ({ items, genres, pagination }) =>
-    set({
-      shows: items,
-      genres,
-      currentPage: pagination.page,
-      pageSize: pagination.size,
-      totalShows: pagination.totalElements,
-      totalPages: pagination.totalPages,
-      error: null,
-      hasSearched: true,
-      isLoading: false,
-    }),
-  failSearch: (error = "TVMAZE_UNAVAILABLE") =>
-    set({
-      error,
-      shows: [],
-      genres: [],
-      currentPage: 1,
-      totalShows: 0,
-      totalPages: 0,
-      isLoading: false,
-    }),
 }));
+
+export const useSearchStoreShows = () => useSearchStore((state) => state.items);
+export const useSearchStoreGenres = () =>
+  useSearchStore((state) => state.genres);
+export const useSearchStoreTotalShows = () =>
+  useSearchStore((state) => state.totalElements);
+export const useSearchStoreTotalPages = () =>
+  useSearchStore((state) => state.totalPages);
+export const useSearchStoreCurrentPage = () =>
+  useSearchStore((state) => state.page);
+export const useSearchStoreSelectedGenre = () =>
+  useSearchStore((state) => state.genre);
+export const useSearchStoreIsLoading = () =>
+  useSearchStore((state) => state.isLoading);
+export const useSearchStoreError = () => useSearchStore((state) => state.error);
+export const useSearchStoreHasSearched = () =>
+  useSearchStore((state) => state.hasSearched);

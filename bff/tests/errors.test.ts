@@ -19,9 +19,9 @@ test("lets TVmaze reject a missing query and returns a frontend error code", asy
 test("does not reject empty, whitespace or repeated queries in BFF", async (context) => {
   const server = await createServers(context);
 
-  await server.search("q=");
-  await server.search("q=%20");
-  await server.search("q=a&q=b");
+  await server.search("query=");
+  await server.search("query=%20");
+  await server.search("query=a&query=b");
 
   assert.equal(server.requests.length, 2);
   assert.equal(server.requests[0].searchParams.get("q"), "");
@@ -32,8 +32,8 @@ test("cached empty and literal undefined queries do not hide a missing query", a
   const server = await createServers(context);
   server.clearResults();
 
-  await server.search("q=");
-  await server.search("q=undefined");
+  await server.search("query=");
+  await server.search("query=undefined");
   const requestsBeforeMissingQuery = server.requests.length;
   const response = await server.request("");
 

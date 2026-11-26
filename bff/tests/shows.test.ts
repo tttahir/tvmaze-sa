@@ -4,7 +4,7 @@ import { createServers } from "./fixtures/createServers.ts";
 
 test("paginates search results and returns genres from the entire search", async (context) => {
   const server = await createServers(context);
-  const first = await server.search("q=pages");
+  const first = await server.search("query=pages");
 
   assert.deepEqual(Object.keys(first).sort(), [
     "genres",
@@ -23,7 +23,7 @@ test("paginates search results and returns genres from the entire search", async
     totalPages: 3,
   });
 
-  const last = await server.search("q=pages&page=3");
+  const last = await server.search("query=pages&page=3");
   assert.deepEqual(
     last.items.map(({ id }) => id),
     [7],
@@ -36,7 +36,7 @@ test("paginates search results and returns genres from the entire search", async
 
 test("filters before pagination and preserves all available genres", async (context) => {
   const server = await createServers(context);
-  const result = await server.search("q=genres&genre=Drama&page=2&pageSize=2");
+  const result = await server.search("query=genres&genre=Drama&page=2&size=2");
 
   assert.deepEqual(
     result.items.map(({ id }) => id),
@@ -51,19 +51,19 @@ test("filters before pagination and preserves all available genres", async (cont
   });
   assert.equal(server.requests[0].searchParams.has("genre"), false);
   assert.equal(server.requests[0].searchParams.has("page"), false);
-  assert.equal(server.requests[0].searchParams.has("pageSize"), false);
+  assert.equal(server.requests[0].searchParams.has("size"), false);
 });
 
 test("clamps pages beyond the results and handles unmatched genres", async (context) => {
   const server = await createServers(context);
-  const last = await server.search("q=boundaries&page=999");
+  const last = await server.search("query=boundaries&page=999");
   assert.equal(last.pagination.page, 3);
   assert.deepEqual(
     last.items.map(({ id }) => id),
     [7],
   );
 
-  const empty = await server.search("q=boundaries&genre=Unknown&page=2");
+  const empty = await server.search("query=boundaries&genre=Unknown&page=2");
   assert.deepEqual(empty.items, []);
   assert.equal(empty.pagination.totalElements, 0);
   assert.equal(empty.pagination.totalPages, 0);
@@ -73,16 +73,16 @@ test("clamps pages beyond the results and handles unmatched genres", async (cont
 test("rejects invalid pagination and genre before contacting TVmaze", async (context) => {
   const server = await createServers(context);
   const queries = [
-    "?q=a&page=0",
-    "?q=a&page=-1",
-    "?q=a&page=1.5",
-    "?q=a&page=abc",
-    "?q=a&page=9007199254740992",
-    "?q=a&page=1&page=2",
-    "?q=a&pageSize=0",
-    "?q=a&pageSize=101",
-    "?q=a&genre=",
-    "?q=a&genre=Drama&genre=Comedy",
+    "?query=a&page=0",
+    "?query=a&page=-1",
+    "?query=a&page=1.5",
+    "?query=a&page=abc",
+    "?query=a&page=9007199254740992",
+    "?query=a&page=1&page=2",
+    "?query=a&size=0",
+    "?query=a&size=101",
+    "?query=a&genre=",
+    "?query=a&genre=Drama&genre=Comedy",
   ];
 
   for (const query of queries) {

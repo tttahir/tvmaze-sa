@@ -1,10 +1,10 @@
 import { useSearchStore } from "App/store/useSearchStore";
 import { loadShows } from "App/tasks/loadShows";
 
-export async function changeGenre(genre: string | null) {
-  const { searchQuery, selectedGenre, error } = useSearchStore.getState();
+export async function changeGenre(newGenre: string | null) {
+  const { query, genre, error } = useSearchStore.getState();
 
-  if (!searchQuery || (genre === selectedGenre && error === null)) return;
+  if (!query || (newGenre === genre && error === null)) return;
 
-  await loadShows({ q: searchQuery, page: 1, genre: genre ?? undefined });
+  await loadShows({ query, page: 1, genre: newGenre ?? undefined });
 }

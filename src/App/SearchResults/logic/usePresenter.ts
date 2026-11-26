@@ -1,19 +1,18 @@
 import {
-  selectShows,
-  selectTotalShows,
-  selectIsLoading,
-  selectError,
-  selectHasSearched,
-} from "App/store/selectors";
-import { useSearchStore } from "App/store/useSearchStore";
+  useSearchStoreShows,
+  useSearchStoreTotalShows,
+  useSearchStoreIsLoading,
+  useSearchStoreError,
+  useSearchStoreHasSearched,
+} from "App/store/useSearchStore";
 import { errorMessages } from "./errorMessages";
 
 export function usePresenter() {
-  const shows = useSearchStore(selectShows);
-  const totalShows = useSearchStore(selectTotalShows);
-  const isLoading = useSearchStore(selectIsLoading);
-  const error = useSearchStore(selectError);
-  const hasSearched = useSearchStore(selectHasSearched);
+  const shows = useSearchStoreShows();
+  const totalShows = useSearchStoreTotalShows();
+  const isLoading = useSearchStoreIsLoading();
+  const error = useSearchStoreError();
+  const hasSearched = useSearchStoreHasSearched();
   let statusMessage = "";
 
   if (isLoading) {

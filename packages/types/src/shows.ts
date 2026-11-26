@@ -51,9 +51,9 @@ export interface Show {
 }
 
 export interface SearchShowsParams {
-  q?: string;
+  query?: string;
   page?: number;
-  pageSize?: number;
+  size?: number;
   genre?: string;
 }
 

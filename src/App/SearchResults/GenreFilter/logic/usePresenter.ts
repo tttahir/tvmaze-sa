@@ -1,10 +1,12 @@
-import { selectGenres, selectSelectedGenre } from "App/store/selectors";
-import { useSearchStore } from "App/store/useSearchStore";
+import {
+  useSearchStoreGenres,
+  useSearchStoreSelectedGenre,
+} from "App/store/useSearchStore";
 import { changeGenre } from "./tasks/changeGenre";
 
 export function usePresenter() {
-  const genres = useSearchStore(selectGenres);
-  const selectedGenre = useSearchStore(selectSelectedGenre);
+  const genres = useSearchStoreGenres();
+  const selectedGenre = useSearchStoreSelectedGenre();
 
   function handleValueChange(values: string[]) {
     return changeGenre(values[0] ?? null);

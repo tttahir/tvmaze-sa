@@ -23,7 +23,7 @@ export function SearchField() {
           ref={inputRef}
           id="show-search"
           type="search"
-          name="q"
+          name="query"
           placeholder="Введите название шоу…"
           value={query}
           onChange={handleQueryChange}

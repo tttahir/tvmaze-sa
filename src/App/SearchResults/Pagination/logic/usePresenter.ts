@@ -1,10 +1,12 @@
-import { selectCurrentPage, selectTotalPages } from "App/store/selectors";
-import { useSearchStore } from "App/store/useSearchStore";
+import {
+  useSearchStoreCurrentPage,
+  useSearchStoreTotalPages,
+} from "App/store/useSearchStore";
 import { changePage } from "./tasks/changePage";
 
 export function usePresenter() {
-  const currentPage = useSearchStore(selectCurrentPage);
-  const totalPages = useSearchStore(selectTotalPages);
+  const currentPage = useSearchStoreCurrentPage();
+  const totalPages = useSearchStoreTotalPages();
   const pages = Array.from({ length: totalPages }, (_, index) => {
     const page = index + 1;
 

@@ -1,0 +1,26 @@
+.filter {
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.chip {
+  border-radius: var(--radius-xl);
+}
+
+.filter .resetButton {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-color: var(--accent);
+  border-radius: var(--radius-xl);
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+.filter .resetButton:hover:not([data-disabled]) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}

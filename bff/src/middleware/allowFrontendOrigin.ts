@@ -10,6 +10,12 @@ export const allowFrontendOrigin: RequestHandler = (
   response.vary("Origin");
   if (frontendOrigin && request.get("Origin") === frontendOrigin) {
     response.set("Access-Control-Allow-Origin", frontendOrigin);
+    response.set("Access-Control-Allow-Methods", "GET, PUT, DELETE, OPTIONS");
+  }
+
+  if (request.method === "OPTIONS") {
+    response.sendStatus(204);
+    return;
   }
 
   next();

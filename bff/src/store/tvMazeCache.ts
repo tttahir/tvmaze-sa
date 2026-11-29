@@ -1,0 +1,35 @@
+import type { TvMazeShow } from "api/tvMaze.js";
+
+interface CacheEntry {
+  shows: TvMazeShow[];
+  cachedAt: number;
+}
+
+const CACHE_TTL = 5 * 60 * 1000;
+const cache: Partial<Record<string, CacheEntry>> = {};
+
+export const tvMazeCache = {
+  get(query?: string): TvMazeShow[] | undefined {
+    const key =
+      query === undefined
+        ? "shows"
+        : `shows:${query.toString().toLowerCase().trim()}`;
+    const entry = cache[key];
+
+    if (!entry) return;
+
+    if (Date.now() - entry.cachedAt >= CACHE_TTL) {
+      delete cache[key];
+      return;
+    }
+
+    return entry.shows;
+  },
+  set(query: string | undefined, shows: TvMazeShow[]) {
+    const key =
+      query === undefined
+        ? "shows"
+        : `shows:${query.toString().toLowerCase().trim()}`;
+    cache[key] = { shows, cachedAt: Date.now() };
+  },
+};

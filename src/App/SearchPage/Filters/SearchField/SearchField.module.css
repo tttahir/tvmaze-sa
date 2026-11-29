@@ -1,0 +1,54 @@
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-subtle);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.field input {
+  min-height: 48px;
+  padding: 8px 0;
+}
+
+.field input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.field .clearButton {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.field .clearButton:hover:not([data-disabled]) {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field {
+    transition: none;
+  }
+}

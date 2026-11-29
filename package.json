@@ -4,16 +4,19 @@
   "version": "0.0.0",
   "type": "module",
   "workspaces": [
-    "bff"
+    "bff",
+    "packages/types"
   ],
   "scripts": {
-    "dev": "concurrently --kill-others --names web,bff \"npm:dev:web\" \"npm:dev:bff\"",
-    "dev:web": "vite",
-    "dev:bff": "npm run dev --workspace=bff",
+    "dev": "npm run build:types && concurrently --kill-others --names web,bff,types \"vite\" \"npm run dev --workspace=bff\" \"npm run dev --workspace=packages/types\"",
+    "dev:web": "npm run build:types && vite",
+    "dev:bff": "npm run build:types && npm run dev --workspace=bff",
     "start": "npm run start --workspace=bff",
     "build": "npm run typecheck && vite build",
-    "build:bff": "npm run build --workspace=bff",
+    "build:types": "npm run build --workspace=packages/types",
+    "build:bff": "npm run build:types && npm run build --workspace=bff",
     "typecheck": "tsc -b",
+    "test": "npm run test --workspace=bff",
     "lint": "eslint .",
     "lint:staged": "lint-staged",
     "format": "prettier --write .",
@@ -42,6 +45,7 @@
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@tvmaze-sa/types": "0.0.0",
     "@vitejs/plugin-react": "^6.1.2",
     "concurrently": "^10.0.7",
     "eslint": "^10.14.0",

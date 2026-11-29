@@ -1,4 +1,4 @@
-name: Build and deploy to GitHub Pages
+name: Build and deploy
 
 on:
   push:
@@ -9,6 +9,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -35,8 +39,29 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Check deployment scripts
+        run: bash -n scripts/deploy-bff.sh scripts/publish-bff.sh
+
+      - name: Build BFF
+        run: npm run build:bff
+
       - name: Build
         run: npm run build -- --base "$BASE_PATH"
+
+      - name: Package BFF
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: >-
+          tar -czf bff-release.tar.gz package.json package-lock.json bff/package.json bff/dist
+          packages/types/package.json packages/types/dist
+
+      - name: Upload BFF artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: bff-release
+          path: bff-release.tar.gz
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Upload GitHub Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -65,3 +90,30 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
+
+  deploy-bff:
+    name: Deploy BFF to VPS
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out deployment scripts
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download BFF artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: bff-release
+
+      - name: Deploy BFF
+        env:
+          VPS_HOST: ${{ vars.VPS_HOST }}
+          VPS_USER: ${{ vars.VPS_USER }}
+          VPS_PORT: ${{ vars.VPS_PORT }}
+          VPS_DEPLOY_PATH: ${{ vars.VPS_DEPLOY_PATH }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: bash scripts/publish-bff.sh

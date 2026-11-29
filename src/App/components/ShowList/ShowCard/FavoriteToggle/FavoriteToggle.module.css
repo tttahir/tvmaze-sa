@@ -1,0 +1,25 @@
+.toggle,
+.toggle[data-pressed],
+.toggle[data-pressed]:hover {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+}
+
+.toggle:hover:not([data-disabled]),
+.toggle[data-pressed]:hover:not([data-disabled]) {
+  background: var(--bg-elevated);
+}
+
+.toggle[data-disabled] {
+  cursor: progress;
+  opacity: 1;
+}
+
+.icon {
+  color: var(--danger);
+}

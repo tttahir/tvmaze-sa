@@ -15,6 +15,7 @@ test("paginates search results and returns genres from the entire search", async
     first.items.map(({ id }) => id),
     [1, 2, 3],
   );
+  assert.ok(first.items.every((show) => show.isFavorite === false));
   assert.deepEqual(first.genres, ["Action", "Comedy", "Drama"]);
   assert.deepEqual(first.pagination, {
     page: 1,

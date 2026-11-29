@@ -25,7 +25,7 @@ class ShowsApi {
       if (
         code === "INVALID_QUERY" ||
         code === "INVALID_PARAMS" ||
-        code === "TVMAZE_UNAVAILABLE"
+        code === "SERVICE_UNAVAILABLE"
       ) {
         return code;
       }

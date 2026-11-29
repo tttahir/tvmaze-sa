@@ -1,7 +1,6 @@
 import { showsApi } from "api/shows/shows.api";
 import type { SearchShowsParams } from "@tvmaze-sa/types/shows";
-import { initialState } from "App/store/initialState";
-import { useSearchStore } from "App/store/useSearchStore";
+import { initialState, useSearchStore } from "App/store/useSearchStore";
 
 const PAGE_SIZE = 3;
 
@@ -19,7 +18,10 @@ export async function loadShows(params: SearchShowsParams) {
   useSearchStore.setState((state) => ({
     ...(query === state.query ? {} : initialState),
     query,
-    page,
+    pagination: {
+      ...(query === state.query ? state.pagination : initialState.pagination),
+      page,
+    },
     genre: genre ?? null,
     isLoading: Boolean(query),
     error: null,
@@ -44,9 +46,7 @@ export async function loadShows(params: SearchShowsParams) {
         error: result,
         items: [],
         genres: [],
-        page: 1,
-        totalElements: 0,
-        totalPages: 0,
+        pagination: initialState.pagination,
         isLoading: false,
       });
     } else {
@@ -54,7 +54,7 @@ export async function loadShows(params: SearchShowsParams) {
       useSearchStore.setState({
         items,
         genres,
-        ...pagination,
+        pagination,
         error: null,
         hasSearched: true,
         isLoading: false,
@@ -63,12 +63,10 @@ export async function loadShows(params: SearchShowsParams) {
   } catch {
     if (!signal.aborted) {
       useSearchStore.setState({
-        error: "TVMAZE_UNAVAILABLE",
+        error: "SERVICE_UNAVAILABLE",
         items: [],
         genres: [],
-        page: 1,
-        totalElements: 0,
-        totalPages: 0,
+        pagination: initialState.pagination,
         isLoading: false,
       });
     }

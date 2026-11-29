@@ -45,7 +45,7 @@ test("does not cache failures and retries TVmaze on the next request", async (co
   const response = await server.request("?query=retry");
   assert.equal(response.status, 502);
   assert.match(response.headers.get("content-type") ?? "", /^text\/plain\b/);
-  assert.equal(await response.text(), "TVMAZE_UNAVAILABLE");
+  assert.equal(await response.text(), "SERVICE_UNAVAILABLE");
 
   server.setStatus(200);
   const result = await server.search("query=retry");

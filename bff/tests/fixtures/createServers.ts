@@ -26,12 +26,22 @@ export async function createServers(context: TestContext) {
   const upstream = createServer((request, response) => {
     const url = new URL(request.url!, "http://tvmaze.test");
     requests.push(url);
-    const responseStatus = url.searchParams.has("q") ? status : 400;
+    const showId = Number(url.pathname.match(/^\/shows\/(\d+)$/)?.[1]);
+    const show = shows.find(({ id }) => id === showId);
+    const responseStatus = showId
+      ? show
+        ? status
+        : 404
+      : url.searchParams.has("q")
+        ? status
+        : 400;
     response.writeHead(responseStatus, { "Content-Type": "application/json" });
     response.end(
       JSON.stringify(
         responseStatus === 200
-          ? results
+          ? showId
+            ? show
+            : results
           : {
               name:
                 responseStatus === 400 ? "Bad Request" : "Service Unavailable",
@@ -55,6 +65,9 @@ export async function createServers(context: TestContext) {
 
   return {
     requests,
+    async apiRequest(path: string, options?: RequestInit) {
+      return fetch(`${baseUrl}/api${path}`, options);
+    },
     setStatus(value: number) {
       status = value;
     },

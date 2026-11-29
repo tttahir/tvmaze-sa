@@ -18,6 +18,7 @@ interface Link {
 
 export interface Show {
   id: number;
+  isFavorite: boolean;
   url: string;
   name: string;
   type: string;
@@ -58,7 +59,7 @@ export interface SearchShowsParams {
 }
 
 export type SearchShowsError =
-  "INVALID_QUERY" | "INVALID_PARAMS" | "TVMAZE_UNAVAILABLE";
+  "INVALID_QUERY" | "INVALID_PARAMS" | "SERVICE_UNAVAILABLE";
 
 export interface SearchShowsResponse {
   items: Show[];

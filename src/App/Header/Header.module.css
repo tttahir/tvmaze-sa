@@ -1,0 +1,32 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  color: var(--text-primary);
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  text-shadow:
+    0 0 8px rgb(255 255 255 / 35%),
+    0 0 24px rgb(255 255 255 / 20%),
+    0 0 48px rgb(255 255 255 / 12%);
+}
+
+.header .navigation {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+}
+
+.icon {
+  color: var(--danger);
+}

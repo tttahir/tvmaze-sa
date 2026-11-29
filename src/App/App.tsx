@@ -1,15 +1,28 @@
-import { SearchField } from "App/SearchField/SearchField";
-import { SearchResults } from "App/SearchResults/SearchResults";
+import { Header } from "App/Header/Header";
+import { SearchPage } from "App/SearchPage/SearchPage";
+import { FavoritesPage } from "App/FavoritesPage/FavoritesPage";
+import { ToastProvider } from "App/ToastProvider/ToastProvider";
+import { Toast } from "uikit/Toast/Toast";
+import { usePresenter } from "./logic/usePresenter";
 import styles from "./App.module.css";
 
 function App() {
+  const { page, setPage } = usePresenter();
+
   return (
-    <main className={styles.page}>
-      <section className={styles.search} aria-label="TV Shows Explorer">
-        <SearchField />
-        <SearchResults />
-      </section>
-    </main>
+    <ToastProvider>
+      <main className={styles.page}>
+        <section className={styles.search}>
+          <Header setPage={setPage} />
+          {page === "favorites" ? (
+            <FavoritesPage setPage={setPage} />
+          ) : (
+            <SearchPage />
+          )}
+        </section>
+      </main>
+      <Toast />
+    </ToastProvider>
   );
 }
 

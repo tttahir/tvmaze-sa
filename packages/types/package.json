@@ -4,6 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
+    "./favorites": {
+      "types": "./dist/favorites.d.ts"
+    },
     "./shows": {
       "types": "./dist/shows.d.ts"
     }

@@ -1,0 +1,24 @@
+.list {
+  container: shows / inline-size;
+  display: grid;
+  gap: 24px;
+  animation: appear var(--transition);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list {
+    animation: none;
+  }
+}

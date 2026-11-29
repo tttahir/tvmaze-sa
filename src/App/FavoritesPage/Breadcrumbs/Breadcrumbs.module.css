@@ -1,0 +1,33 @@
+.breadcrumbs,
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumbs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.breadcrumbs .home {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  text-decoration: none;
+}
+
+.breadcrumbs .home:hover:not([data-disabled]) {
+  background: transparent;
+  color: var(--accent-hover);
+  text-decoration: underline;
+}

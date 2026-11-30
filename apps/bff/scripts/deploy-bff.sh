@@ -23,17 +23,17 @@ fail() {
 
 state_dir="$deploy_root/.deploy"
 current_link="$state_dir/current"
-[[ -L "$current_link" && -d "$current_link/bff" ]] || \
+[[ -L "$current_link" && -d "$current_link/apps/bff" ]] || \
   fail 'Create .deploy/current as described in README.md before the first deployment.'
 mkdir -p "$state_dir/releases"
 exec 9> "$state_dir/deploy.lock"
 flock -n 9
 
-expected_directory="$current_link/bff"
+expected_directory="$current_link/apps/bff"
 [[ "$(systemctl show "$service_name" --property=WorkingDirectory --value)" == "$expected_directory" ]] || \
-  fail 'Update the service WorkingDirectory to .deploy/current/bff and run daemon-reload.'
-[[ "$(systemctl show "$service_name" --property=ExecStart --value)" == *"$current_link/bff/dist/index.js"* ]] || \
-  fail 'Update the service ExecStart to .deploy/current/bff/dist/index.js and run daemon-reload.'
+  fail 'Update the service WorkingDirectory to .deploy/current/apps/bff and run daemon-reload.'
+[[ "$(systemctl show "$service_name" --property=ExecStart --value)" == *"$current_link/apps/bff/dist/index.js"* ]] || \
+  fail 'Update the service ExecStart to .deploy/current/apps/bff/dist/index.js and run daemon-reload.'
 sudo -n -l /usr/bin/systemctl restart "$service_name" > /dev/null
 
 health_url=$(node --env-file="$deploy_root/.env" --input-type=module - <<'NODE'
@@ -78,10 +78,10 @@ finish_deployment() {
 trap finish_deployment EXIT
 
 tar -xzf "$archive" -C "$release_dir"
-[[ -f "$release_dir/bff/dist/index.js" ]] || fail 'The archive does not contain a built BFF.'
+[[ -f "$release_dir/apps/bff/dist/index.js" ]] || fail 'The archive does not contain a built BFF.'
 (
   cd "$release_dir"
-  npm ci --omit=dev --ignore-scripts --workspace=bff
+  npm ci --omit=dev --ignore-scripts --workspace=apps/bff
 )
 
 is_switched=true

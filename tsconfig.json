@@ -2,8 +2,7 @@
   "files": [],
   "references": [
     { "path": "./packages/types" },
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" },
-    { "path": "./bff/tsconfig.json" }
+    { "path": "./apps/front" },
+    { "path": "./apps/bff" }
   ]
 }

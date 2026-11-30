@@ -1,9 +1,11 @@
 import react from "@vitejs/plugin-react";
+import { fileURLToPath } from "node:url";
 import { defineConfig, loadEnv } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), "API_URL");
+  const envDir = fileURLToPath(new URL("../..", import.meta.url));
+  const env = loadEnv(mode, envDir, "API_URL");
 
   if (!env.API_URL) {
     throw new Error("API_URL must be set");
@@ -16,6 +18,7 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    envDir,
     plugins: [react()],
     define: {
       "import.meta.env.API_URL": JSON.stringify(env.API_URL),

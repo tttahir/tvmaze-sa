@@ -4,49 +4,35 @@
   "version": "0.0.0",
   "type": "module",
   "workspaces": [
-    "bff",
+    "apps/front",
+    "apps/bff",
     "packages/types"
   ],
   "scripts": {
-    "dev": "npm run build:types && concurrently --kill-others --names web,bff,types \"vite\" \"npm run dev --workspace=bff\" \"npm run dev --workspace=packages/types\"",
-    "dev:web": "npm run build:types && vite",
-    "dev:bff": "npm run build:types && npm run dev --workspace=bff",
-    "start": "npm run start --workspace=bff",
-    "build": "npm run typecheck && vite build",
+    "dev": "npm run build:types && concurrently --kill-others --names web,bff,types \"npm run dev --workspace=apps/front\" \"npm run dev --workspace=apps/bff\" \"npm run dev --workspace=packages/types\"",
+    "dev:web": "npm run build:types && npm run dev --workspace=apps/front",
+    "dev:bff": "npm run build:types && npm run dev --workspace=apps/bff",
+    "start": "npm run start --workspace=apps/bff",
+    "build": "npm run typecheck && npm run build --workspace=apps/front --",
     "build:types": "npm run build --workspace=packages/types",
-    "build:bff": "npm run build:types && npm run build --workspace=bff",
+    "build:bff": "npm run build:types && npm run build --workspace=apps/bff",
     "typecheck": "tsc -b",
-    "test": "npm run test --workspace=bff",
+    "test": "npm run test --workspace=apps/bff",
     "lint": "eslint .",
     "lint:staged": "lint-staged",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "preview": "vite preview",
+    "preview": "npm run preview --workspace=apps/front --",
     "prepare": "husky"
   },
   "lint-staged": {
     "*.{ts,tsx}": "eslint --max-warnings=0",
     "*": "prettier --check --ignore-unknown"
   },
-  "dependencies": {
-    "@base-ui/react": "^1.9.0",
-    "@phosphor-icons/react": "^2.1.10",
-    "classnames": "^2.5.1",
-    "lodash": "^4.18.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "zustand": "^5.1.0"
-  },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@eslint/js": "^10.0.1",
-    "@types/lodash": "^4.17.27",
-    "@types/node": "^24.19.2",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@tvmaze-sa/types": "0.0.0",
-    "@vitejs/plugin-react": "^6.1.2",
     "concurrently": "^10.0.7",
     "eslint": "^10.14.0",
     "eslint-plugin-react-hooks": "^7.1.1",
@@ -56,7 +42,6 @@
     "lint-staged": "^17.6.1",
     "prettier": "^3.10.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.1",
-    "vite": "^8.3.6"
+    "typescript-eslint": "^8.72.1"
   }
 }

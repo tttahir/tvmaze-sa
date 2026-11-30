@@ -31,14 +31,14 @@ export default defineConfig([
     },
   },
   {
-    files: ["src/**/*.{ts,tsx}"],
+    files: ["apps/front/src/**/*.{ts,tsx}"],
     extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
     languageOptions: {
       globals: globals.browser,
     },
   },
   {
-    files: ["bff/**/*.ts", "vite.config.ts"],
+    files: ["apps/bff/**/*.ts", "apps/front/vite.config.ts"],
     languageOptions: {
       globals: globals.node,
     },

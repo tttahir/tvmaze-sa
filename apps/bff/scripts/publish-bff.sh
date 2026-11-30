@@ -55,4 +55,4 @@ remote_dir=$(ssh -F "$ssh_dir/config" bff-vps \
 scp -F "$ssh_dir/config" bff-release.tar.gz "bff-vps:$remote_dir/release.tar.gz"
 printf -v remote_command 'bash -s -- %q %q %q' \
   "$VPS_DEPLOY_PATH" "$GITHUB_SHA" "$remote_dir/release.tar.gz"
-ssh -F "$ssh_dir/config" bff-vps "$remote_command" < scripts/deploy-bff.sh
+ssh -F "$ssh_dir/config" bff-vps "$remote_command" < apps/bff/scripts/deploy-bff.sh

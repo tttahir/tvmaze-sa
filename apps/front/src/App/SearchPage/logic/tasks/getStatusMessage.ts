@@ -6,11 +6,7 @@ export function getStatusMessage(
   error: SearchShowsError | null,
   totalShows: number,
 ) {
-  if (isLoading) {
-    return "Ищем шоу…";
-  }
-
-  if (hasSearched && error === null) {
+  if (!isLoading && hasSearched && error === null) {
     return totalShows === 0
       ? "Ничего не найдено. Попробуйте другое название."
       : `Найдено шоу: ${totalShows}`;

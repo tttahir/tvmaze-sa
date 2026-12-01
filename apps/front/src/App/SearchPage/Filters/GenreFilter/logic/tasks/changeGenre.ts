@@ -1,8 +1,14 @@
-import { useSearchStore } from "App/store/useSearchStore";
-import { loadShows } from "App/tasks/loadShows";
+import {
+  getSearchStoreQuery,
+  getSearchStoreSelectedGenre,
+  getSearchStoreError,
+} from "store/searchStore";
+import { loadShows } from "tasks/loadShows";
 
 export async function changeGenre(newGenre: string | null) {
-  const { query, genre, error } = useSearchStore.getState();
+  const query = getSearchStoreQuery();
+  const genre = getSearchStoreSelectedGenre();
+  const error = getSearchStoreError();
 
   if (!query || (newGenre === genre && error === null)) return;
 

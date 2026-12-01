@@ -14,27 +14,32 @@ test.beforeEach(() => {
   for (const show of favoritesStore.getAll()) favoritesStore.remove(show.id);
 });
 
-test("keeps favorites on the server and returns their count and full cards", async (context) => {
+test("keeps favorites on the server and returns cards only when reading", async (context) => {
   const server = await createServers(context);
   const empty = await server.apiRequest("/favorites");
   assert.deepEqual(await empty.json(), emptyFavorites);
 
   const added = await server.apiRequest("/favorites/1", { method: "PUT" });
-  assert.equal(added.status, 200);
+  assert.equal(added.status, 204);
+  assert.equal(await added.text(), "");
   const expected = {
     items: [{ ...shows[0], isFavorite: true }],
     pagination: { page: 1, size: 3, totalElements: 1, totalPages: 1 },
   };
-  assert.deepEqual(await added.json(), expected);
   assert.equal(server.requests[0].pathname, "/shows/1");
 
   const secondClient = await server.apiRequest("/favorites");
   assert.deepEqual(await secondClient.json(), expected);
 
-  await server.apiRequest("/favorites/1", { method: "PUT" });
+  const repeated = await server.apiRequest("/favorites/1", { method: "PUT" });
+  assert.equal(repeated.status, 204);
+  assert.equal(await repeated.text(), "");
   assert.equal(server.requests.length, 1);
   const removed = await server.apiRequest("/favorites/1", { method: "DELETE" });
-  assert.deepEqual(await removed.json(), emptyFavorites);
+  assert.equal(removed.status, 204);
+  assert.equal(await removed.text(), "");
+  const afterRemoval = await server.apiRequest("/favorites");
+  assert.deepEqual(await afterRemoval.json(), emptyFavorites);
   assert.equal(server.requests.length, 1);
 });
 

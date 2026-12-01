@@ -5,8 +5,8 @@ import {
   useFavoritesStoreTotalPages,
   useFavoritesStoreStatus,
   useFavoritesStoreError,
-} from "App/store/useFavoritesStore";
-import { loadFavorites } from "App/tasks/loadFavorites";
+} from "store/favoritesStore";
+import { loadFavorites } from "tasks/loadFavorites";
 import { getStatusMessage } from "./tasks/getStatusMessage";
 import type { FavoritesPageProps } from "../types";
 

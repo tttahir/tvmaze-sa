@@ -20,7 +20,7 @@ test("returns current favorite flags in cached searches across favorites pages",
     const response = await server.apiRequest(`/favorites/${id}`, {
       method: "PUT",
     });
-    assert.equal(response.status, 200);
+    assert.equal(response.status, 204);
   }
 
   const added = await server.search(query);

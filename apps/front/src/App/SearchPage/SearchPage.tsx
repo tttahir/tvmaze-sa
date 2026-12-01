@@ -1,7 +1,8 @@
 import { Message } from "uikit/Message/Message";
-import { Pagination } from "App/components/Pagination/Pagination";
+import { Pagination } from "components/Pagination/Pagination";
 import { Filters } from "./Filters/Filters";
-import { ShowList } from "App/components/ShowList/ShowList";
+import { ShowList } from "components/ShowList/ShowList";
+import { ShowListSkeleton } from "components/ShowListSkeleton/ShowListSkeleton";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./SearchPage.module.css";
 
@@ -22,7 +23,8 @@ export function SearchPage() {
       <div className={styles.results}>
         {statusMessage && <Message>{statusMessage}</Message>}
         {errorMessage && <Message type="error">{errorMessage}</Message>}
-        {shows.length > 0 && <ShowList shows={shows} />}
+        {isLoading && <ShowListSkeleton />}
+        {!isLoading && shows.length > 0 && <ShowList shows={shows} />}
         {totalPages > 1 && (
           <Pagination
             page={page}

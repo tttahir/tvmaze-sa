@@ -1,5 +1,6 @@
-import { ShowList } from "App/components/ShowList/ShowList";
-import { Pagination } from "App/components/Pagination/Pagination";
+import { ShowList } from "components/ShowList/ShowList";
+import { ShowListSkeleton } from "components/ShowListSkeleton/ShowListSkeleton";
+import { Pagination } from "components/Pagination/Pagination";
 import { Message } from "uikit/Message/Message";
 import { Breadcrumbs } from "./Breadcrumbs/Breadcrumbs";
 import { usePresenter } from "./logic/usePresenter";
@@ -24,7 +25,8 @@ export function FavoritesPage(props: FavoritesPageProps) {
       <h1 className={styles.title}>Избранные шоу</h1>
       {statusMessage && <Message>{statusMessage}</Message>}
       {status === "error" && <Message type="error">{error}</Message>}
-      {shows.length > 0 && <ShowList shows={shows} />}
+      {status === "load" && <ShowListSkeleton />}
+      {status !== "load" && shows.length > 0 && <ShowList shows={shows} />}
       {totalPages > 1 && (
         <Pagination
           page={page}

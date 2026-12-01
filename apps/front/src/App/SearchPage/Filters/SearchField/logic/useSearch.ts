@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import debounce from "lodash/debounce";
-import { cancelLoadShows } from "App/tasks/loadShows";
-import { searchShows } from "./tasks/searchShows";
+import { cancelLoadShows } from "tasks/loadShows";
+import { searchShows } from "App/SearchPage/tasks/searchShows";
 
 const SEARCH_DEBOUNCE_DELAY = 350;
 
@@ -10,13 +10,7 @@ export function useSearch() {
     debounce(searchShows, SEARCH_DEBOUNCE_DELAY),
   );
 
-  useEffect(
-    () => () => {
-      debouncedSearch.cancel();
-      cancelLoadShows();
-    },
-    [debouncedSearch],
-  );
+  useEffect(() => () => debouncedSearch.cancel(), [debouncedSearch]);
 
   function search(value: string) {
     cancelLoadShows();

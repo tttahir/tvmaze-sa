@@ -55,6 +55,7 @@ export class Api {
     });
 
     if (!response.ok) throw new ApiError(response);
+    if (response.status === 204) return undefined as T;
 
     return response.json();
   }

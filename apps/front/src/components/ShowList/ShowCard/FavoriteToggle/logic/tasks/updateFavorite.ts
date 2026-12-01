@@ -1,14 +1,12 @@
 import type { Show } from "@tvmaze-sa/types/shows";
 import { favoritesApi } from "api/favorites/favorites.api";
-import { useFavoritesStore } from "App/store/useFavoritesStore";
+import { updateFavoriteCountInFavoritesStore } from "store/favoritesStore";
 
 export async function updateFavorite(show: Show) {
   const { isFavorite } = show;
   const favoriteCountChange = isFavorite ? -1 : 1;
 
-  useFavoritesStore.setState((state) => ({
-    favoriteCount: state.favoriteCount + favoriteCountChange,
-  }));
+  updateFavoriteCountInFavoritesStore(favoriteCountChange);
 
   try {
     if (isFavorite) {
@@ -22,9 +20,7 @@ export async function updateFavorite(show: Show) {
       isFavorite: !isFavorite,
     };
   } catch {
-    useFavoritesStore.setState((state) => ({
-      favoriteCount: state.favoriteCount - favoriteCountChange,
-    }));
+    updateFavoriteCountInFavoritesStore(-favoriteCountChange);
 
     return {
       isSuccess: false,

@@ -7,17 +7,13 @@ import { parsePaginationParams } from "../logic/parsePaginationParams.ts";
 
 export const favoritesRouter = Router();
 
-favoritesRouter.use((request, response, next) => {
+favoritesRouter.get("/", (request, response) => {
   try {
-    response.locals.pagination = parsePaginationParams(request.query);
-    next();
+    const params = parsePaginationParams(request.query);
+    response.json(getFavorites(params));
   } catch {
     response.status(400).type("text/plain").send("INVALID_PARAMS");
   }
-});
-
-favoritesRouter.get("/", (_request, response) => {
-  response.json(getFavorites(response.locals.pagination));
 });
 
 favoritesRouter.param("showId", (_request, response, next, value: string) => {
@@ -31,12 +27,8 @@ favoritesRouter.param("showId", (_request, response, next, value: string) => {
 
 favoritesRouter.put("/:showId", async (request, response) => {
   try {
-    response.json(
-      await addFavorite(
-        Number(request.params.showId),
-        response.locals.pagination,
-      ),
-    );
+    await addFavorite(Number(request.params.showId));
+    response.status(204).end();
   } catch (error) {
     const isNotFound = error instanceof TvMazeApiError && error.status === 404;
     response
@@ -47,7 +39,6 @@ favoritesRouter.put("/:showId", async (request, response) => {
 });
 
 favoritesRouter.delete("/:showId", (request, response) => {
-  response.json(
-    removeFavorite(Number(request.params.showId), response.locals.pagination),
-  );
+  removeFavorite(Number(request.params.showId));
+  response.status(204).end();
 });

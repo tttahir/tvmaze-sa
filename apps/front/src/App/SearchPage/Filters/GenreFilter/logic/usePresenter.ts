@@ -1,7 +1,7 @@
 import {
   useSearchStoreGenres,
   useSearchStoreSelectedGenre,
-} from "App/store/useSearchStore";
+} from "store/searchStore";
 import { changeGenre } from "./tasks/changeGenre";
 
 export function usePresenter() {

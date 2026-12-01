@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   useSearchStoreShows,
   useSearchStoreTotalShows,
@@ -6,7 +7,10 @@ import {
   useSearchStoreHasSearched,
   useSearchStoreCurrentPage,
   useSearchStoreTotalPages,
-} from "App/store/useSearchStore";
+} from "store/searchStore";
+import { cancelLoadShows } from "tasks/loadShows";
+import { searchShows } from "../tasks/searchShows";
+import { readQueryFromUrl } from "./queryUrl";
 import { errorMessages } from "./errorMessages";
 import { changePage } from "./tasks/changePage";
 import { getStatusMessage } from "./tasks/getStatusMessage";
@@ -19,6 +23,11 @@ export function usePresenter() {
   const hasSearched = useSearchStoreHasSearched();
   const page = useSearchStoreCurrentPage();
   const totalPages = useSearchStoreTotalPages();
+
+  useEffect(() => {
+    searchShows(readQueryFromUrl());
+    return cancelLoadShows;
+  }, []);
 
   const statusMessage = getStatusMessage(
     isLoading,

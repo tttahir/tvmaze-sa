@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { loadFavorites } from "App/tasks/loadFavorites";
+import { loadFavorites } from "tasks/loadFavorites";
 import type { Page } from "../types";
 
 export function usePresenter() {

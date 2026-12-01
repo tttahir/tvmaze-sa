@@ -11,13 +11,13 @@ class FavoritesApi {
   }
 
   addFavorite(showId: number) {
-    return this.api.request<FavoritesResponse>(`/favorites/${showId}`, {
+    return this.api.request<void>(`/favorites/${showId}`, {
       method: "PUT",
     });
   }
 
   removeFavorite(showId: number) {
-    return this.api.request<FavoritesResponse>(`/favorites/${showId}`, {
+    return this.api.request<void>(`/favorites/${showId}`, {
       method: "DELETE",
     });
   }

@@ -41,10 +41,13 @@ test("paginates newest favorites first and marks each show as favorite", async (
   assert.equal(last.items[0].isFavorite, true);
   assert.equal(server.requests.length, 4);
 
-  const removed = await server.apiRequest("/favorites/7?page=2", {
+  const removed = await server.apiRequest("/favorites/7", {
     method: "DELETE",
   });
-  const afterRemoval = (await removed.json()) as FavoritesResponse;
+  assert.equal(removed.status, 204);
+  const afterRemoval = (await (
+    await server.apiRequest("/favorites?page=2")
+  ).json()) as FavoritesResponse;
   assert.equal(afterRemoval.pagination.page, 1);
   assert.equal(afterRemoval.pagination.totalPages, 1);
   assert.deepEqual(
@@ -52,15 +55,17 @@ test("paginates newest favorites first and marks each show as favorite", async (
     [6, 3, 1],
   );
 
-  const readded = await server.apiRequest("/favorites/7", { method: "PUT" });
-  const afterReadd = (await readded.json()) as FavoritesResponse;
+  await server.apiRequest("/favorites/7", { method: "PUT" });
+  const afterReadd = (await (
+    await server.apiRequest("/favorites")
+  ).json()) as FavoritesResponse;
   assert.deepEqual(
     afterReadd.items.map(({ id }) => id),
     [7, 6, 3],
   );
 });
 
-test("validates pagination before reading or changing favorites", async (context) => {
+test("validates pagination only when reading favorites", async (context) => {
   const server = await createServers(context);
   for (const query of [
     "page=0",
@@ -69,13 +74,24 @@ test("validates pagination before reading or changing favorites", async (context
     "size=101",
     "size=0",
   ]) {
-    for (const method of ["GET", "PUT", "DELETE"]) {
-      const path = method === "GET" ? "/favorites" : "/favorites/1";
-      const response = await server.apiRequest(`${path}?${query}`, { method });
-      assert.equal(response.status, 400);
-      assert.equal(await response.text(), "INVALID_PARAMS");
-    }
+    const response = await server.apiRequest(`/favorites?${query}`);
+    assert.equal(response.status, 400);
+    assert.equal(await response.text(), "INVALID_PARAMS");
   }
   assert.equal(server.requests.length, 0);
+  assert.deepEqual(favoritesStore.getAll(), []);
+
+  const added = await server.apiRequest("/favorites/1?page=0&size=0", {
+    method: "PUT",
+  });
+  assert.equal(added.status, 204);
+  assert.equal(await added.text(), "");
+  assert.equal(favoritesStore.getAll().length, 1);
+
+  const removed = await server.apiRequest("/favorites/1?page=0&size=0", {
+    method: "DELETE",
+  });
+  assert.equal(removed.status, 204);
+  assert.equal(await removed.text(), "");
   assert.deepEqual(favoritesStore.getAll(), []);
 });

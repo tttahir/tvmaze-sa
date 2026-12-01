@@ -1,4 +1,4 @@
-import { useFavoritesStoreFavoriteCount } from "App/store/useFavoritesStore";
+import { useFavoritesStoreFavoriteCount } from "store/favoritesStore";
 import type { HeaderProps } from "../types";
 
 export function usePresenter(props: HeaderProps) {

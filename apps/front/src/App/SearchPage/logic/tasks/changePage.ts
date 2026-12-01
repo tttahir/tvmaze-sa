@@ -1,10 +1,18 @@
-import { useSearchStore } from "App/store/useSearchStore";
-import { loadShows } from "App/tasks/loadShows";
+import {
+  getSearchStoreQuery,
+  getSearchStoreCurrentPage,
+  getSearchStoreSelectedGenre,
+  getSearchStoreError,
+} from "store/searchStore";
+import { loadShows } from "tasks/loadShows";
 
 export async function changePage(newPage: number) {
-  const { query, pagination, genre, error } = useSearchStore.getState();
+  const query = getSearchStoreQuery();
+  const page = getSearchStoreCurrentPage();
+  const genre = getSearchStoreSelectedGenre();
+  const error = getSearchStoreError();
 
-  if (!query || (newPage === pagination.page && error === null)) return;
+  if (!query || (newPage === page && error === null)) return;
 
   await loadShows({
     query,

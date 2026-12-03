@@ -1,26 +1,30 @@
+import type { FavoritesResponse } from "@tvmaze-sa/types/favorites";
 import { favoritesApi } from "api/favorites/favorites.api";
-import {
-  startRequestInFavoritesStore,
-  completeRequestInFavoritesStore,
-  failRequestInFavoritesStore,
-} from "store/favoritesStore";
+import { setFavoritesCount } from "store/favoritesCountStore";
+
+export type LoadFavoritesResult =
+  { status: "SUCCESS"; data: FavoritesResponse } | { status: "ERROR" };
 
 const PAGE_SIZE = 3;
+const activeRequests = new Map<number, Promise<LoadFavoritesResult>>();
 
-let isLoading = false;
-
-export async function loadFavorites(page = 1): Promise<void> {
-  if (isLoading) return;
-
-  isLoading = true;
-  startRequestInFavoritesStore();
-
+async function fetchFavorites(page: number): Promise<LoadFavoritesResult> {
   try {
-    const result = await favoritesApi.getFavorites(page, PAGE_SIZE);
-    completeRequestInFavoritesStore(result);
+    const data = await favoritesApi.getFavorites(page, PAGE_SIZE);
+    setFavoritesCount(data.pagination.totalElements);
+    return { status: "SUCCESS", data };
   } catch {
-    failRequestInFavoritesStore("Не удалось загрузить избранное.");
-  } finally {
-    isLoading = false;
+    return { status: "ERROR" };
   }
+}
+
+export function loadFavorites(page = 1): Promise<LoadFavoritesResult> {
+  const activeRequest = activeRequests.get(page);
+  if (activeRequest) return activeRequest;
+
+  const request = fetchFavorites(page).finally(() => {
+    activeRequests.delete(page);
+  });
+  activeRequests.set(page, request);
+  return request;
 }

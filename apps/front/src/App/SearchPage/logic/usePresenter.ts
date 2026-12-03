@@ -7,13 +7,13 @@ import {
   useSearchStoreHasSearched,
   useSearchStoreCurrentPage,
   useSearchStoreTotalPages,
-} from "store/searchStore";
-import { cancelLoadShows } from "tasks/loadShows";
+} from "App/SearchPage/store";
+import { cancelLoadShows } from "App/SearchPage/tasks/loadShows";
 import { searchShows } from "../tasks/searchShows";
 import { readQueryFromUrl } from "./queryUrl";
 import { errorMessages } from "./errorMessages";
 import { changePage } from "./tasks/changePage";
-import { getStatusMessage } from "./tasks/getStatusMessage";
+import { getStatusMessage } from "./getStatusMessage";
 
 export function usePresenter() {
   const shows = useSearchStoreShows();

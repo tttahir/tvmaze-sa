@@ -1,11 +1,9 @@
-import type { Show } from "@tvmaze-sa/types/shows";
+import type { CatalogShow } from "types/shows.js";
 import { TvMazeApiError } from "./TvMazeApiError.ts";
-
-export type TvMazeShow = Omit<Show, "isFavorite">;
 
 interface ShowSearchResult {
   score: number;
-  show: TvMazeShow;
+  show: CatalogShow;
 }
 
 interface RequestOptions {
@@ -21,7 +19,7 @@ class TvMazeApi {
   }
 
   getShow(showId: number) {
-    return this.request<TvMazeShow>(`/shows/${showId}`, {
+    return this.request<CatalogShow>(`/shows/${showId}`, {
       errorMessage: "Unable to load show",
     });
   }

@@ -58,10 +58,10 @@ test("rejects invalid IDs and does not store missing or unavailable shows", asyn
 
   const missing = await server.apiRequest("/favorites/999", { method: "PUT" });
   assert.equal(missing.status, 404);
-  assert.equal(await missing.text(), "SHOW_NOT_FOUND");
+  assert.equal(await missing.text(), "NOT_FOUND");
   server.setStatus(503);
   const failed = await server.apiRequest("/favorites/1", { method: "PUT" });
-  assert.equal(failed.status, 502);
+  assert.equal(failed.status, 503);
   assert.equal(await failed.text(), "SERVICE_UNAVAILABLE");
   const response = await server.apiRequest("/favorites");
   const result = (await response.json()) as FavoritesResponse;

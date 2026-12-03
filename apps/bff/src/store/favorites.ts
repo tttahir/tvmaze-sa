@@ -1,5 +1,5 @@
 import type { Show } from "@tvmaze-sa/types/shows";
-import type { TvMazeShow } from "api/tvMaze.js";
+import type { CatalogShow } from "types/shows.js";
 
 interface FavoriteEntry {
   show: Show;
@@ -18,7 +18,7 @@ export const favoritesStore = {
       .sort((left, right) => right.addedAt - left.addedAt)
       .map(({ show }) => show);
   },
-  add(show: TvMazeShow) {
+  add(show: CatalogShow) {
     if (!favorite[show.id]) {
       favorite[show.id] = {
         show: { ...show, isFavorite: true },

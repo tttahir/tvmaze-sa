@@ -2,8 +2,8 @@ import {
   getSearchStoreQuery,
   getSearchStoreCurrentPage,
   getSearchStoreSelectedGenre,
-} from "store/searchStore";
-import { loadShows } from "tasks/loadShows";
+} from "App/SearchPage/store/reads";
+import { loadShows } from "App/SearchPage/tasks/loadShows";
 
 export async function searchShows(showName: string) {
   const searchQuery = showName.trim();

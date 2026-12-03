@@ -24,14 +24,14 @@ export function FavoritesPage(props: FavoritesPageProps) {
       <Breadcrumbs onHomeClick={handleHomeClick} />
       <h1 className={styles.title}>Избранные шоу</h1>
       {statusMessage && <Message>{statusMessage}</Message>}
-      {status === "error" && <Message type="error">{error}</Message>}
-      {status === "load" && <ShowListSkeleton />}
-      {status !== "load" && shows.length > 0 && <ShowList shows={shows} />}
+      {status === "ERROR" && <Message type="error">{error}</Message>}
+      {status === "LOADING" && <ShowListSkeleton />}
+      {status !== "LOADING" && shows.length > 0 && <ShowList shows={shows} />}
       {totalPages > 1 && (
         <Pagination
           page={page}
           totalPages={totalPages}
-          isLoading={status === "load"}
+          isLoading={status === "LOADING"}
           onPageChange={handlePageChange}
         />
       )}

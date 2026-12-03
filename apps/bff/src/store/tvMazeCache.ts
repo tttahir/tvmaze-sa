@@ -1,7 +1,7 @@
-import type { TvMazeShow } from "api/tvMaze.js";
+import type { CatalogShow } from "types/shows.js";
 
 interface CacheEntry {
-  shows: TvMazeShow[];
+  shows: CatalogShow[];
   cachedAt: number;
 }
 
@@ -9,7 +9,7 @@ const CACHE_TTL = 5 * 60 * 1000;
 const cache: Partial<Record<string, CacheEntry>> = {};
 
 export const tvMazeCache = {
-  get(query?: string): TvMazeShow[] | undefined {
+  get(query?: string): CatalogShow[] | undefined {
     const key =
       query === undefined
         ? "shows"
@@ -25,7 +25,7 @@ export const tvMazeCache = {
 
     return entry.shows;
   },
-  set(query: string | undefined, shows: TvMazeShow[]) {
+  set(query: string | undefined, shows: CatalogShow[]) {
     const key =
       query === undefined
         ? "shows"

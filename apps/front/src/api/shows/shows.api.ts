@@ -22,11 +22,7 @@ class ShowsApi {
       if (!(error instanceof ApiError)) throw error;
 
       const code = await error.response.text();
-      if (
-        code === "INVALID_QUERY" ||
-        code === "INVALID_PARAMS" ||
-        code === "SERVICE_UNAVAILABLE"
-      ) {
+      if (code === "INVALID_PARAMS" || code === "SERVICE_UNAVAILABLE") {
         return code;
       }
 

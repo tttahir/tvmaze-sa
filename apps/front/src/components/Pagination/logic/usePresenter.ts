@@ -22,8 +22,8 @@ export function usePresenter(props: PaginationProps) {
 
   return {
     pages,
-    isFirstPage: currentPage === 1,
-    isLastPage: currentPage === totalPages,
+    isPreviousPageDisabled: currentPage === 1 || props.isLoading,
+    isNextPageDisabled: currentPage === totalPages || props.isLoading,
     handlePreviousPage,
     handleNextPage,
   };

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   useFavoritesStoreShows,
   useFavoritesStoreCurrentPage,
@@ -5,9 +6,9 @@ import {
   useFavoritesStoreTotalPages,
   useFavoritesStoreStatus,
   useFavoritesStoreError,
-} from "store/favoritesStore";
-import { loadFavorites } from "tasks/loadFavorites";
-import { getStatusMessage } from "./tasks/getStatusMessage";
+} from "../store";
+import { loadFavoritesPage } from "./tasks/loadFavoritesPage";
+import { getStatusMessage } from "./getStatusMessage";
 import type { FavoritesPageProps } from "../types";
 
 export function usePresenter(props: FavoritesPageProps) {
@@ -17,6 +18,10 @@ export function usePresenter(props: FavoritesPageProps) {
   const totalPages = useFavoritesStoreTotalPages();
   const status = useFavoritesStoreStatus();
   const error = useFavoritesStoreError();
+
+  useEffect(() => {
+    loadFavoritesPage();
+  }, []);
 
   const statusMessage = getStatusMessage(status, totalElements);
 
@@ -31,7 +36,7 @@ export function usePresenter(props: FavoritesPageProps) {
     status,
     error,
     statusMessage,
-    handlePageChange: loadFavorites,
+    handlePageChange: loadFavoritesPage,
     handleHomeClick,
   };
 }

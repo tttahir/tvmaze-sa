@@ -11,9 +11,6 @@ export function usePresenter() {
 
   function setPage(nextPage: Page) {
     setCurrentPage(nextPage);
-    if (nextPage === "favorites") {
-      loadFavorites(1);
-    }
   }
 
   return {

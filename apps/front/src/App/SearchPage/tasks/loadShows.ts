@@ -4,7 +4,7 @@ import {
   startRequestInSearchStore,
   completeRequestInSearchStore,
   failRequestInSearchStore,
-} from "store/searchStore";
+} from "App/SearchPage/store/writes";
 
 const PAGE_SIZE = 3;
 

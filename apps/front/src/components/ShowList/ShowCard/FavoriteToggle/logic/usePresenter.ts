@@ -1,5 +1,9 @@
 import { useRef, useState } from "react";
 import { toggleFavorite } from "./tasks/toggleFavorite";
+import {
+  showFavoriteSuccessToast,
+  showFavoriteErrorToast,
+} from "./favoriteToasts";
 import type { FavoriteToggleProps } from "../types";
 
 export function usePresenter(props: FavoriteToggleProps) {
@@ -19,12 +23,15 @@ export function usePresenter(props: FavoriteToggleProps) {
 
     setIsOptimisticFavorite(isNextFavorite);
     try {
+      const toastId = showFavoriteSuccessToast(props.show.name, isNextFavorite);
       const result = await toggleFavorite({
-        ...props.show,
+        id: props.show.id,
         isFavorite: !isNextFavorite,
       });
-      if (result?.isSuccess) {
+      if (result.isSuccess) {
         setIsConfirmedFavorite(isNextFavorite);
+      } else {
+        showFavoriteErrorToast(toastId, props.show.name);
       }
     } finally {
       hasActiveRequest.current = false;

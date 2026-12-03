@@ -3,8 +3,8 @@ import {
   getSearchStoreCurrentPage,
   getSearchStoreSelectedGenre,
   getSearchStoreError,
-} from "store/searchStore";
-import { loadShows } from "tasks/loadShows";
+} from "App/SearchPage/store/reads";
+import { loadShows } from "App/SearchPage/tasks/loadShows";
 
 export async function changePage(newPage: number) {
   const query = getSearchStoreQuery();

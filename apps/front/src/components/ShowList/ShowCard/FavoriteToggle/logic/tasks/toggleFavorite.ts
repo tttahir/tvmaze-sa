@@ -1,23 +1,29 @@
 import type { Show } from "@tvmaze-sa/types/shows";
-import { toastManager } from "uikit/Toast/logic/toastManager";
-import { updateFavorite } from "./updateFavorite";
+import { favoritesApi } from "api/favorites/favorites.api";
+import { updateFavoritesCount } from "store/favoritesCountStore";
 
-export async function toggleFavorite(show: Show) {
-  const toastId = toastManager.add({
-    title: show.isFavorite ? "Удалено из избранного" : "Добавлено в избранное",
-    description: show.name,
-    type: "SUCCESS",
-  });
-  const result = await updateFavorite(show);
+export async function toggleFavorite(show: Pick<Show, "id" | "isFavorite">) {
+  const { isFavorite } = show;
+  const favoriteCountChange = isFavorite ? -1 : 1;
 
-  if (!result?.isSuccess) {
-    toastManager.close(toastId);
-    toastManager.add({
-      title: "Не удалось изменить избранное. Попробуйте ещё раз.",
-      description: show.name,
-      type: "ERROR",
-    });
+  updateFavoritesCount(favoriteCountChange);
+
+  try {
+    if (isFavorite) {
+      await favoritesApi.removeFavorite(show.id);
+    } else {
+      await favoritesApi.addFavorite(show.id);
+    }
+
+    return {
+      isSuccess: true,
+      isFavorite: !isFavorite,
+    };
+  } catch {
+    updateFavoritesCount(-favoriteCountChange);
+
+    return {
+      isSuccess: false,
+    };
   }
-
-  return result;
 }

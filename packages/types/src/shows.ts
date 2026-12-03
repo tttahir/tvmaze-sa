@@ -58,8 +58,7 @@ export interface SearchShowsParams {
   genre?: string;
 }
 
-export type SearchShowsError =
-  "INVALID_QUERY" | "INVALID_PARAMS" | "SERVICE_UNAVAILABLE";
+export type SearchShowsError = "INVALID_PARAMS" | "SERVICE_UNAVAILABLE";
 
 export interface SearchShowsResponse {
   items: Show[];

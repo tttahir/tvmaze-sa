@@ -4,15 +4,17 @@ import type { PaginationProps } from "./types";
 import styles from "./Pagination.module.css";
 
 export function Pagination(props: PaginationProps) {
-  const { pages, isFirstPage, isLastPage, handlePreviousPage, handleNextPage } =
-    usePresenter(props);
+  const {
+    pages,
+    isPreviousPageDisabled,
+    isNextPageDisabled,
+    handlePreviousPage,
+    handleNextPage,
+  } = usePresenter(props);
 
   return (
     <nav className={styles.pagination}>
-      <Button
-        onClick={handlePreviousPage}
-        disabled={isFirstPage || props.isLoading}
-      >
+      <Button onClick={handlePreviousPage} disabled={isPreviousPageDisabled}>
         Назад
       </Button>
       {pages.map((page) => (
@@ -25,7 +27,7 @@ export function Pagination(props: PaginationProps) {
           {page.number}
         </Button>
       ))}
-      <Button onClick={handleNextPage} disabled={isLastPage || props.isLoading}>
+      <Button onClick={handleNextPage} disabled={isNextPageDisabled}>
         Вперёд
       </Button>
     </nav>

@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { TvMazeApiError } from "api/TvMazeApiError.js";
 import { addFavorite } from "./logic/tasks/addFavorite.ts";
 import { getFavorites } from "./logic/tasks/getFavorites.ts";
 import { removeFavorite } from "./logic/tasks/removeFavorite.ts";
 import { parsePaginationParams } from "../logic/parsePaginationParams.ts";
+import { sendErrorResponse } from "../logic/sendErrorResponse.ts";
 
 export const favoritesRouter = Router();
 
@@ -12,13 +12,13 @@ favoritesRouter.get("/", (request, response) => {
     const params = parsePaginationParams(request.query);
     response.json(getFavorites(params));
   } catch {
-    response.status(400).type("text/plain").send("INVALID_PARAMS");
+    sendErrorResponse(response, "INVALID_PARAMS");
   }
 });
 
 favoritesRouter.param("showId", (_request, response, next, value: string) => {
   if (!/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value))) {
-    response.status(400).type("text/plain").send("INVALID_PARAMS");
+    sendErrorResponse(response, "INVALID_PARAMS");
     return;
   }
 
@@ -27,14 +27,16 @@ favoritesRouter.param("showId", (_request, response, next, value: string) => {
 
 favoritesRouter.put("/:showId", async (request, response) => {
   try {
-    await addFavorite(Number(request.params.showId));
+    const result = await addFavorite(Number(request.params.showId));
+
+    if (!result.isSuccess) {
+      sendErrorResponse(response, result.errorCode);
+      return;
+    }
+
     response.status(204).end();
-  } catch (error) {
-    const isNotFound = error instanceof TvMazeApiError && error.status === 404;
-    response
-      .status(isNotFound ? 404 : 502)
-      .type("text/plain")
-      .send(isNotFound ? "SHOW_NOT_FOUND" : "SERVICE_UNAVAILABLE");
+  } catch {
+    sendErrorResponse(response, "SERVICE_UNAVAILABLE");
   }
 });
 

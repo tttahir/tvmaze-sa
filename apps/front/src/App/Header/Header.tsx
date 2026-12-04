@@ -5,15 +5,47 @@ import type { HeaderProps } from "./types";
 import styles from "./Header.module.css";
 
 export function Header(props: HeaderProps) {
-  const { favoriteCount, handleClick } = usePresenter(props);
+  const {
+    favoriteCount,
+    email,
+    isLoggingOut,
+    isAuthDisabled,
+    handleFavoritesClick,
+    handleLoginClick,
+    handleLogout,
+  } = usePresenter(props);
 
   return (
     <header className={styles.header}>
       <span className={styles.logo}>TV Shows</span>
-      <Button className={styles.navigation} onClick={handleClick}>
-        <HeartIcon className={styles.icon} size={20} />
-        {favoriteCount}
-      </Button>
+      <div className={styles.actions}>
+        <Button
+          className={styles.navigation}
+          onClick={handleFavoritesClick}
+          disabled={isLoggingOut}
+        >
+          <HeartIcon className={styles.icon} size={20} />
+          {favoriteCount}
+        </Button>
+        {email ? (
+          <>
+            <span className={styles.email} title={email}>
+              {email}
+            </span>
+            <Button
+              onClick={handleLogout}
+              disabled={isAuthDisabled}
+              loading={isLoggingOut}
+            >
+              Выйти
+            </Button>
+          </>
+        ) : (
+          <Button onClick={handleLoginClick} disabled={isAuthDisabled}>
+            Войти
+          </Button>
+        )}
+      </div>
     </header>
   );
 }

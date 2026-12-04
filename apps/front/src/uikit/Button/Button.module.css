@@ -1,4 +1,5 @@
 .button {
+  position: relative;
   min-width: 40px;
   min-height: 40px;
   padding: 8px 12px;
@@ -17,8 +18,38 @@
   background: var(--bg-elevated);
 }
 
+.content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  vertical-align: middle;
+}
+
+.loading .content {
+  opacity: 0;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;
+  }
+
+  .spinner {
+    animation: none;
   }
 }

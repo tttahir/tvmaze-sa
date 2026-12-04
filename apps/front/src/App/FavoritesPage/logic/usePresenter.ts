@@ -26,7 +26,7 @@ export function usePresenter(props: FavoritesPageProps) {
   const statusMessage = getStatusMessage(status, totalElements);
 
   function handleHomeClick() {
-    props.setPage("search");
+    props.setPage("SEARCH");
   }
 
   return {

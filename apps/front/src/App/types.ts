@@ -1,1 +1,1 @@
-export type Page = "favorites" | "search";
+export type Page = "FAVORITES" | "SEARCH" | "LOGIN";

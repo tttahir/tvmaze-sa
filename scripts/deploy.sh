@@ -45,11 +45,11 @@ console.log(`http://127.0.0.1:${port}/api/health-checks`);
 NODE
 )
 
-frontend_origin=$(node --env-file="$deploy_root/.env" --input-type=module - <<'NODE'
-const value = process.env.FRONTEND_ORIGIN;
+app_origin=$(node --env-file="$deploy_root/.env" --input-type=module - <<'NODE'
+const value = process.env.APP_ORIGIN;
 const url = new URL(value);
 if (url.protocol !== "https:" || url.origin !== value) {
-  throw new Error("FRONTEND_ORIGIN must be an HTTPS origin without a trailing slash");
+  throw new Error("APP_ORIGIN must be an HTTPS origin without a trailing slash");
 }
 console.log(url.origin);
 NODE
@@ -101,7 +101,7 @@ sudo -n /usr/bin/systemctl restart "$service_name"
 for attempt in {1..20}; do
   if systemctl is-active --quiet "$service_name" && \
     curl --fail --silent --max-time 2 "$health_url" > /dev/null && \
-    bash "$release_dir/scripts/check-frontend.sh" "$release_dir" "$frontend_origin"; then
+    bash "$release_dir/scripts/check-frontend.sh" "$release_dir" "$app_origin"; then
     printf 'Deployed commit %s to %s\n' "$commit_sha" "$release_dir"
     exit 0
   fi

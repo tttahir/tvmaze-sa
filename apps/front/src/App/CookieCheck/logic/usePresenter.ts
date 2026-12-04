@@ -14,7 +14,7 @@ const messages = {
   CLEAR_FAILED:
     "После удаления BFF всё ещё получает cookie. Проверьте настройки браузера.",
   ERROR:
-    "Не удалось выполнить запрос. Проверьте доступность BFF, HTTPS и CORS в Network.",
+    "Не удалось выполнить запрос. Проверьте доступность BFF и HTTPS в Network.",
 } as const;
 
 export function usePresenter() {

@@ -4,9 +4,6 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
-    "./cookieChecks": {
-      "types": "./dist/cookieChecks.d.ts"
-    },
     "./favorites": {
       "types": "./dist/favorites.d.ts"
     },

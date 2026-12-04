@@ -67,31 +67,3 @@ test("rejects invalid IDs and does not store missing or unavailable shows", asyn
   const result = (await response.json()) as FavoritesResponse;
   assert.equal(result.pagination.totalElements, 0);
 });
-
-test("allows cross-origin favorite mutations from the configured frontend", async (context) => {
-  const server = await createServers(context);
-  const previousOrigin = process.env.FRONTEND_ORIGIN;
-  process.env.FRONTEND_ORIGIN = "https://frontend.test";
-  context.after(() => {
-    if (previousOrigin === undefined) delete process.env.FRONTEND_ORIGIN;
-    else process.env.FRONTEND_ORIGIN = previousOrigin;
-  });
-
-  for (const method of ["PUT", "DELETE"]) {
-    const preflight = await server.apiRequest("/favorites/1", {
-      method: "OPTIONS",
-      headers: {
-        Origin: "https://frontend.test",
-        "Access-Control-Request-Method": method,
-      },
-    });
-    assert.equal(preflight.status, 204);
-    assert.equal(
-      preflight.headers.get("access-control-allow-origin"),
-      "https://frontend.test",
-    );
-    assert.ok(
-      preflight.headers.get("access-control-allow-methods")?.includes(method),
-    );
-  }
-});

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -ne 3 ]]; then
-  printf 'Usage: bash deploy-bff.sh DEPLOY_PATH COMMIT_SHA ARCHIVE\n' >&2
+  printf 'Usage: bash deploy.sh DEPLOY_PATH COMMIT_SHA ARCHIVE\n' >&2
   exit 1
 fi
 
@@ -45,6 +45,16 @@ console.log(`http://127.0.0.1:${port}/api/health-checks`);
 NODE
 )
 
+frontend_origin=$(node --env-file="$deploy_root/.env" --input-type=module - <<'NODE'
+const value = process.env.FRONTEND_ORIGIN;
+const url = new URL(value);
+if (url.protocol !== "https:" || url.origin !== value) {
+  throw new Error("FRONTEND_ORIGIN must be an HTTPS origin without a trailing slash");
+}
+console.log(url.origin);
+NODE
+)
+
 previous_release=$(cd "$current_link" && pwd -P)
 release_dir=$(mktemp -d "$state_dir/releases/$commit_sha.XXXXXXXX")
 is_switched=false
@@ -79,10 +89,10 @@ trap finish_deployment EXIT
 
 tar -xzf "$archive" -C "$release_dir"
 [[ -f "$release_dir/apps/bff/dist/index.js" ]] || fail 'The archive does not contain a built BFF.'
-(
-  cd "$release_dir"
-  npm ci --omit=dev --ignore-scripts --workspace=apps/bff
-)
+[[ -f "$release_dir/scripts/build-frontend.sh" ]] || fail 'The archive does not contain the frontend build script.'
+[[ -f "$release_dir/scripts/check-frontend.sh" ]] || fail 'The archive does not contain the frontend health check.'
+bash "$release_dir/scripts/build-frontend.sh" "$release_dir"
+chmod a+x "$state_dir" "$state_dir/releases"
 
 is_switched=true
 switch_release "$release_dir"
@@ -90,12 +100,13 @@ sudo -n /usr/bin/systemctl restart "$service_name"
 
 for attempt in {1..20}; do
   if systemctl is-active --quiet "$service_name" && \
-    curl --fail --silent --max-time 2 "$health_url" > /dev/null; then
+    curl --fail --silent --max-time 2 "$health_url" > /dev/null && \
+    bash "$release_dir/scripts/check-frontend.sh" "$release_dir" "$frontend_origin"; then
     printf 'Deployed commit %s to %s\n' "$commit_sha" "$release_dir"
     exit 0
   fi
   sleep 1
 done
 
-printf 'BFF did not become healthy; inspect journalctl -u %s.\n' "$service_name" >&2
+printf 'The frontend or BFF did not become healthy; inspect journalctl -u %s.\n' "$service_name" >&2
 exit 1

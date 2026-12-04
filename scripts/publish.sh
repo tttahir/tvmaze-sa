@@ -25,16 +25,16 @@ fi
 [[ "$VPS_PORT" =~ ^[0-9]+$ ]] || fail 'VPS_PORT must be a number.'
 (( 10#$VPS_PORT >= 1 && 10#$VPS_PORT <= 65535 )) || fail 'VPS_PORT must be between 1 and 65535.'
 [[ "$VPS_DEPLOY_PATH" == /* ]] || fail 'VPS_DEPLOY_PATH must be an absolute path.'
-[[ -f bff-release.tar.gz ]] || fail 'The BFF release archive is missing.'
+[[ -f app-release.tar.gz ]] || fail 'The application release archive is missing.'
 
 umask 077
-ssh_dir=$(mktemp -d "$RUNNER_TEMP/bff-ssh.XXXXXXXX")
+ssh_dir=$(mktemp -d "$RUNNER_TEMP/app-ssh.XXXXXXXX")
 trap 'rm -rf -- "$ssh_dir"' EXIT
 printf '%s\n' "$VPS_SSH_KEY" > "$ssh_dir/key"
 printf '%s\n' "$VPS_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
 
 cat > "$ssh_dir/config" <<EOF
-Host bff-vps
+Host app-vps
     HostName $VPS_HOST
     User $VPS_USER
     Port $VPS_PORT
@@ -48,11 +48,11 @@ Host bff-vps
     ServerAliveCountMax 4
 EOF
 
-remote_dir=$(ssh -F "$ssh_dir/config" bff-vps \
-  'mktemp -d /tmp/sa-show-explorer-bff.XXXXXXXX')
-[[ "$remote_dir" =~ ^/tmp/sa-show-explorer-bff\.[a-zA-Z0-9]+$ ]] || \
+remote_dir=$(ssh -F "$ssh_dir/config" app-vps \
+  'mktemp -d /tmp/sa-show-explorer.XXXXXXXX')
+[[ "$remote_dir" =~ ^/tmp/sa-show-explorer\.[a-zA-Z0-9]+$ ]] || \
   fail 'The VPS did not return a valid temporary directory.'
-scp -F "$ssh_dir/config" bff-release.tar.gz "bff-vps:$remote_dir/release.tar.gz"
+scp -F "$ssh_dir/config" app-release.tar.gz "app-vps:$remote_dir/release.tar.gz"
 printf -v remote_command 'bash -s -- %q %q %q' \
   "$VPS_DEPLOY_PATH" "$GITHUB_SHA" "$remote_dir/release.tar.gz"
-ssh -F "$ssh_dir/config" bff-vps "$remote_command" < apps/bff/scripts/deploy-bff.sh
+ssh -F "$ssh_dir/config" app-vps "$remote_command" < scripts/deploy.sh

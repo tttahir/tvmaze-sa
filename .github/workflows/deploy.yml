@@ -18,9 +18,6 @@ jobs:
   build:
     name: Check and build
     runs-on: ubuntu-latest
-    env:
-      API_URL: ${{ vars.API_URL }}
-      BASE_PATH: /${{ github.event.repository.name }}/
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -43,7 +40,10 @@ jobs:
         run: npm run lint
 
       - name: Check deployment scripts
-        run: bash -n apps/bff/scripts/deploy-bff.sh && bash -n apps/bff/scripts/publish-bff.sh
+        run: |
+          for script in scripts/*.sh; do
+            bash -n "$script"
+          done
 
       - name: Build BFF
         run: npm run build:bff
@@ -51,71 +51,40 @@ jobs:
       - name: Test BFF
         run: npm test
 
-      - name: Build
-        run: npm run build -- --base "$BASE_PATH"
+      - name: Typecheck frontend and BFF
+        run: npm run typecheck
 
-      - name: Package BFF
+      - name: Package application
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: >-
-          tar -czf bff-release.tar.gz package.json package-lock.json
-          apps/front/package.json apps/bff/package.json apps/bff/dist
-          packages/types/package.json packages/types/dist
+        run: bash scripts/package-release.sh
 
-      - name: Upload BFF artifact
+      - name: Upload application artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
         with:
-          name: bff-release
-          path: bff-release.tar.gz
+          name: app-release
+          path: app-release.tar.gz
           if-no-files-found: error
           retention-days: 7
 
-      - name: Upload GitHub Pages artifact
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: apps/front/dist
-
-  deploy:
-    name: Deploy to GitHub Pages
+  deploy-vps:
+    name: Build frontend and deploy application to VPS
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    concurrency:
-      group: github-pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
-
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v5
-
-  deploy-bff:
-    name: Deploy BFF to VPS
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Check out deployment scripts
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Download BFF artifact
+      - name: Download application artifact
         uses: actions/download-artifact@v8
         with:
-          name: bff-release
+          name: app-release
 
-      - name: Deploy BFF
+      - name: Build frontend on VPS and deploy application
         env:
           VPS_HOST: ${{ vars.VPS_HOST }}
           VPS_USER: ${{ vars.VPS_USER }}
@@ -123,4 +92,4 @@ jobs:
           VPS_DEPLOY_PATH: ${{ vars.VPS_DEPLOY_PATH }}
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
           VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
-        run: bash apps/bff/scripts/publish-bff.sh
+        run: bash scripts/publish.sh

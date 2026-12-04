@@ -64,6 +64,7 @@ export async function createServers(context: TestContext) {
   const baseUrl = await listen(createServer(app), context);
 
   return {
+    baseUrl,
     requests,
     async apiRequest(path: string, options?: RequestInit) {
       return fetch(`${baseUrl}/api${path}`, options);

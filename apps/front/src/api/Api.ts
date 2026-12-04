@@ -18,7 +18,7 @@ export class Api {
   private readonly config: ApiConfig;
 
   constructor({
-    baseUrl = new URL("/api", import.meta.env.API_URL).href,
+    baseUrl = new URL("/api", window.location.origin).href,
     ...config
   }: Partial<ApiConfig> = {}) {
     this.config = { baseUrl, ...config };

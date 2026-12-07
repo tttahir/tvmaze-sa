@@ -5,14 +5,14 @@ import type { FavoriteToggleProps } from "./types";
 import styles from "./FavoriteToggle.module.css";
 
 export function FavoriteToggle(props: FavoriteToggleProps) {
-  const { isUpdating, isFavorite, iconWeight, handleToggle } =
+  const { isDisabled, isFavorite, iconWeight, handleToggle } =
     usePresenter(props);
 
   return (
     <Toggle
       className={styles.toggle}
       pressed={isFavorite}
-      disabled={isUpdating}
+      disabled={isDisabled}
       onPressedChange={handleToggle}
     >
       <HeartIcon className={styles.icon} size={20} weight={iconWeight} />

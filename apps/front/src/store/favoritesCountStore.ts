@@ -9,12 +9,11 @@ export const favoritesCountStore = createStore<FavoritesCountState>()(() => ({
   favoriteCount: 0,
 }));
 
+// Общее количество избранных сериалов
 const selectFavoriteCount = (state: FavoritesCountState): number =>
   state.favoriteCount;
-
 export const getFavoritesCount = (): number =>
   selectFavoriteCount(favoritesCountStore.getState());
-
 export const useFavoritesCount = (): number =>
   useStore(favoritesCountStore, selectFavoriteCount);
 

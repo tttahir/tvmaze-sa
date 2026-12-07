@@ -8,6 +8,15 @@ interface CacheEntry {
 const CACHE_TTL = 5 * 60 * 1000;
 const cache: Partial<Record<string, CacheEntry>> = {};
 
+export function getCachedTvMazeShow(showId: number): CatalogShow | undefined {
+  const now = Date.now();
+  for (const entry of Object.values(cache)) {
+    if (!entry || now - entry.cachedAt >= CACHE_TTL) continue;
+    const show = entry.shows.find((show) => show.id === showId);
+    if (show) return show;
+  }
+}
+
 export const tvMazeCache = {
   get(query?: string): CatalogShow[] | undefined {
     const key =

@@ -1,5 +1,11 @@
 import { toastManager } from "uikit/Toast/logic/toastManager";
 
+export function dismissFavoriteToast(
+  toastId: ReturnType<typeof toastManager.add>,
+) {
+  toastManager.close(toastId);
+}
+
 export function showFavoriteSuccessToast(
   showName: string,
   isFavorite: boolean,
@@ -11,11 +17,7 @@ export function showFavoriteSuccessToast(
   });
 }
 
-export function showFavoriteErrorToast(
-  toastId: ReturnType<typeof toastManager.add>,
-  showName: string,
-) {
-  toastManager.close(toastId);
+export function showFavoriteErrorToast(showName: string) {
   toastManager.add({
     title: "Не удалось изменить избранное. Попробуйте ещё раз.",
     description: showName,

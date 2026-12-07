@@ -1,15 +1,18 @@
 import { createStore } from "zustand/vanilla";
-import type { FavoritesResponse } from "@tvmaze-sa/types/favorites";
+import type {
+  FavoritesError,
+  FavoritesResponse,
+} from "@tvmaze-sa/types/favorites";
 
 export interface FavoritesState extends FavoritesResponse {
-  status: "LOADING" | "READY" | "ERROR";
-  error: string | null;
+  status: "IDLE" | "LOADING" | "READY" | "ERROR";
+  error: FavoritesError | null;
 }
 
 export const initialState: FavoritesState = {
   items: [],
   pagination: { page: 1, size: 3, totalElements: 0, totalPages: 0 },
-  status: "LOADING",
+  status: "IDLE",
   error: null,
 };
 

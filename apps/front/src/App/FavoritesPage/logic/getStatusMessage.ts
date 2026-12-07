@@ -1,5 +1,7 @@
+import type { FavoritesState } from "../store/favoritesStore";
+
 export function getStatusMessage(
-  status: "LOADING" | "READY" | "ERROR",
+  status: FavoritesState["status"],
   totalElements: number,
 ) {
   if (status === "READY" && totalElements === 0) {

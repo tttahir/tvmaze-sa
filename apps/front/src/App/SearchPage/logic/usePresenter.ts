@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useSessionStatus } from "store/session/sessionStore";
 import {
   useSearchStoreShows,
   useSearchStoreTotalShows,
@@ -16,6 +17,7 @@ import { changePage } from "./tasks/changePage";
 import { getStatusMessage } from "./getStatusMessage";
 
 export function usePresenter() {
+  const sessionStatus = useSessionStatus();
   const shows = useSearchStoreShows();
   const totalShows = useSearchStoreTotalShows();
   const isLoading = useSearchStoreIsLoading();
@@ -25,9 +27,10 @@ export function usePresenter() {
   const totalPages = useSearchStoreTotalPages();
 
   useEffect(() => {
+    if (sessionStatus === "INITIALIZING") return;
     searchShows(readQueryFromUrl());
     return cancelLoadShows;
-  }, []);
+  }, [sessionStatus]);
 
   const statusMessage = getStatusMessage(
     isLoading,

@@ -1,6 +1,7 @@
 import { Header } from "App/Header/Header";
 import { SearchPage } from "App/SearchPage/SearchPage";
 import { FavoritesPage } from "App/FavoritesPage/FavoritesPage";
+import { LoginPage } from "./LoginPage/LoginPage";
 import { ToastProvider } from "App/ToastProvider/ToastProvider";
 import { Toast } from "uikit/Toast/Toast";
 import { usePresenter } from "./logic/usePresenter";
@@ -14,7 +15,9 @@ function App() {
       <main className={styles.page}>
         <section className={styles.search}>
           <Header setPage={setPage} />
-          {page === "favorites" ? (
+          {page === "LOGIN" ? (
+            <LoginPage setPage={setPage} />
+          ) : page === "FAVORITES" ? (
             <FavoritesPage setPage={setPage} />
           ) : (
             <SearchPage />

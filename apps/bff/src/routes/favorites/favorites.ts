@@ -4,13 +4,26 @@ import { getFavorites } from "./logic/tasks/getFavorites.ts";
 import { removeFavorite } from "./logic/tasks/removeFavorite.ts";
 import { parsePaginationParams } from "../logic/parsePaginationParams.ts";
 import { sendErrorResponse } from "../logic/sendErrorResponse.ts";
+import { readSessionId } from "../logic/sessionCookie.ts";
+import { getSession } from "tasks/getSession.js";
 
 export const favoritesRouter = Router();
+
+favoritesRouter.use((request, response, next) => {
+  response.set("Cache-Control", "no-store");
+  const session = getSession(readSessionId(request.get("Cookie")));
+  if (session.errorCode) {
+    sendErrorResponse(response, session.errorCode);
+    return;
+  }
+  response.locals.user = session.data;
+  next();
+});
 
 favoritesRouter.get("/", (request, response) => {
   try {
     const params = parsePaginationParams(request.query);
-    response.json(getFavorites(params));
+    response.json(getFavorites(response.locals.user.email, params));
   } catch {
     sendErrorResponse(response, "INVALID_PARAMS");
   }
@@ -26,21 +39,18 @@ favoritesRouter.param("showId", (_request, response, next, value: string) => {
 });
 
 favoritesRouter.put("/:showId", async (request, response) => {
-  try {
-    const result = await addFavorite(Number(request.params.showId));
-
-    if (!result.isSuccess) {
-      sendErrorResponse(response, result.errorCode);
-      return;
-    }
-
-    response.status(204).end();
-  } catch {
-    sendErrorResponse(response, "SERVICE_UNAVAILABLE");
+  const result = await addFavorite(
+    response.locals.user.email,
+    Number(request.params.showId),
+  );
+  if (result.errorCode) {
+    sendErrorResponse(response, result.errorCode);
+    return;
   }
+  response.status(204).end();
 });
 
 favoritesRouter.delete("/:showId", (request, response) => {
-  removeFavorite(Number(request.params.showId));
+  removeFavorite(response.locals.user.email, Number(request.params.showId));
   response.status(204).end();
 });

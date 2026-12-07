@@ -1,13 +1,31 @@
-import { Button as BaseButton, type ButtonProps } from "@base-ui/react/button";
+import {
+  Button as BaseButton,
+  type ButtonProps as BaseButtonProps,
+} from "@base-ui/react/button";
+import { CircleNotchIcon } from "@phosphor-icons/react";
 import cn from "classnames";
 import styles from "./Button.module.css";
 
+export interface ButtonProps extends BaseButtonProps {
+  loading?: boolean;
+}
+
 export function Button(props: ButtonProps) {
+  const { loading, ...buttonProps } = props;
+
   return (
     <BaseButton
-      {...props}
+      {...buttonProps}
       type={props.type ?? "button"}
-      className={cn(styles.button, props.className)}
-    />
+      disabled={loading || props.disabled}
+      className={cn(
+        styles.button,
+        { [styles.loading]: loading },
+        props.className,
+      )}
+    >
+      <span className={styles.content}>{props.children}</span>
+      {loading && <CircleNotchIcon className={styles.spinner} size={20} />}
+    </BaseButton>
   );
 }

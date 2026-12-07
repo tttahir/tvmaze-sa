@@ -1,5 +1,6 @@
 import type { Show, SearchShowsParams } from "@tvmaze-sa/types/shows";
 
+// TODO: в последующих уроках перенести в соотв папку, тк это не таска
 export function paginateShows(
   shows: Show[],
   { page = 1, size = 3 }: Pick<SearchShowsParams, "page" | "size">,

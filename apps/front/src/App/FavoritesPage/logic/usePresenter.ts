@@ -26,7 +26,7 @@ export function usePresenter(props: FavoritesPageProps) {
   const statusMessage = getStatusMessage(status, totalElements);
 
   function handleHomeClick() {
-    props.setPage("search");
+    props.setPage("SEARCH");
   }
 
   return {
@@ -34,7 +34,7 @@ export function usePresenter(props: FavoritesPageProps) {
     page,
     totalPages,
     status,
-    error,
+    error: error ? "Не удалось загрузить избранное." : null,
     statusMessage,
     handlePageChange: loadFavoritesPage,
     handleHomeClick,

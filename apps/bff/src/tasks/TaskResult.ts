@@ -1,2 +1,2 @@
 export type TaskResult<Data, ErrorCode extends string> =
-  { isSuccess: true; data: Data } | { isSuccess: false; errorCode: ErrorCode };
+  { data: Data; errorCode?: never } | { data?: never; errorCode: ErrorCode };

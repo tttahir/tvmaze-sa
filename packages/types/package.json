@@ -4,6 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
+    "./sessions": {
+      "types": "./dist/sessions.d.ts"
+    },
     "./favorites": {
       "types": "./dist/favorites.d.ts"
     },

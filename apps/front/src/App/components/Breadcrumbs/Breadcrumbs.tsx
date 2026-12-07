@@ -13,7 +13,7 @@ export function Breadcrumbs(props: BreadcrumbsProps) {
         </li>
         <li>
           <span>·</span>
-          <span>Избранное</span>
+          <span>{props.currentPageLabel}</span>
         </li>
       </ol>
     </nav>

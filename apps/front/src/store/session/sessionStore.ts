@@ -12,17 +12,18 @@ const sessionStore = createStore<SessionState>()(() => ({
   status: "INITIALIZING",
 }));
 
+// Текущий пользователь
 const selectSessionUser = (state: SessionState): User | null => state.user;
-const selectSessionStatus = (state: SessionState): SessionState["status"] =>
-  state.status;
-
 export const getSessionUser = (): User | null =>
   selectSessionUser(sessionStore.getState());
-export const getSessionStatus = (): SessionState["status"] =>
-  selectSessionStatus(sessionStore.getState());
-
 export const useSessionUser = (): User | null =>
   useStore(sessionStore, selectSessionUser);
+
+// Статус сессии
+const selectSessionStatus = (state: SessionState): SessionState["status"] =>
+  state.status;
+export const getSessionStatus = (): SessionState["status"] =>
+  selectSessionStatus(sessionStore.getState());
 export const useSessionStatus = (): SessionState["status"] =>
   useStore(sessionStore, selectSessionStatus);
 

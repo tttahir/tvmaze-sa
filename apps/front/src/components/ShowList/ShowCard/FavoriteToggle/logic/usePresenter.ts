@@ -10,6 +10,9 @@ import {
 import type { FavoriteToggleProps } from "../types";
 
 export function usePresenter(props: FavoriteToggleProps) {
+  // Состояние избранного намеренно контролируется локальным стейтом.
+  // Синхронизация с сервером происходит через результат запроса: при успехе
+  // подтверждаем новое значение, при ошибке откатываем оптимистичное.
   const [isConfirmedFavorite, setIsConfirmedFavorite] = useState(
     props.show.isFavorite,
   );

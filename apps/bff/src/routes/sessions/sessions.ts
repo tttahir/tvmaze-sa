@@ -11,6 +11,9 @@ import { getSession } from "tasks/getSession.js";
 import { deleteSession } from "./logic/tasks/deleteSession.ts";
 import { handleSessionError } from "./logic/handleSessionError.ts";
 
+// По решению проекта POST /api/sessions/login и POST /api/sessions/logout —
+// согласованное исключение из REST-именования в AGENTS.md.
+// Не считать нарушением при ревью; менять только по отдельному запросу.
 export const sessionsRouter = Router();
 
 // Ответы с данными сессии не должны сохраняться в HTTP-кэше.

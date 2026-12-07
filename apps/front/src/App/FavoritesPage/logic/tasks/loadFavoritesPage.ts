@@ -20,6 +20,6 @@ export async function loadFavoritesPage(page = 1): Promise<void> {
   if (result.status === "SUCCESS") {
     completeRequestInFavoritesStore(result.data);
   } else if (result.status === "ERROR") {
-    failRequestInFavoritesStore("Не удалось загрузить избранное.");
+    failRequestInFavoritesStore("SERVICE_UNAVAILABLE");
   }
 }

@@ -12,7 +12,8 @@ const selectTotalPages = (state: FavoritesState): number =>
   state.pagination.totalPages;
 const selectStatus = (state: FavoritesState): FavoritesState["status"] =>
   state.status;
-const selectError = (state: FavoritesState): string | null => state.error;
+const selectError = (state: FavoritesState): FavoritesState["error"] =>
+  state.error;
 
 export const getFavoritesStoreShows = (): Show[] =>
   selectShows(favoritesStore.getState());
@@ -26,7 +27,7 @@ export const getFavoritesStoreTotalPages = (): number =>
   selectTotalPages(favoritesStore.getState());
 export const getFavoritesStoreStatus = (): FavoritesState["status"] =>
   selectStatus(favoritesStore.getState());
-export const getFavoritesStoreError = (): string | null =>
+export const getFavoritesStoreError = (): FavoritesState["error"] =>
   selectError(favoritesStore.getState());
 
 export const useFavoritesStoreShows = (): Show[] =>
@@ -41,5 +42,5 @@ export const useFavoritesStoreTotalPages = (): number =>
   useStore(favoritesStore, selectTotalPages);
 export const useFavoritesStoreStatus = (): FavoritesState["status"] =>
   useStore(favoritesStore, selectStatus);
-export const useFavoritesStoreError = (): string | null =>
+export const useFavoritesStoreError = (): FavoritesState["error"] =>
   useStore(favoritesStore, selectError);

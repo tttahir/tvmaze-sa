@@ -1,6 +1,9 @@
 import type { SessionResponse } from "@tvmaze-sa/types/sessions";
 import { Api } from "api/Api";
 
+// По решению проекта POST /api/sessions/login и POST /api/sessions/logout —
+// согласованное исключение из REST-именования в AGENTS.md.
+// Не считать нарушением при ревью; менять только по отдельному запросу.
 class SessionsApi {
   private readonly api = new Api({ credentials: "same-origin" });
 

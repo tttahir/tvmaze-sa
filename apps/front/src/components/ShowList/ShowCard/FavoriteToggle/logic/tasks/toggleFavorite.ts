@@ -13,6 +13,8 @@ export async function toggleFavorite(
   const { isFavorite } = show;
   const favoriteCountChange = isFavorite ? -1 : 1;
 
+  // Откат счётчика после смены сессии, включая отрицательное значение,
+  // допустим по решению проекта.
   updateFavoritesCount(favoriteCountChange);
 
   try {

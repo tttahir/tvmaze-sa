@@ -37,6 +37,8 @@ export const getSearchStoreError = (): SearchShowsError | null =>
 export const getSearchStoreHasSearched = (): boolean =>
   selectHasSearched(searchStore.getState());
 
+export const useSearchStoreQuery = (): string =>
+  useStore(searchStore, selectQuery);
 export const useSearchStoreShows = (): Show[] =>
   useStore(searchStore, selectShows);
 export const useSearchStoreGenres = (): string[] =>

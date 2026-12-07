@@ -39,10 +39,7 @@ test("can retry a failed request and load another page", async (context) => {
   });
   await loadFavoritesPage();
   assert.equal(favoritesStore.getState().status, "ERROR");
-  assert.equal(
-    favoritesStore.getState().error,
-    "Не удалось загрузить избранное.",
-  );
+  assert.equal(favoritesStore.getState().error, "SERVICE_UNAVAILABLE");
 
   const data = favoritesData(2, 4);
   data.pagination = { ...data.pagination, page: 2, totalPages: 2 };

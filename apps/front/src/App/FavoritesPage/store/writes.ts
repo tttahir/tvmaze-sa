@@ -1,4 +1,7 @@
-import type { FavoritesResponse } from "@tvmaze-sa/types/favorites";
+import type {
+  FavoritesError,
+  FavoritesResponse,
+} from "@tvmaze-sa/types/favorites";
 import { favoritesStore, initialState } from "./favoritesStore";
 
 export const startRequestInFavoritesStore = (): void => {
@@ -11,7 +14,7 @@ export const completeRequestInFavoritesStore = (
   favoritesStore.setState({ ...result, status: "READY", error: null });
 };
 
-export const failRequestInFavoritesStore = (error: string): void => {
+export const failRequestInFavoritesStore = (error: FavoritesError): void => {
   favoritesStore.setState({ status: "ERROR", error });
 };
 

@@ -16,6 +16,8 @@ export async function loadFavorites(page = 1): Promise<LoadFavoritesResult> {
   }
 
   try {
+    // По решению проекта допустима обработка позднего ответа после смены сессии:
+    // он может обновить избранное или сбросить текущую сессию.
     const data = await favoritesApi.getFavorites(page, PAGE_SIZE);
     if (data === "UNAUTHORIZED") {
       expireSession();

@@ -1,9 +1,12 @@
 import { createStore } from "zustand/vanilla";
-import type { FavoritesResponse } from "@tvmaze-sa/types/favorites";
+import type {
+  FavoritesError,
+  FavoritesResponse,
+} from "@tvmaze-sa/types/favorites";
 
 export interface FavoritesState extends FavoritesResponse {
   status: "IDLE" | "LOADING" | "READY" | "ERROR";
-  error: string | null;
+  error: FavoritesError | null;
 }
 
 export const initialState: FavoritesState = {

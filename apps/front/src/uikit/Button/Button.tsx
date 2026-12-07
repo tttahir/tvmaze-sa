@@ -11,21 +11,21 @@ export interface ButtonProps extends BaseButtonProps {
 }
 
 export function Button(props: ButtonProps) {
-  const { loading: isLoading, ...buttonProps } = props;
+  const { loading, ...buttonProps } = props;
 
   return (
     <BaseButton
       {...buttonProps}
       type={props.type ?? "button"}
-      disabled={isLoading || props.disabled}
+      disabled={loading || props.disabled}
       className={cn(
         styles.button,
-        { [styles.loading]: isLoading },
+        { [styles.loading]: loading },
         props.className,
       )}
     >
       <span className={styles.content}>{props.children}</span>
-      {isLoading && <CircleNotchIcon className={styles.spinner} size={20} />}
+      {loading && <CircleNotchIcon className={styles.spinner} size={20} />}
     </BaseButton>
   );
 }

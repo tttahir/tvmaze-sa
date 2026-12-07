@@ -43,8 +43,7 @@ export function usePresenter(props: LoginPageProps) {
       setError(loginError);
       return;
     }
-    // После успешного входа очищаем форму и открываем поиск.
-    setEmail("");
+    // После успешного входа открываем поиск.
     props.setPage("SEARCH");
   }
 

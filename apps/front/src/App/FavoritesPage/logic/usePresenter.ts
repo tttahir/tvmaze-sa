@@ -34,7 +34,7 @@ export function usePresenter(props: FavoritesPageProps) {
     page,
     totalPages,
     status,
-    error,
+    error: error ? "Не удалось загрузить избранное." : null,
     statusMessage,
     handlePageChange: loadFavoritesPage,
     handleHomeClick,

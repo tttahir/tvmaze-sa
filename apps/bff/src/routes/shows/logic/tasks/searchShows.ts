@@ -12,19 +12,18 @@ type SearchShowsResult = TaskResult<
   "INVALID_PARAMS" | "SERVICE_UNAVAILABLE"
 >;
 
-export async function searchShows({
-  query,
-  page = 1,
-  size = 3,
-  genre,
-}: SearchShowsParams): Promise<SearchShowsResult> {
+export async function searchShows(
+  { query, page = 1, size = 3, genre }: SearchShowsParams,
+  email: string | null = null,
+): Promise<SearchShowsResult> {
   const result = await loadTvMazeShows(query);
 
-  if (!result.isSuccess) return result;
+  if (result.errorCode) return result;
 
   const shows = result.data.map((show) => ({
     ...show,
-    isFavorite: favoritesStore.get(show.id) !== undefined,
+    isFavorite:
+      email !== null && favoritesStore[email]?.[show.id] !== undefined,
   }));
   const genres = Array.from(new Set(shows.flatMap((show) => show.genres))).sort(
     (left, right) => left.localeCompare(right),
@@ -33,7 +32,6 @@ export async function searchShows({
     ? shows.filter((show) => show.genres.includes(genre))
     : shows;
   return {
-    isSuccess: true,
     data: {
       ...paginateShows(filteredShows, { page, size }),
       genres,

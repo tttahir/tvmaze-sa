@@ -6,7 +6,5 @@ export function getSession(
   sessionId: string | null,
 ): TaskResult<User, "UNAUTHORIZED"> {
   const user = sessionId ? sessionsStore[sessionId] : undefined;
-  return user
-    ? { isSuccess: true, data: user }
-    : { isSuccess: false, errorCode: "UNAUTHORIZED" };
+  return user ? { data: user } : { errorCode: "UNAUTHORIZED" };
 }

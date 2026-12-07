@@ -6,3 +6,6 @@ export interface FavoritesParams {
 }
 
 export type FavoritesResponse = Omit<SearchShowsResponse, "genres">;
+
+export type FavoritesError =
+  "INVALID_PARAMS" | "UNAUTHORIZED" | "SERVICE_UNAVAILABLE";

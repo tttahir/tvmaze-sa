@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { FavoritesResponse } from "@tvmaze-sa/types/favorites";
 import { favoritesStore } from "store/favorites.js";
-import { createServers } from "./fixtures/createServers.ts";
+import { createAuthenticatedServer as createServers } from "./fixtures/createAuthenticatedServer.ts";
 import { shows } from "./fixtures/shows.ts";
 
 const emptyFavorites = {
@@ -11,7 +11,7 @@ const emptyFavorites = {
 };
 
 test.beforeEach(() => {
-  for (const show of favoritesStore.getAll()) favoritesStore.remove(show.id);
+  for (const email of Object.keys(favoritesStore)) delete favoritesStore[email];
 });
 
 test("keeps favorites on the server and returns cards only when reading", async (context) => {
@@ -63,7 +63,24 @@ test("rejects invalid IDs and does not store missing or unavailable shows", asyn
   const failed = await server.apiRequest("/favorites/1", { method: "PUT" });
   assert.equal(failed.status, 503);
   assert.equal(await failed.text(), "SERVICE_UNAVAILABLE");
+
   const response = await server.apiRequest("/favorites");
   const result = (await response.json()) as FavoritesResponse;
   assert.equal(result.pagination.totalElements, 0);
+});
+
+test("adds a cached show without an upstream request when TVmaze is unavailable", async (context) => {
+  const server = await createServers(context);
+  const search = await server.search("query=cached-favorite");
+  const show = search.items[0];
+  server.setStatus(503);
+
+  const added = await server.apiRequest(`/favorites/${show.id}`, {
+    method: "PUT",
+  });
+  assert.equal(added.status, 204);
+  const response = await server.apiRequest("/favorites");
+  const result = (await response.json()) as FavoritesResponse;
+  assert.deepEqual(result.items, [{ ...show, isFavorite: true }]);
+  assert.equal(server.requests.length, 1);
 });

@@ -14,6 +14,7 @@
 }
 
 .button:hover:not([data-disabled]) {
+  cursor: pointer;
   border-color: var(--accent);
   background: var(--bg-elevated);
 }

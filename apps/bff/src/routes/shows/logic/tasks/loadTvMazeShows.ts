@@ -15,7 +15,7 @@ export async function loadTvMazeShows(
   const cachedShows = tvMazeCache.get(query);
 
   if (cachedShows) {
-    return { isSuccess: true, data: cachedShows };
+    return { data: cachedShows };
   }
 
   try {
@@ -23,10 +23,9 @@ export async function loadTvMazeShows(
     const shows = results.map(({ show }) => show);
     tvMazeCache.set(query, shows);
 
-    return { isSuccess: true, data: shows };
+    return { data: shows };
   } catch (error) {
     return {
-      isSuccess: false,
       errorCode:
         error instanceof TvMazeApiError && error.status === 400
           ? "INVALID_PARAMS"

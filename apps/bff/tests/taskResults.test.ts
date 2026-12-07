@@ -6,6 +6,7 @@ import { addFavorite } from "routes/favorites/logic/tasks/addFavorite.js";
 import { loadTvMazeShows } from "routes/shows/logic/tasks/loadTvMazeShows.js";
 import { searchShows } from "routes/shows/logic/tasks/searchShows.js";
 import { favoritesStore } from "store/favorites.js";
+import { shows } from "./fixtures/shows.ts";
 
 test("search tasks return scenario errors instead of rejecting with transport errors", async (context) => {
   const cases = [
@@ -32,7 +33,7 @@ test("search tasks return scenario errors instead of rejecting with transport er
   for (const [index, entry] of cases.entries()) {
     failure = entry.error;
     const query = `task-error-${index}`;
-    const expected = { isSuccess: false, errorCode: entry.code };
+    const expected = { errorCode: entry.code };
 
     assert.deepEqual(await loadTvMazeShows(query), expected);
     assert.deepEqual(await searchShows({ query }), expected);
@@ -63,11 +64,31 @@ test("adding a favorite returns scenario errors and leaves favorites unchanged",
 
   for (const entry of cases) {
     failure = entry.error;
-
-    assert.deepEqual(await addFavorite(1), {
-      isSuccess: false,
+    assert.deepEqual(await addFavorite("failed@example.com", 1), {
       errorCode: entry.code,
     });
-    assert.equal(favoritesStore.get(1), undefined);
+    assert.equal(favoritesStore["failed@example.com"], undefined);
   }
+});
+
+test("adding a saved show restores its favorite flag without fetching or replacing it", async (context) => {
+  const favorite = {
+    show: { ...shows[0], isFavorite: false },
+    addedAt: 123,
+  };
+  favoritesStore["saved@example.com"] = { [favorite.show.id]: favorite };
+  const fetch = context.mock.method(globalThis, "fetch", async () => {
+    throw new Error("Unexpected upstream request");
+  });
+
+  assert.deepEqual(await addFavorite("saved@example.com", favorite.show.id), {
+    data: undefined,
+  });
+  assert.equal(
+    favoritesStore["saved@example.com"]?.[favorite.show.id],
+    favorite,
+  );
+  assert.equal(favorite.show.isFavorite, true);
+  assert.equal(favorite.addedAt, 123);
+  assert.equal(fetch.mock.callCount(), 0);
 });

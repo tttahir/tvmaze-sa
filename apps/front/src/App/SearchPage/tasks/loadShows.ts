@@ -35,7 +35,9 @@ export async function loadShows(params: SearchShowsParams) {
     if (signal.aborted) return;
 
     if (typeof result === "string") {
-      failRequestInSearchStore(result);
+      failRequestInSearchStore(
+        result === "INVALID_PARAMS" ? result : "SERVICE_UNAVAILABLE",
+      );
     } else {
       completeRequestInSearchStore(result);
     }

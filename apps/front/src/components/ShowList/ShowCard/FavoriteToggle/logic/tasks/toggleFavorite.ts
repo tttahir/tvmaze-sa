@@ -1,29 +1,36 @@
 import type { Show } from "@tvmaze-sa/types/shows";
 import { favoritesApi } from "api/favorites/favorites.api";
 import { updateFavoritesCount } from "store/favoritesCountStore";
+import { expireSession } from "tasks/expireSession";
 
-export async function toggleFavorite(show: Pick<Show, "id" | "isFavorite">) {
+type ToggleFavoriteResult = {
+  status: "SUCCESS" | "ERROR" | "UNAUTHORIZED";
+};
+
+export async function toggleFavorite(
+  show: Pick<Show, "id" | "isFavorite">,
+): Promise<ToggleFavoriteResult> {
   const { isFavorite } = show;
   const favoriteCountChange = isFavorite ? -1 : 1;
 
   updateFavoritesCount(favoriteCountChange);
 
   try {
-    if (isFavorite) {
-      await favoritesApi.removeFavorite(show.id);
-    } else {
-      await favoritesApi.addFavorite(show.id);
-    }
+    const result = isFavorite
+      ? await favoritesApi.removeFavorite(show.id)
+      : await favoritesApi.addFavorite(show.id);
 
-    return {
-      isSuccess: true,
-      isFavorite: !isFavorite,
-    };
+    if (result === "UNAUTHORIZED") {
+      expireSession();
+      return { status: "UNAUTHORIZED" };
+    }
+    if (typeof result === "string") {
+      updateFavoritesCount(-favoriteCountChange);
+      return { status: "ERROR" };
+    }
+    return { status: "SUCCESS" };
   } catch {
     updateFavoritesCount(-favoriteCountChange);
-
-    return {
-      isSuccess: false,
-    };
+    return { status: "ERROR" };
   }
 }

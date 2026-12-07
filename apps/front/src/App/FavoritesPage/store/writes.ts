@@ -1,5 +1,5 @@
 import type { FavoritesResponse } from "@tvmaze-sa/types/favorites";
-import { favoritesStore } from "./favoritesStore";
+import { favoritesStore, initialState } from "./favoritesStore";
 
 export const startRequestInFavoritesStore = (): void => {
   favoritesStore.setState({ status: "LOADING", error: null });
@@ -14,3 +14,7 @@ export const completeRequestInFavoritesStore = (
 export const failRequestInFavoritesStore = (error: string): void => {
   favoritesStore.setState({ status: "ERROR", error });
 };
+
+export function resetFavoritesStore(): void {
+  favoritesStore.setState(initialState);
+}

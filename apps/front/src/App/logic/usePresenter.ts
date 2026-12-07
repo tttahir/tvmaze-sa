@@ -1,22 +1,26 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useSessionStatus } from "store/session/sessionStore";
 import { loadFavorites } from "tasks/loadFavorites";
 import { restoreSession } from "./tasks/restoreSession";
-import type { Page } from "../types";
+import { usePage, setPage } from "../store/pageStore";
 
 export function usePresenter() {
-  const [page, setCurrentPage] = useState<Page>("SEARCH");
+  const page = usePage();
+  const sessionStatus = useSessionStatus();
 
   useEffect(() => {
-    loadFavorites();
     restoreSession();
   }, []);
 
-  function setPage(nextPage: Page) {
-    setCurrentPage(nextPage);
-  }
+  useEffect(() => {
+    if (sessionStatus === "AUTHENTICATED") loadFavorites();
+  }, [sessionStatus]);
 
   return {
-    page,
+    page:
+      page === "FAVORITES" && sessionStatus !== "AUTHENTICATED"
+        ? "LOGIN"
+        : page,
     setPage,
   };
 }

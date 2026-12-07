@@ -1,3 +1,4 @@
+import { useStore } from "zustand";
 import { createStore } from "zustand/vanilla";
 import type { User } from "@tvmaze-sa/types/sessions";
 
@@ -6,7 +7,37 @@ export interface SessionState {
   status: "INITIALIZING" | "GUEST" | "AUTHENTICATED" | "ERROR";
 }
 
-export const sessionStore = createStore<SessionState>()(() => ({
+const sessionStore = createStore<SessionState>()(() => ({
   user: null,
   status: "INITIALIZING",
 }));
+
+const selectSessionUser = (state: SessionState): User | null => state.user;
+const selectSessionStatus = (state: SessionState): SessionState["status"] =>
+  state.status;
+
+export const getSessionUser = (): User | null =>
+  selectSessionUser(sessionStore.getState());
+export const getSessionStatus = (): SessionState["status"] =>
+  selectSessionStatus(sessionStore.getState());
+
+export const useSessionUser = (): User | null =>
+  useStore(sessionStore, selectSessionUser);
+export const useSessionStatus = (): SessionState["status"] =>
+  useStore(sessionStore, selectSessionStatus);
+
+export function setAuthenticatedSession(user: User): void {
+  sessionStore.setState({ user, status: "AUTHENTICATED" });
+}
+
+export function setGuestSession(): void {
+  sessionStore.setState({ user: null, status: "GUEST" });
+}
+
+export function startSessionRestore(): void {
+  sessionStore.setState({ status: "INITIALIZING" });
+}
+
+export function failSessionRestore(): void {
+  sessionStore.setState({ user: null, status: "ERROR" });
+}

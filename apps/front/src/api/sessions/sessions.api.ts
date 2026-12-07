@@ -1,46 +1,22 @@
-import type { SessionError, SessionResponse } from "@tvmaze-sa/types/sessions";
-import { Api, type RequestOptions } from "api/Api";
-import { ApiError } from "api/ApiError";
+import type { SessionResponse } from "@tvmaze-sa/types/sessions";
+import { Api } from "api/Api";
 
 class SessionsApi {
-  private readonly api = new Api({
-    credentials: "same-origin",
-    cache: "no-store",
-  });
+  private readonly api = new Api({ credentials: "same-origin" });
 
   createSession(email: string) {
-    return this.requestSession("/sessions/login", {
+    return this.api.request<SessionResponse>("/sessions/login", {
       method: "POST",
       body: { email },
     });
   }
 
   getCurrentSession() {
-    return this.requestSession("/sessions/current");
+    return this.api.request<SessionResponse>("/sessions/current");
   }
 
   deleteCurrentSession() {
     return this.api.request<void>("/sessions/logout", { method: "POST" });
-  }
-
-  private async requestSession(
-    path: string,
-    options?: RequestOptions,
-  ): Promise<SessionResponse | SessionError> {
-    try {
-      return await this.api.request<SessionResponse>(path, options);
-    } catch (error) {
-      if (!(error instanceof ApiError)) throw error;
-      const code = await error.response.text();
-      if (
-        code === "INVALID_PARAMS" ||
-        code === "UNAUTHORIZED" ||
-        code === "SERVICE_UNAVAILABLE"
-      ) {
-        return code;
-      }
-      throw error;
-    }
   }
 }
 

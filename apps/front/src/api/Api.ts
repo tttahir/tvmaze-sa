@@ -1,5 +1,8 @@
 import { ApiError } from "./ApiError";
 
+export type ApiErrorCode =
+  "INVALID_PARAMS" | "UNAUTHORIZED" | "SERVICE_UNAVAILABLE";
+
 interface QueryParams {
   [key: string]: string | number | boolean | null | undefined;
 }
@@ -27,7 +30,7 @@ export class Api {
   async request<T = unknown>(
     path: string,
     { params, body, headers, ...options }: RequestOptions = {},
-  ): Promise<T> {
+  ): Promise<T | ApiErrorCode> {
     const { baseUrl, ...restConfig } = this.config;
     const url = new URL(
       path.replace(/^\/+/, ""),
@@ -54,7 +57,17 @@ export class Api {
       body: body === undefined ? undefined : JSON.stringify(body),
     });
 
-    if (!response.ok) throw new ApiError(response);
+    if (!response.ok) {
+      const code = await response.clone().text();
+      if (
+        code === "INVALID_PARAMS" ||
+        code === "UNAUTHORIZED" ||
+        code === "SERVICE_UNAVAILABLE"
+      ) {
+        return code;
+      }
+      throw new ApiError(response);
+    }
     if (response.status === 204) return undefined as T;
 
     return response.json();

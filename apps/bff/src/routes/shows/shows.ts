@@ -3,15 +3,19 @@ import { parseSearchParams } from "./logic/parseSearchParams.ts";
 import { ParamsError } from "../logic/parsePaginationParams.ts";
 import { sendErrorResponse } from "../logic/sendErrorResponse.ts";
 import { searchShows } from "./logic/tasks/searchShows.ts";
+import { readSessionId } from "../logic/sessionCookie.ts";
+import { getSession } from "tasks/getSession.js";
 
 export const showsRouter = Router();
 
 showsRouter.get("/", async (request, response) => {
+  response.set("Cache-Control", "no-store");
   try {
     const params = parseSearchParams(request.query);
-    const result = await searchShows(params);
+    const session = getSession(readSessionId(request.get("Cookie")));
+    const result = await searchShows(params, session.data?.email ?? null);
 
-    if (!result.isSuccess) {
+    if (result.errorCode) {
       sendErrorResponse(response, result.errorCode);
       return;
     }

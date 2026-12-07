@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { favoritesStore } from "store/favorites.js";
-import { createServers } from "./fixtures/createServers.ts";
+import { createAuthenticatedServer as createServers } from "./fixtures/createAuthenticatedServer.ts";
 
 test.beforeEach(() => {
-  for (const show of favoritesStore.getAll()) favoritesStore.remove(show.id);
+  for (const email of Object.keys(favoritesStore)) delete favoritesStore[email];
 });
 
 test("returns current favorite flags in cached searches across favorites pages", async (context) => {
@@ -44,5 +44,5 @@ test("returns current favorite flags in cached searches across favorites pages",
     removed.items.map(({ id, isFavorite }) => ({ id, isFavorite })),
     [{ id: 7, isFavorite: false }],
   );
-  assert.equal(server.requests.length, 5);
+  assert.equal(server.requests.length, 1);
 });

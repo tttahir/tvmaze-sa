@@ -1,8 +1,11 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
+import { getSessionStatus } from "store/session/sessionStore";
+import { setPage } from "App/store/pageStore";
 import { toggleFavorite } from "./tasks/toggleFavorite";
 import {
   showFavoriteSuccessToast,
   showFavoriteErrorToast,
+  dismissFavoriteToast,
 } from "./favoriteToasts";
 import type { FavoriteToggleProps } from "../types";
 
@@ -13,13 +16,14 @@ export function usePresenter(props: FavoriteToggleProps) {
   const [isOptimisticFavorite, setIsOptimisticFavorite] = useState<
     boolean | null
   >(null);
-  const hasActiveRequest = useRef(false);
   const isUpdating = isOptimisticFavorite !== null;
   const isFavorite = isOptimisticFavorite ?? isConfirmedFavorite;
 
   async function handleToggle(isNextFavorite: boolean) {
-    if (hasActiveRequest.current) return;
-    hasActiveRequest.current = true;
+    if (getSessionStatus() !== "AUTHENTICATED") {
+      setPage("LOGIN");
+      return;
+    }
 
     setIsOptimisticFavorite(isNextFavorite);
     try {
@@ -28,19 +32,22 @@ export function usePresenter(props: FavoriteToggleProps) {
         id: props.show.id,
         isFavorite: !isNextFavorite,
       });
-      if (result.isSuccess) {
+      if (result.status === "SUCCESS") {
         setIsConfirmedFavorite(isNextFavorite);
-      } else {
-        showFavoriteErrorToast(toastId, props.show.name);
+      } else if (result.status === "UNAUTHORIZED") {
+        dismissFavoriteToast(toastId);
+        setPage("LOGIN");
+      } else if (result.status === "ERROR") {
+        dismissFavoriteToast(toastId);
+        showFavoriteErrorToast(props.show.name);
       }
     } finally {
-      hasActiveRequest.current = false;
       setIsOptimisticFavorite(null);
     }
   }
 
   return {
-    isUpdating,
+    isDisabled: isUpdating,
     isFavorite,
     iconWeight: isFavorite ? ("fill" as const) : ("regular" as const),
     handleToggle,

@@ -1,25 +1,32 @@
 import { sessionsApi } from "api/sessions/sessions.api";
-import { getSessionStoreState } from "store/session/reads";
 import {
+  getSessionUser,
+  getSessionStatus,
   setAuthenticatedSession,
   setGuestSession,
   startSessionRestore,
   failSessionRestore,
-} from "store/session/writes";
+} from "store/session/sessionStore";
 
 let activeRequest: Promise<void> | null = null;
 
 async function loadSession(): Promise<void> {
   startSessionRestore();
-  const requestState = getSessionStoreState();
+  const user = getSessionUser();
+  const sessionStatus = getSessionStatus();
   try {
     const result = await sessionsApi.getCurrentSession();
-    if (getSessionStoreState() !== requestState) return;
+
+    if (getSessionUser() !== user || getSessionStatus() !== sessionStatus)
+      return;
+
     if (result === "UNAUTHORIZED") setGuestSession();
     else if (typeof result === "string") failSessionRestore();
     else setAuthenticatedSession(result.user);
   } catch {
-    if (getSessionStoreState() === requestState) failSessionRestore();
+    if (getSessionUser() === user && getSessionStatus() === sessionStatus) {
+      failSessionRestore();
+    }
   }
 }
 

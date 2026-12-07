@@ -5,9 +5,9 @@ import {
   SESSION_COOKIE_NAME,
   getSessionCookieOptions,
   readSessionId,
-} from "./logic/sessionCookie.ts";
+} from "../logic/sessionCookie.ts";
 import { createSession } from "./logic/tasks/createSession.ts";
-import { getSession } from "./logic/tasks/getSession.ts";
+import { getSession } from "tasks/getSession.js";
 import { deleteSession } from "./logic/tasks/deleteSession.ts";
 import { handleSessionError } from "./logic/handleSessionError.ts";
 
@@ -40,7 +40,7 @@ sessionsRouter.post("/login", (request, response) => {
 sessionsRouter.get("/current", (request, response) => {
   const sessionId = readSessionId(request.get("Cookie"));
   const result = getSession(sessionId);
-  if (!result.isSuccess) {
+  if (result.errorCode) {
     sendErrorResponse(response, result.errorCode);
     return;
   }

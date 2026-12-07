@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useFavoritesCount } from "store/favoritesCountStore";
-import { useSessionUser, useSessionStatus } from "store/session/reads";
+import { useSessionUser, useSessionStatus } from "store/session/sessionStore";
 import { logout } from "./tasks/logout";
 import type { HeaderProps } from "../types";
 
@@ -28,6 +28,7 @@ export function usePresenter(props: HeaderProps) {
 
   return {
     favoriteCount,
+    isAuthenticated: sessionStatus === "AUTHENTICATED" && user !== null,
     email: user?.email ?? null,
     isLoggingOut,
     isAuthDisabled: isLoggingOut || sessionStatus === "INITIALIZING",

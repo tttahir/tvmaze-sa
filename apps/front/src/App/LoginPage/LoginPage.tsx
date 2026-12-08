@@ -46,9 +46,6 @@ export function LoginPage(props: LoginPageProps) {
           >
             Войти
           </Button>
-          <Button onClick={handleBack} disabled={isSubmitting}>
-            На главную
-          </Button>
         </form>
       </section>
     </div>

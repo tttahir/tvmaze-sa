@@ -51,3 +51,8 @@
   color: var(--bg-primary);
   font-weight: 700;
 }
+
+.form .submit:hover:not([data-disabled]) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}

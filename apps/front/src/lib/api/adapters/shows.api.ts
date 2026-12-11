@@ -1,4 +1,4 @@
-import { Api } from "api/Api";
+import { Api } from "../core/Api";
 import type {
   SearchShowsParams,
   SearchShowsResponse,

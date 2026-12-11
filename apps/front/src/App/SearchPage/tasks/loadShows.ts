@@ -1,4 +1,4 @@
-import { showsApi } from "api/shows/shows.api";
+import { showsApi } from "lib/api";
 import type { SearchShowsParams } from "@tvmaze-sa/types/shows";
 import {
   startRequestInSearchStore,

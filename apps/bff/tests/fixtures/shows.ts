@@ -1,6 +1,6 @@
-import type { CatalogShow } from "types/shows.js";
+import type { TvMazeShow } from "lib/tvMaze/core/types.js";
 
-function createShow(id: number, genres: string[]): CatalogShow {
+function createShow(id: number, genres: string[]): TvMazeShow {
   return {
     id,
     name: `Show ${id}`,

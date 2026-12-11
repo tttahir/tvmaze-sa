@@ -67,8 +67,7 @@
   text-decoration: none;
 }
 
-.link:hover,
-.site:hover {
+.link:hover {
   color: var(--accent-hover);
   text-decoration: underline;
 }
@@ -93,6 +92,9 @@
 }
 
 .genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 8px 0 0;
   color: var(--accent);
   font-size: 13px;
@@ -108,12 +110,4 @@
   color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.6;
-}
-
-.site {
-  display: inline-block;
-  margin-top: 14px;
-  color: var(--accent);
-  font-size: 13px;
-  line-height: 1.5;
 }

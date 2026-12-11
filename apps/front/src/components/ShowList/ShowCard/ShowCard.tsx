@@ -1,19 +1,16 @@
 import { StarIcon } from "@phosphor-icons/react";
 import { FavoriteToggle } from "./FavoriteToggle/FavoriteToggle";
 import type { ShowCardProps } from "./types";
-import { usePresenter } from "./logic/usePresenter";
 import styles from "./ShowCard.module.css";
 
 export function ShowCard(props: ShowCardProps) {
-  const { image, genres, summary } = usePresenter(props);
-
   return (
     <article className={styles.card}>
       <div className={styles.poster}>
-        {image ? (
+        {props.show.image ? (
           <img
             className={styles.image}
-            src={image}
+            src={props.show.image}
             alt={`Постер шоу «${props.show.name}»`}
             loading="lazy"
             width="210"
@@ -40,8 +37,16 @@ export function ShowCard(props: ShowCardProps) {
             <FavoriteToggle show={props.show} />
           </div>
         </div>
-        {genres && <p className={styles.genres}>{genres}</p>}
-        {summary && <p className={styles.summary}>{summary}</p>}
+        {props.show.genres.length > 0 && (
+          <p className={styles.genres}>
+            {props.show.genres.map((genre) => (
+              <span key={genre}>{genre}</span>
+            ))}
+          </p>
+        )}
+        {props.show.summary && (
+          <p className={styles.summary}>{props.show.summary}</p>
+        )}
       </div>
     </article>
   );

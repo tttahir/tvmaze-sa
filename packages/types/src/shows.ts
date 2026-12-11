@@ -41,7 +41,7 @@ export interface Show {
     thetvdb: number | null;
     imdb: string | null;
   };
-  image: { medium: string; original: string } | null;
+  image: string | null;
   summary: string | null;
   updated: number;
   _links: {

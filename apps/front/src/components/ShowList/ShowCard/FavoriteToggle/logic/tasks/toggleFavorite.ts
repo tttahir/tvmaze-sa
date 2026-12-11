@@ -1,5 +1,5 @@
 import type { Show } from "@tvmaze-sa/types/shows";
-import { favoritesApi } from "api/favorites/favorites.api";
+import { favoritesApi } from "lib/api";
 import { updateFavoritesCount } from "store/favoritesCountStore";
 import { expireSession } from "tasks/expireSession";
 

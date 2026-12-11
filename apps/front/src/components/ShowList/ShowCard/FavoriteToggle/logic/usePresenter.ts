@@ -23,6 +23,8 @@ export function usePresenter(props: FavoriteToggleProps) {
   const isFavorite = isOptimisticFavorite ?? isConfirmedFavorite;
 
   async function handleToggle(isNextFavorite: boolean) {
+    // По решению проекта проверка авторизации здесь допустима и остаётся в Presenter,
+    // чтобы открыть вход до оптимистичного обновления и показа успешного тоста.
     if (getSessionStatus() !== "AUTHENTICATED") {
       setPage("LOGIN");
       return;

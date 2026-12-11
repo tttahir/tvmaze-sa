@@ -1,5 +1,5 @@
 import type { SessionError } from "@tvmaze-sa/types/sessions";
-import { sessionsApi } from "api/sessions/sessions.api";
+import { sessionsApi } from "lib/api";
 import { setAuthenticatedSession } from "store/session/sessionStore";
 import { resetClientFavorites } from "tasks/resetClientFavorites";
 

@@ -1,4 +1,4 @@
-import { sessionsApi } from "api/sessions/sessions.api";
+import { sessionsApi } from "lib/api";
 import { getSessionUser, getSessionStatus } from "store/session/sessionStore";
 import { expireSession } from "tasks/expireSession";
 

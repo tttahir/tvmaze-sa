@@ -1,5 +1,5 @@
 import type { FavoritesResponse } from "@tvmaze-sa/types/favorites";
-import { Api } from "api/Api";
+import { Api } from "../core/Api";
 
 class FavoritesApi {
   private readonly api = new Api();

@@ -1,5 +1,5 @@
 import type { SessionResponse } from "@tvmaze-sa/types/sessions";
-import { Api } from "api/Api";
+import { Api } from "../core/Api";
 
 // По решению проекта POST /api/sessions/login и POST /api/sessions/logout —
 // согласованное исключение из REST-именования в AGENTS.md.

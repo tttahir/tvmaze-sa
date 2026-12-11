@@ -2,7 +2,7 @@ import type {
   SearchShowsParams,
   SearchShowsResponse,
 } from "@tvmaze-sa/types/shows";
-import { loadTvMazeShows } from "./loadTvMazeShows.ts";
+import { getShows } from "lib/tvMaze/index.js";
 import { paginateShows } from "tasks/paginateShows.js";
 import { favoritesStore } from "store/favorites.js";
 import type { TaskResult } from "tasks/TaskResult.js";
@@ -16,7 +16,7 @@ export async function searchShows(
   { query, page = 1, size = 3, genre }: SearchShowsParams,
   email: string | null = null,
 ): Promise<SearchShowsResult> {
-  const result = await loadTvMazeShows(query);
+  const result = await getShows(query);
 
   if (result.errorCode) return result;
 

@@ -10,7 +10,7 @@ import { searchStore } from "App/SearchPage/store/searchStore";
 import { favoritesStore } from "App/FavoritesPage/store/favoritesStore";
 import { expireSession } from "tasks/expireSession";
 import { loadFavorites } from "tasks/loadFavorites";
-import { toggleFavorite } from "components/ShowList/ShowCard/FavoriteToggle/logic/tasks/toggleFavorite";
+import { toggleFavorite } from "components/ShowList/components/FavoriteToggle/logic/tasks/toggleFavorite";
 
 test.beforeEach(() => expireSession());
 

@@ -5,7 +5,7 @@ import React, { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { getFavoritesCount } from "store/favoritesCountStore";
 import { expireSession } from "tasks/expireSession";
-import { usePresenter as useFavoritePresenter } from "components/ShowList/ShowCard/FavoriteToggle/logic/usePresenter";
+import { usePresenter as useFavoritePresenter } from "components/ShowList/components/FavoriteToggle/logic/usePresenter";
 import { usePresenter as useHeaderPresenter } from "App/Header/logic/usePresenter";
 import { usePresenter as useAppPresenter } from "App/logic/usePresenter";
 import { getPage, setPage } from "App/store/pageStore";

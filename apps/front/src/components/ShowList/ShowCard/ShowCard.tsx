@@ -1,5 +1,5 @@
 import { StarIcon } from "@phosphor-icons/react";
-import { FavoriteToggle } from "./FavoriteToggle/FavoriteToggle";
+import { FavoriteToggle } from "../components/FavoriteToggle/FavoriteToggle";
 import type { ShowCardProps } from "./types";
 import styles from "./ShowCard.module.css";
 

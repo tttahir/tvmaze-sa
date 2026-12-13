@@ -5,6 +5,7 @@ import type {
 } from "@tvmaze-sa/types/shows";
 import { initialState, searchStore } from "./searchStore";
 
+// TODO: вот это только уже выглядит скорее не как writes, а скорее как таска. Все таки я бы оставлял только утилитарную логику во writes, а тут скорее уже выглядит как логика какая то, writes знает о том как должен меняться стор, а не просто сетит, да и само название подсказывает, что это не просто set, а скорее таска
 export const startRequestInSearchStore = ({
   query = "",
   page = 1,

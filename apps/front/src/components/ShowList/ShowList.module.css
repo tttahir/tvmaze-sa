@@ -5,6 +5,11 @@
   animation: appear var(--transition);
 }
 
+.list[data-design="POSTER"] {
+  justify-content: center;
+  grid-template-columns: minmax(0, 300px);
+}
+
 @keyframes appear {
   from {
     opacity: 0;

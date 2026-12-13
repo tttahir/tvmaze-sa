@@ -48,14 +48,6 @@
   border-radius: 50%;
 }
 
-.favorite svg {
-  color: var(--text-primary);
-}
-
-.favorite > button[data-pressed] svg {
-  color: var(--accent-hover);
-}
-
 .content {
   position: absolute;
   inset: auto 0 0;

@@ -5,6 +5,7 @@ import { LoginPage } from "./LoginPage/LoginPage";
 import { ToastProvider } from "App/ToastProvider/ToastProvider";
 import { Toast } from "uikit/Toast/Toast";
 import { usePresenter } from "./logic/usePresenter";
+import { ServerMessageListener } from "./ServerMessageListener/ServerMessageListener";
 import styles from "./App.module.css";
 
 function App() {
@@ -12,6 +13,7 @@ function App() {
 
   return (
     <ToastProvider>
+      <ServerMessageListener />
       <main className={styles.page}>
         <section className={styles.search}>
           <Header setPage={setPage} />

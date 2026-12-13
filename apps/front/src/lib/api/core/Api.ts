@@ -16,26 +16,24 @@ export interface RequestOptions extends Omit<RequestInit, "body"> {
   body?: unknown;
 }
 
-/** JSON API client with defaults that individual requests can override. */
+/** Client for JSON requests and server messages. */
 export class Api {
-  private readonly config: ApiConfig;
+  private readonly baseUrl: string;
+  private readonly config: Omit<ApiConfig, "baseUrl">;
 
   constructor({
     baseUrl = new URL("/api", window.location.origin).href,
     ...config
   }: Partial<ApiConfig> = {}) {
-    this.config = { baseUrl, ...config };
+    this.baseUrl = baseUrl;
+    this.config = config;
   }
 
   async request<T = unknown>(
     path: string,
     { params, body, headers, ...options }: RequestOptions = {},
   ): Promise<T | ApiErrorCode> {
-    const { baseUrl, ...restConfig } = this.config;
-    const url = new URL(
-      path.replace(/^\/+/, ""),
-      `${baseUrl.replace(/\/+$/, "")}/`,
-    );
+    const url = this.createUrl(path);
 
     for (const [key, value] of Object.entries(params ?? {})) {
       if (value !== undefined && value !== null) {
@@ -51,7 +49,7 @@ export class Api {
     }
 
     const response = await fetch(url, {
-      ...restConfig,
+      ...this.config,
       ...options,
       headers: newHeaders,
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -71,5 +69,33 @@ export class Api {
     if (response.status === 204) return undefined as T;
 
     return response.json();
+  }
+
+  subscribe(path: string, onMessage: (message: unknown) => void): () => void {
+    const source = new EventSource(this.createUrl(path), {
+      withCredentials: this.config.credentials === "include",
+    });
+
+    source.onmessage = (event) => {
+      let message: unknown;
+      try {
+        message = JSON.parse(event.data);
+      } catch {
+        return;
+      }
+      onMessage(message);
+    };
+
+    return () => {
+      source.onmessage = null;
+      source.close();
+    };
+  }
+
+  private createUrl(path: string): URL {
+    return new URL(
+      path.replace(/^\/+/, ""),
+      `${this.baseUrl.replace(/\/+$/, "")}/`,
+    );
   }
 }

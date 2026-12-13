@@ -23,6 +23,7 @@ export function usePresenter(props: FavoritesPageProps) {
     loadFavoritesPage();
   }, []);
 
+  const isLoading = status === "LOADING";
   const statusMessage = getStatusMessage(status, totalElements);
 
   function handleHomeClick() {
@@ -34,6 +35,8 @@ export function usePresenter(props: FavoritesPageProps) {
     page,
     totalPages,
     status,
+    isLoading,
+    isShowListVisible: isLoading || shows.length > 0,
     error: error ? "Не удалось загрузить избранное." : null,
     statusMessage,
     handlePageChange: loadFavoritesPage,

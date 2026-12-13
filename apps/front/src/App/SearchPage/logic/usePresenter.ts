@@ -41,6 +41,7 @@ export function usePresenter() {
 
   return {
     isLoading,
+    isShowListVisible: isLoading || shows.length > 0,
     errorMessage: error ? errorMessages[error] : "",
     statusMessage,
     shows,

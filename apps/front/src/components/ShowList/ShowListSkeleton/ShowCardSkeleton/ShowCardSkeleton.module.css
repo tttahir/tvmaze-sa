@@ -1,24 +1,3 @@
-.list {
-  container: shows / inline-size;
-  display: grid;
-  gap: 24px;
-  animation: pulse 1.5s ease-in-out infinite;
-}
-
-.card {
-  display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
-  align-items: start;
-  gap: 16px;
-}
-
-@container shows (min-width: 480px) {
-  .card {
-    grid-template-columns: 160px minmax(0, 1fr);
-    gap: 24px;
-  }
-}
-
 .poster,
 .title,
 .action,
@@ -73,16 +52,4 @@
 
 .line:last-child {
   width: 70%;
-}
-
-@keyframes pulse {
-  50% {
-    opacity: 0.45;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .list {
-    animation: none;
-  }
 }

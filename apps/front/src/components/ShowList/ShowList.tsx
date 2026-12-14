@@ -1,7 +1,6 @@
 import type { Show } from "@tvmaze-sa/types/shows";
 import { useFeatureFlag } from "lib/featureFlags";
-import { ShowCard } from "./ShowCard/ShowCard";
-import { ShowPosterCard } from "./ShowPosterCard/ShowPosterCard";
+import { ShowListItem } from "./ShowListItem/ShowListItem";
 import { ShowListSkeleton } from "./ShowListSkeleton/ShowListSkeleton";
 import styles from "./ShowList.module.css";
 
@@ -23,13 +22,9 @@ export function ShowList(props: ShowListProps) {
       {props.isLoading ? (
         <ShowListSkeleton design={design} />
       ) : (
-        props.shows.map((show) =>
-          design === "POSTER" ? (
-            <ShowPosterCard key={show.id} show={show} />
-          ) : (
-            <ShowCard key={show.id} show={show} />
-          ),
-        )
+        props.shows.map((show) => (
+          <ShowListItem key={show.id} show={show} design={design} />
+        ))
       )}
     </section>
   );

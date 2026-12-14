@@ -1,11 +1,10 @@
 import { StarIcon } from "@phosphor-icons/react";
-import { FavoriteToggle } from "../components/FavoriteToggle/FavoriteToggle";
 import type { ShowCardProps } from "./types";
 import styles from "./ShowCard.module.css";
 
 export function ShowCard(props: ShowCardProps) {
   return (
-    <article className={styles.card}>
+    <div className={styles.card}>
       <div className={styles.poster}>
         {props.show.image ? (
           <img
@@ -27,15 +26,14 @@ export function ShowCard(props: ShowCardProps) {
               {props.show.name}
             </a>
           </h2>
-          <div className={styles.actions}>
-            {props.show.rating.average !== null && (
+          {props.show.rating.average !== null && (
+            <div className={styles.actions}>
               <span className={styles.rating}>
                 <StarIcon className={styles.icon} weight="fill" />
                 {props.show.rating.average}
               </span>
-            )}
-            <FavoriteToggle show={props.show} />
-          </div>
+            </div>
+          )}
         </div>
         {props.show.genres.length > 0 && (
           <p className={styles.genres}>
@@ -48,6 +46,6 @@ export function ShowCard(props: ShowCardProps) {
           <p className={styles.summary}>{props.show.summary}</p>
         )}
       </div>
-    </article>
+    </div>
   );
 }

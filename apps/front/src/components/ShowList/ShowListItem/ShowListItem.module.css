@@ -1,0 +1,28 @@
+.card {
+  --favorite-toggle-width: 44px;
+  --favorite-toggle-height: 40px;
+  position: relative;
+  min-width: 0;
+}
+
+.favorite {
+  position: absolute;
+  inset: 0 0 auto auto;
+  display: inline-flex;
+}
+
+.favorite > button {
+  width: var(--favorite-toggle-width);
+}
+
+.card[data-design="POSTER"] .favorite {
+  inset: 14px 14px auto auto;
+  border: 1px solid #ffffff20;
+  border-radius: 50%;
+  background: #17191ce6;
+}
+
+.card[data-design="POSTER"] .favorite > button {
+  height: var(--favorite-toggle-width);
+  border-radius: 50%;
+}

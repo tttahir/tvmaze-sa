@@ -16,18 +16,15 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 46px;
 }
 
-.rating,
-.favorite {
+.rating {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid #ffffff20;
   background: #17191ce6;
-}
-
-.rating {
   gap: 5px;
   padding: 6px 9px;
   border-radius: var(--radius-sm);
@@ -35,17 +32,6 @@
   font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-}
-
-.favorite {
-  margin-left: auto;
-  border-radius: 50%;
-}
-
-.favorite > button {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
 }
 
 .content {

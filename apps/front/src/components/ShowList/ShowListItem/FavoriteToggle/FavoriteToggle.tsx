@@ -5,7 +5,7 @@ import type { FavoriteToggleProps } from "./types";
 import styles from "./FavoriteToggle.module.css";
 
 export function FavoriteToggle(props: FavoriteToggleProps) {
-  const { isDisabled, isFavorite, iconWeight, handleToggle } =
+  const { isFavorite, isDisabled, iconWeight, handleToggle } =
     usePresenter(props);
 
   return (

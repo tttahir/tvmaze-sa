@@ -1,4 +1,4 @@
-import cardStyles from "components/ShowList/ShowPosterCard/ShowPosterCard.module.css";
+import cardStyles from "components/ShowList/ShowListItem/ShowPosterCard/ShowPosterCard.module.css";
 import styles from "./ShowPosterCardSkeleton.module.css";
 
 export function ShowPosterCardSkeleton() {

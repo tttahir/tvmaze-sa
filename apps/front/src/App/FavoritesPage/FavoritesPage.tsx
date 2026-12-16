@@ -1,7 +1,7 @@
-import { ShowList } from "components/ShowList/ShowList";
-import { Pagination } from "components/Pagination/Pagination";
 import { Message } from "uikit/Message/Message";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
+import { Pagination } from "../components/Pagination/Pagination";
+import { ShowList } from "../components/ShowList/ShowList";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./FavoritesPage.module.css";
 

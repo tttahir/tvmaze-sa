@@ -1,4 +1,4 @@
-import cardStyles from "components/ShowList/ShowListItem/ShowCard/ShowCard.module.css";
+import cardStyles from "App/components/ShowList/ShowListItem/ShowCard/ShowCard.module.css";
 import styles from "./ShowCardSkeleton.module.css";
 
 export function ShowCardSkeleton() {

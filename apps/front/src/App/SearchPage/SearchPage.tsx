@@ -1,7 +1,7 @@
 import { Message } from "uikit/Message/Message";
-import { Pagination } from "components/Pagination/Pagination";
+import { Pagination } from "../components/Pagination/Pagination";
+import { ShowList } from "../components/ShowList/ShowList";
 import { Filters } from "./Filters/Filters";
-import { ShowList } from "components/ShowList/ShowList";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./SearchPage.module.css";
 

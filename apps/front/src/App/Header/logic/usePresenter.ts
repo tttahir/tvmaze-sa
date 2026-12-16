@@ -1,21 +1,26 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { useFavoritesCount } from "store/favoritesCountStore";
 import { useSessionUser, useSessionStatus } from "store/session/sessionStore";
 import { logout } from "./tasks/logout";
-import type { HeaderProps } from "../types";
 
-export function usePresenter(props: HeaderProps) {
+export function usePresenter() {
+  const navigate = useNavigate();
   const favoriteCount = useFavoritesCount();
   const user = useSessionUser();
   const sessionStatus = useSessionStatus();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   function handleFavoritesClick() {
-    props.setPage("FAVORITES");
+    const { pathname, search } = window.location;
+    if (pathname === "/favorites") return;
+    navigate({ pathname: "/favorites", search });
   }
 
   function handleLoginClick() {
-    props.setPage("LOGIN");
+    const { pathname, search } = window.location;
+    if (pathname === "/login") return;
+    navigate({ pathname: "/login", search });
   }
 
   async function handleLogout() {
@@ -23,7 +28,10 @@ export function usePresenter(props: HeaderProps) {
     setIsLoggingOut(true);
     await logout();
     setIsLoggingOut(false);
-    props.setPage("SEARCH");
+
+    const { pathname, search } = window.location;
+    if (pathname === "/") return;
+    navigate({ pathname: "/", search }, { replace: true });
   }
 
   return {

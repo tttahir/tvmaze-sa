@@ -1,14 +1,13 @@
-import { authenticate, makeShow } from "./fixtures/client";
+import { authenticate } from "./fixtures/client";
 import assert from "node:assert/strict";
 import test from "node:test";
 import React, { createElement } from "react";
 import { renderToString } from "react-dom/server";
-import { getFavoritesCount } from "store/favoritesCountStore";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import { startSessionRestore } from "store/session/sessionStore";
 import { expireSession } from "tasks/expireSession";
-import { usePresenter as useFavoritePresenter } from "components/ShowList/ShowListItem/FavoriteToggle/logic/usePresenter";
 import { usePresenter as useHeaderPresenter } from "App/Header/logic/usePresenter";
-import { usePresenter as useAppPresenter } from "App/logic/usePresenter";
-import { getPage, setPage } from "App/store/pageStore";
+import { requireSession } from "App/logic/requireSession";
 
 test.beforeEach((context) => {
   // Проверяем клиентские Presenter с текущим снимком стора при серверном рендере.
@@ -19,55 +18,67 @@ test.beforeEach((context) => {
   );
 });
 
-test("guest like opens login without a request or optimistic changes", async (context) => {
+test("direct favorites visit waits for session restoration", async (context) => {
   expireSession();
-  setPage("SEARCH");
-  const fetch = context.mock.method(globalThis, "fetch");
-  let presenter!: ReturnType<typeof useFavoritePresenter>;
-  let appPresenter!: ReturnType<typeof useAppPresenter>;
-  function Probe() {
-    presenter = useFavoritePresenter({ show: makeShow() });
-    appPresenter = useAppPresenter();
-    return null;
-  }
-  renderToString(createElement(Probe));
-  assert.equal(presenter.isDisabled, false);
-  assert.equal(presenter.isFavorite, false);
-  assert.equal(appPresenter.page, "SEARCH");
-  await presenter.handleToggle(true);
-  assert.equal(getPage(), "LOGIN");
-  renderToString(createElement(Probe));
-  assert.equal(appPresenter.page, "LOGIN");
-  assert.equal(fetch.mock.callCount(), 0);
-  assert.equal(getFavoritesCount(), 0);
+  startSessionRestore();
+  const fetch = context.mock.method(globalThis, "fetch", async () => {
+    return new Response("UNAUTHORIZED", { status: 401 });
+  });
+  const router = createMemoryRouter(
+    [{ path: "/login" }, { path: "/favorites", middleware: [requireSession] }],
+    { initialEntries: ["/favorites?query=dark"] },
+  );
+  context.after(() => router.dispose());
+  assert.equal(router.state.initialized, false);
+  await new Promise<void>((resolve) => {
+    const unsubscribe = router.subscribe(({ initialized }) => {
+      if (!initialized) return;
+      unsubscribe();
+      resolve();
+    });
+  });
+
+  assert.equal(router.state.location.pathname, "/login");
+  assert.equal(router.state.location.search, "?query=dark");
+  assert.equal(fetch.mock.callCount(), 1);
 });
 
-test("header exposes favorites only for an authenticated user", () => {
+test("header exposes favorites only for an authenticated user", (context) => {
   let presenter!: ReturnType<typeof useHeaderPresenter>;
   function Probe() {
-    presenter = useHeaderPresenter({ setPage: () => {} });
+    presenter = useHeaderPresenter();
     return null;
   }
+  const router = createMemoryRouter([{ path: "/", Component: Probe }]);
+  context.after(() => router.dispose());
   expireSession();
-  renderToString(createElement(Probe));
+  renderToString(createElement(RouterProvider, { router }));
   assert.equal(presenter.isAuthenticated, false);
   authenticate();
-  renderToString(createElement(Probe));
+  renderToString(createElement(RouterProvider, { router }));
   assert.equal(presenter.isAuthenticated, true);
   assert.equal(presenter.email, "alice@example.com");
 });
 
-test("App guards favorites when the page is set through the store", () => {
-  let presenter!: ReturnType<typeof useAppPresenter>;
-  function Probe() {
-    presenter = useAppPresenter();
-    return null;
-  }
+test("favorites middleware rechecks access when the route is revalidated", async (context) => {
+  const router = createMemoryRouter([
+    { path: "/" },
+    { path: "/login" },
+    { path: "/favorites", middleware: [requireSession] },
+  ]);
+  context.after(() => router.dispose());
+
   expireSession();
-  setPage("FAVORITES");
-  renderToString(createElement(Probe));
-  assert.equal(presenter.page, "LOGIN");
+  await router.navigate("/favorites?query=dark");
+  assert.equal(router.state.location.pathname, "/login");
+  assert.equal(router.state.location.search, "?query=dark");
+
   authenticate();
-  renderToString(createElement(Probe));
-  assert.equal(presenter.page, "FAVORITES");
+  await router.navigate("/favorites?query=dark");
+  assert.equal(router.state.location.pathname, "/favorites");
+
+  expireSession();
+  await router.revalidate();
+  assert.equal(router.state.location.pathname, "/login");
+  assert.equal(router.state.location.search, "?query=dark");
 });

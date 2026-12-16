@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { useNavigate, useRevalidator } from "react-router";
+import { useSessionStatus } from "store/session/sessionStore";
 import {
   useFavoritesStoreShows,
   useFavoritesStoreCurrentPage,
@@ -9,9 +11,11 @@ import {
 } from "../store";
 import { loadFavoritesPage } from "./tasks/loadFavoritesPage";
 import { getStatusMessage } from "./getStatusMessage";
-import type { FavoritesPageProps } from "../types";
 
-export function usePresenter(props: FavoritesPageProps) {
+export function usePresenter() {
+  const navigate = useNavigate();
+  const { revalidate } = useRevalidator();
+  const isAuthenticated = useSessionStatus() === "AUTHENTICATED";
   const shows = useFavoritesStoreShows();
   const page = useFavoritesStoreCurrentPage();
   const totalElements = useFavoritesStoreTotalElements();
@@ -23,11 +27,17 @@ export function usePresenter(props: FavoritesPageProps) {
     loadFavoritesPage();
   }, []);
 
+  useEffect(() => {
+    if (!isAuthenticated) revalidate();
+  }, [isAuthenticated, revalidate]);
+
   const isLoading = status === "LOADING";
   const statusMessage = getStatusMessage(status, totalElements);
 
   function handleHomeClick() {
-    props.setPage("SEARCH");
+    const { pathname, search } = window.location;
+    if (pathname === "/") return;
+    navigate({ pathname: "/", search });
   }
 
   return {

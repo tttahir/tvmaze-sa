@@ -1,6 +1,6 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { getSessionStatus } from "store/session/sessionStore";
-import { setPage } from "App/store/pageStore";
 import { toggleFavorite } from "./tasks/toggleFavorite";
 import {
   showFavoriteSuccessToast,
@@ -10,6 +10,7 @@ import {
 import type { FavoriteToggleProps } from "../types";
 
 export function usePresenter(props: FavoriteToggleProps) {
+  const navigate = useNavigate();
   // Состояние избранного намеренно контролируется локальным стейтом.
   // Синхронизация с сервером происходит через результат запроса: при успехе
   // подтверждаем новое значение, при ошибке откатываем оптимистичное.
@@ -22,11 +23,17 @@ export function usePresenter(props: FavoriteToggleProps) {
   const isUpdating = isOptimisticFavorite !== null;
   const isFavorite = isOptimisticFavorite ?? isConfirmedFavorite;
 
+  function openLogin(options?: { replace?: boolean }) {
+    const { pathname, search } = window.location;
+    if (pathname === "/login") return;
+    navigate({ pathname: "/login", search }, options);
+  }
+
   async function handleToggle(isNextFavorite: boolean) {
     // По решению проекта проверка авторизации здесь допустима и остаётся в Presenter,
     // чтобы открыть вход до оптимистичного обновления и показа успешного тоста.
     if (getSessionStatus() !== "AUTHENTICATED") {
-      setPage("LOGIN");
+      openLogin();
       return;
     }
 
@@ -41,7 +48,7 @@ export function usePresenter(props: FavoriteToggleProps) {
         setIsConfirmedFavorite(isNextFavorite);
       } else if (result.status === "UNAUTHORIZED") {
         dismissFavoriteToast(toastId);
-        setPage("LOGIN");
+        openLogin({ replace: true });
       } else if (result.status === "ERROR") {
         dismissFavoriteToast(toastId);
         showFavoriteErrorToast(props.show.name);

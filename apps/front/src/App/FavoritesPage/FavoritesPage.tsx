@@ -3,10 +3,9 @@ import { Pagination } from "components/Pagination/Pagination";
 import { Message } from "uikit/Message/Message";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { usePresenter } from "./logic/usePresenter";
-import type { FavoritesPageProps } from "./types";
 import styles from "./FavoritesPage.module.css";
 
-export function FavoritesPage(props: FavoritesPageProps) {
+export function FavoritesPage() {
   const {
     shows,
     page,
@@ -18,7 +17,7 @@ export function FavoritesPage(props: FavoritesPageProps) {
     statusMessage,
     handlePageChange,
     handleHomeClick,
-  } = usePresenter(props);
+  } = usePresenter();
 
   return (
     <div className={styles.results}>

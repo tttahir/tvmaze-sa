@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, SubmitEvent } from "react";
+import { useNavigate } from "react-router";
 import type { SessionError } from "@tvmaze-sa/types/sessions";
 import { errorMessages } from "./errorMessages";
 import { login } from "./tasks/login";
-import type { LoginPageProps } from "../types";
 
-export function usePresenter(props: LoginPageProps) {
+export function usePresenter() {
+  const navigate = useNavigate();
   // Состояние формы нужно только странице входа, поэтому храним его локально.
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -27,6 +28,12 @@ export function usePresenter(props: LoginPageProps) {
     setError(null);
   }
 
+  function openSearch(options?: { replace?: boolean }) {
+    const { pathname, search } = window.location;
+    if (pathname === "/") return;
+    navigate({ pathname: "/", search }, options);
+  }
+
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     // Не отправляем форму повторно, пока выполняется запрос входа.
@@ -44,11 +51,11 @@ export function usePresenter(props: LoginPageProps) {
       return;
     }
     // После успешного входа открываем поиск.
-    props.setPage("SEARCH");
+    openSearch({ replace: true });
   }
 
   function handleBack() {
-    props.setPage("SEARCH");
+    openSearch();
   }
 
   return {

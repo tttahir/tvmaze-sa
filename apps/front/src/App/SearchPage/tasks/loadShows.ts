@@ -1,6 +1,7 @@
 import { showsApi } from "lib/api";
 import type { SearchShowsParams } from "@tvmaze-sa/types/shows";
 import {
+  resetSearchStore,
   startRequestInSearchStore,
   completeRequestInSearchStore,
   failRequestInSearchStore,
@@ -15,12 +16,22 @@ export function cancelLoadShows() {
   activeController = null;
 }
 
-export async function loadShows(params: SearchShowsParams) {
+export async function loadShows(
+  params: SearchShowsParams,
+  { isNewQuery = false }: { isNewQuery?: boolean } = {},
+) {
   cancelLoadShows();
 
-  startRequestInSearchStore(params);
+  const query = params.query?.trim() ?? "";
+  const isLoading = Boolean(query);
 
-  if (!params.query) return;
+  if (isNewQuery || !isLoading) {
+    resetSearchStore(isLoading);
+  } else {
+    startRequestInSearchStore();
+  }
+
+  if (!isLoading) return;
 
   const controller = new AbortController();
   activeController = controller;
@@ -28,7 +39,7 @@ export async function loadShows(params: SearchShowsParams) {
 
   try {
     const result = await showsApi.searchShows(
-      { ...params, size: PAGE_SIZE },
+      { ...params, query, size: PAGE_SIZE },
       signal,
     );
 

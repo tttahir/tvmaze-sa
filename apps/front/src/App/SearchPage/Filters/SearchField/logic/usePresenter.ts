@@ -1,20 +1,28 @@
 import { useRef, useState } from "react";
 import type { ChangeEvent } from "react";
+import { useSearchParams } from "react-router";
 import {
-  readQueryFromUrl,
-  writeQueryToUrl,
+  buildSearchParams,
+  readSearchParams,
 } from "App/SearchPage/logic/queryUrl";
 import { useSearch } from "./useSearch";
 
 export function usePresenter() {
-  const [query, setQuery] = useState(readQueryFromUrl);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [query, setQuery] = useState(() => searchParams.get("query") ?? "");
   const inputRef = useRef<HTMLInputElement>(null);
   const { search, flushSearch } = useSearch();
 
   function updateQuery(value: string) {
+    const { params, isNewQuery } = buildSearchParams(searchParams, {
+      query: value,
+    });
+
     setQuery(value);
-    writeQueryToUrl(value);
-    search(value);
+    setSearchParams(params, { replace: true });
+    if (isNewQuery) {
+      search(readSearchParams(params));
+    }
   }
 
   function handleQueryChange(event: ChangeEvent<HTMLInputElement>) {

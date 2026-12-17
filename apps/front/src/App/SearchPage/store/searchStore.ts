@@ -1,12 +1,11 @@
 import { createStore } from "zustand/vanilla";
-import type {
-  SearchShowsError,
-  SearchShowsResponse,
-} from "@tvmaze-sa/types/shows";
+import type { SearchShowsError, Show } from "@tvmaze-sa/types/shows";
 
-export interface SearchState extends SearchShowsResponse {
-  query: string;
-  genre: string | null;
+export interface SearchState {
+  items: Show[];
+  genres: string[];
+  totalElements: number;
+  totalPages: number;
   error: SearchShowsError | null;
   isLoading: boolean;
   hasSearched: boolean;
@@ -14,11 +13,10 @@ export interface SearchState extends SearchShowsResponse {
 
 export const initialState: SearchState = {
   error: null,
-  query: "",
   items: [],
   genres: [],
-  pagination: { page: 1, size: 3, totalElements: 0, totalPages: 0 },
-  genre: null,
+  totalElements: 0,
+  totalPages: 0,
   isLoading: false,
   hasSearched: false,
 };

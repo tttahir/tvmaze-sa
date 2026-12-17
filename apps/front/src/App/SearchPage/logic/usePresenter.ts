@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useEffectEvent } from "react";
+import { useSearchParams } from "react-router";
 import { useSessionStatus } from "store/session/sessionStore";
 import {
   useSearchStoreShows,
@@ -6,31 +7,42 @@ import {
   useSearchStoreIsLoading,
   useSearchStoreError,
   useSearchStoreHasSearched,
-  useSearchStoreCurrentPage,
   useSearchStoreTotalPages,
 } from "App/SearchPage/store";
-import { cancelLoadShows } from "App/SearchPage/tasks/loadShows";
-import { searchShows } from "../tasks/searchShows";
-import { readQueryFromUrl } from "./queryUrl";
+import { cancelLoadShows, loadShows } from "App/SearchPage/tasks/loadShows";
 import { errorMessages } from "./errorMessages";
-import { changePage } from "./tasks/changePage";
 import { getStatusMessage } from "./getStatusMessage";
+import { buildSearchParams, readSearchParams } from "./queryUrl";
 
 export function usePresenter() {
   const sessionStatus = useSessionStatus();
+  const [searchParams, setSearchParams] = useSearchParams();
   const shows = useSearchStoreShows();
   const totalShows = useSearchStoreTotalShows();
   const isLoading = useSearchStoreIsLoading();
   const error = useSearchStoreError();
   const hasSearched = useSearchStoreHasSearched();
-  const page = useSearchStoreCurrentPage();
   const totalPages = useSearchStoreTotalPages();
+  const { page } = readSearchParams(searchParams);
+
+  const loadCurrentQuery = useEffectEvent(() => {
+    loadShows(readSearchParams(searchParams), { isNewQuery: true });
+  });
 
   useEffect(() => {
     if (sessionStatus === "INITIALIZING") return;
-    searchShows(readQueryFromUrl());
+    loadCurrentQuery();
     return cancelLoadShows;
   }, [sessionStatus]);
+
+  function handlePageChange(nextPage: number) {
+    if (nextPage === page) return;
+
+    const { params } = buildSearchParams(searchParams, { page: nextPage });
+
+    setSearchParams(params, { replace: true });
+    loadShows(readSearchParams(params));
+  }
 
   const statusMessage = getStatusMessage(
     isLoading,
@@ -47,6 +59,6 @@ export function usePresenter() {
     shows,
     page,
     totalPages,
-    handlePageChange: changePage,
+    handlePageChange,
   };
 }

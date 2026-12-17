@@ -1,19 +1,28 @@
+import { useSearchParams } from "react-router";
+import { useSearchStoreGenres } from "App/SearchPage/store";
 import {
-  useSearchStoreGenres,
-  useSearchStoreSelectedGenre,
-} from "App/SearchPage/store";
-import { changeGenre } from "./tasks/changeGenre";
+  buildSearchParams,
+  readSearchParams,
+} from "App/SearchPage/logic/queryUrl";
+import { loadShows } from "App/SearchPage/tasks/loadShows";
 
 export function usePresenter() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const genres = useSearchStoreGenres();
-  const selectedGenre = useSearchStoreSelectedGenre();
+  const selectedGenre = searchParams.get("genre");
+
+  function updateGenre(genre: string | null) {
+    const { params } = buildSearchParams(searchParams, { genre });
+    setSearchParams(params, { replace: true });
+    loadShows(readSearchParams(params));
+  }
 
   function handleValueChange(values: string[]) {
-    return changeGenre(values[0] ?? null);
+    return updateGenre(values[0] ?? null);
   }
 
   function handleReset() {
-    return changeGenre(null);
+    return updateGenre(null);
   }
 
   return {

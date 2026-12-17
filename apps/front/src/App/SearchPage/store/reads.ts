@@ -2,13 +2,6 @@ import { useStore } from "zustand";
 import type { SearchShowsError, Show } from "@tvmaze-sa/types/shows";
 import { searchStore, type SearchState } from "./searchStore";
 
-// Поисковый запрос
-const selectQuery = (state: SearchState): string => state.query;
-export const getSearchStoreQuery = (): string =>
-  selectQuery(searchStore.getState());
-export const useSearchStoreQuery = (): string =>
-  useStore(searchStore, selectQuery);
-
 // Найденные сериалы
 const selectShows = (state: SearchState): Show[] => state.items;
 export const getSearchStoreShows = (): Show[] =>
@@ -24,34 +17,18 @@ export const useSearchStoreGenres = (): string[] =>
   useStore(searchStore, selectGenres);
 
 // Общее количество найденных сериалов
-const selectTotalShows = (state: SearchState): number =>
-  state.pagination.totalElements;
+const selectTotalShows = (state: SearchState): number => state.totalElements;
 export const getSearchStoreTotalShows = (): number =>
   selectTotalShows(searchStore.getState());
 export const useSearchStoreTotalShows = (): number =>
   useStore(searchStore, selectTotalShows);
 
 // Общее количество страниц
-const selectTotalPages = (state: SearchState): number =>
-  state.pagination.totalPages;
+const selectTotalPages = (state: SearchState): number => state.totalPages;
 export const getSearchStoreTotalPages = (): number =>
   selectTotalPages(searchStore.getState());
 export const useSearchStoreTotalPages = (): number =>
   useStore(searchStore, selectTotalPages);
-
-// Текущая страница
-const selectCurrentPage = (state: SearchState): number => state.pagination.page;
-export const getSearchStoreCurrentPage = (): number =>
-  selectCurrentPage(searchStore.getState());
-export const useSearchStoreCurrentPage = (): number =>
-  useStore(searchStore, selectCurrentPage);
-
-// Выбранный жанр
-const selectSelectedGenre = (state: SearchState): string | null => state.genre;
-export const getSearchStoreSelectedGenre = (): string | null =>
-  selectSelectedGenre(searchStore.getState());
-export const useSearchStoreSelectedGenre = (): string | null =>
-  useStore(searchStore, selectSelectedGenre);
 
 // Состояние загрузки
 const selectIsLoading = (state: SearchState): boolean => state.isLoading;

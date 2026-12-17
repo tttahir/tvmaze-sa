@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useNavigate, useRevalidator } from "react-router";
-import { useSessionStatus } from "store/session/sessionStore";
+import { useSessionStatus } from "store/sessionStore";
 import {
   useFavoritesStoreShows,
   useFavoritesStoreCurrentPage,

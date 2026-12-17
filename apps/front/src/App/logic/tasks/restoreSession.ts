@@ -6,7 +6,7 @@ import {
   setGuestSession,
   startSessionRestore,
   failSessionRestore,
-} from "store/session/sessionStore";
+} from "store/sessionStore";
 
 let activeRequest: Promise<void> | null = null;
 

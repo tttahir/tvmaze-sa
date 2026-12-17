@@ -1,5 +1,5 @@
 import { sessionsApi } from "lib/api";
-import { getSessionUser, getSessionStatus } from "store/session/sessionStore";
+import { getSessionUser, getSessionStatus } from "store/sessionStore";
 import { expireSession } from "tasks/expireSession";
 
 export async function logout(): Promise<void> {

@@ -1,5 +1,5 @@
 import { loadFavorites } from "tasks/loadFavorites";
-import { getSessionStatus } from "store/session/sessionStore";
+import { getSessionStatus } from "store/sessionStore";
 import { getFavoritesStoreStatus } from "App/FavoritesPage/store/reads";
 import {
   startRequestInFavoritesStore,

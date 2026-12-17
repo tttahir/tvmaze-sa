@@ -1,6 +1,6 @@
 import { replace } from "react-router";
 import type { MiddlewareFunction } from "react-router";
-import { getSessionStatus } from "store/session/sessionStore";
+import { getSessionStatus } from "store/sessionStore";
 import { restoreSession } from "./tasks/restoreSession";
 
 export const requireSession: MiddlewareFunction = async ({ url }) => {

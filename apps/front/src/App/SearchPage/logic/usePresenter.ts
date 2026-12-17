@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent } from "react";
 import { useSearchParams } from "react-router";
-import { useSessionStatus } from "store/session/sessionStore";
+import { useSessionStatus } from "store/sessionStore";
 import {
   useSearchStoreShows,
   useSearchStoreTotalShows,

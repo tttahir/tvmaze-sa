@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { getSessionStatus, useSessionStatus } from "store/session/sessionStore";
+import { getSessionStatus, useSessionStatus } from "store/sessionStore";
 import { loadFavorites } from "tasks/loadFavorites";
 import { restoreSession } from "./tasks/restoreSession";
 

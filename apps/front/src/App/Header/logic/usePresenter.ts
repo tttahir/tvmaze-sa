@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { useFavoritesCount } from "store/favoritesCountStore";
-import { useSessionUser, useSessionStatus } from "store/session/sessionStore";
+import { useSessionUser, useSessionStatus } from "store/sessionStore";
 import { logout } from "./tasks/logout";
 
 export function usePresenter() {

@@ -47,7 +47,7 @@ export function usePresenter() {
 
     setIsSubmitting(false);
     if (loginError) {
-      setError(loginError);
+      setError(loginError.errorCode);
       return;
     }
     // После успешного входа открываем поиск.

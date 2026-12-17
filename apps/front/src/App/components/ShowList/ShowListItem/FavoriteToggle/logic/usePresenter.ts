@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { getSessionStatus } from "store/session/sessionStore";
+import { getSessionStatus } from "store/sessionStore";
 import { toggleFavorite } from "./tasks/toggleFavorite";
 import {
   showFavoriteSuccessToast,

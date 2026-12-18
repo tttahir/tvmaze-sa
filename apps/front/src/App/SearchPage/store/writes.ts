@@ -38,9 +38,3 @@ export const failRequestInSearchStore = (error: SearchShowsError): void => {
     isLoading: false,
   });
 };
-
-export function resetSearchFavorites(): void {
-  searchStore.setState((state) => ({
-    items: state.items.map((show) => ({ ...show, isFavorite: false })),
-  }));
-}

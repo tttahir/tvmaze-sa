@@ -20,10 +20,10 @@ export async function searchShows(
 
   if (result.errorCode) return result;
 
+  const userFavorites = email === null ? undefined : favoritesStore.get(email);
   const shows = result.data.map((show) => ({
     ...show,
-    isFavorite:
-      email !== null && favoritesStore[email]?.[show.id] !== undefined,
+    isFavorite: userFavorites?.[show.id] !== undefined,
   }));
   const genres = Array.from(new Set(shows.flatMap((show) => show.genres))).sort(
     (left, right) => left.localeCompare(right),

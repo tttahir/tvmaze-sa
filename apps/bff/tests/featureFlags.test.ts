@@ -3,9 +3,9 @@ import test from "node:test";
 import { featureFlagsStore } from "store/featureFlags.js";
 import { createServers } from "./fixtures/createServers.ts";
 
-const initialFlags = { ...featureFlagsStore.getState() };
-test.beforeEach(() => featureFlagsStore.setState(initialFlags));
-test.afterEach(() => featureFlagsStore.setState(initialFlags));
+const initialFlags = { ...featureFlagsStore.get() };
+test.beforeEach(() => featureFlagsStore.set(initialFlags));
+test.afterEach(() => featureFlagsStore.set(initialFlags));
 
 test("changes registered flags without a session", async (context) => {
   const server = await createServers(context);
@@ -24,7 +24,7 @@ test("changes registered flags without a session", async (context) => {
 });
 
 test("supports additional registered flags through the same endpoint", async (context) => {
-  featureFlagsStore.setState({
+  featureFlagsStore.set({
     ...initialFlags,
     isCompactSearchEnabled: false,
   });
@@ -63,5 +63,5 @@ test("rejects invalid values and unknown names without changing flags", async (c
     assert.equal(response.status, 404, name);
     assert.equal(await response.text(), "NOT_FOUND");
   }
-  assert.deepEqual(featureFlagsStore.getState(), initialFlags);
+  assert.deepEqual(featureFlagsStore.get(), initialFlags);
 });

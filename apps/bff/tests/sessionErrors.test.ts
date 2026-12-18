@@ -6,7 +6,11 @@ import { loginSession } from "./fixtures/loginSession.ts";
 
 test("rejects invalid email and malformed JSON without creating a session", async (context) => {
   const server = await createServers(context);
-  const count = Object.keys(sessionsStore).length;
+  const setSession = context.mock.method(
+    sessionsStore,
+    "set",
+    sessionsStore.set,
+  );
   const bodies = [
     {},
     [],
@@ -46,7 +50,7 @@ test("rejects invalid email and malformed JSON without creating a session", asyn
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
   });
   assert.equal(form.status, 400);
-  assert.equal(Object.keys(sessionsStore).length, count);
+  assert.equal(setSession.mock.callCount(), 0);
 });
 
 test("rejects unknown, malformed and prototype-like session IDs", async (context) => {

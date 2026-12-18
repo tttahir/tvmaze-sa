@@ -5,7 +5,7 @@ export interface FavoritesCountState {
   favoriteCount: number;
 }
 
-export const favoritesCountStore = createStore<FavoritesCountState>()(() => ({
+const favoritesCountStore = createStore<FavoritesCountState>()(() => ({
   favoriteCount: 0,
 }));
 

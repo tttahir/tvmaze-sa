@@ -5,7 +5,7 @@ import { deleteSession } from "./deleteSession.ts";
 export function createSession(email: string, previousSessionId: string | null) {
   const sessionId = randomUUID();
   const user = { email };
-  sessionsStore[sessionId] = user;
+  sessionsStore.set(sessionId, user);
   deleteSession(previousSessionId);
   return { sessionId, user };
 }

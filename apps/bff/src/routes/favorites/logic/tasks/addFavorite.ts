@@ -8,25 +8,24 @@ export async function addFavorite(
   email: string,
   showId: number,
 ): Promise<AddFavoriteResult> {
-  const favorite = favoritesStore[email]?.[showId];
-
-  if (favorite) {
-    favorite.show.isFavorite = true;
-    return { data: undefined };
-  }
+  let favorite = favoritesStore.get(email)?.[showId];
+  if (favorite?.show.isFavorite) return { data: undefined };
 
   try {
-    const result = await getShow(showId);
+    if (favorite) {
+      favorite = { ...favorite, show: { ...favorite.show, isFavorite: true } };
+    } else {
+      const result = await getShow(showId);
 
-    if (result.errorCode) {
-      return { errorCode: result.errorCode };
+      if (result.errorCode) return { errorCode: result.errorCode };
+
+      favorite = {
+        show: { ...result.data, isFavorite: true },
+        addedAt: Date.now(),
+      };
     }
 
-    const favorites = (favoritesStore[email] ??= {});
-    favorites[showId] = {
-      show: { ...result.data, isFavorite: true },
-      addedAt: Date.now(),
-    };
+    favoritesStore.set(email, showId, favorite);
 
     return { data: undefined };
   } catch {

@@ -7,12 +7,12 @@ export function setFeatureFlag(
   name: string,
   isEnabled: boolean,
 ): TaskResult<FeatureFlags, "NOT_FOUND"> {
-  const flags = featureFlagsStore.getState();
+  const flags = featureFlagsStore.get();
   if (!Object.hasOwn(flags, name)) return { errorCode: "NOT_FOUND" };
   if (flags[name] === isEnabled) return { data: flags };
 
   const nextFlags = { ...flags, [name]: isEnabled };
-  featureFlagsStore.setState(nextFlags);
+  featureFlagsStore.set(nextFlags);
   publishServerMessage({
     type: "FEATURE_FLAGS_UPDATED",
     payload: nextFlags,

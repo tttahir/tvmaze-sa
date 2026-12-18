@@ -5,6 +5,6 @@ import type { TaskResult } from "tasks/TaskResult.js";
 export function getSession(
   sessionId: string | null,
 ): TaskResult<User, "UNAUTHORIZED"> {
-  const user = sessionId ? sessionsStore[sessionId] : undefined;
+  const user = sessionId ? sessionsStore.get(sessionId) : undefined;
   return user ? { data: user } : { errorCode: "UNAUTHORIZED" };
 }

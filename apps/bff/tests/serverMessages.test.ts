@@ -11,13 +11,13 @@ test(
     timeout: 10_000,
   },
   async (context) => {
-    const previousFlags = featureFlagsStore.getState();
-    context.after(() => featureFlagsStore.setState(previousFlags));
+    const previousFlags = featureFlagsStore.get();
+    context.after(() => featureFlagsStore.set(previousFlags));
     const initialFlags = {
       isNewShowCardsEnabled: false,
       isCompactSearchEnabled: false,
     };
-    featureFlagsStore.setState(initialFlags);
+    featureFlagsStore.set(initialFlags);
     const server = await createServers(context);
     const first = await connectEventStream(server.baseUrl, context);
     const second = await connectEventStream(server.baseUrl, context);

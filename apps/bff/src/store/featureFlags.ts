@@ -4,10 +4,13 @@ let state: FeatureFlags = {
   isNewShowCardsEnabled: false,
 };
 
+// Для tasks одобрен доступ к флагам через get и set.
 export const featureFlagsStore = {
-  getState: (): FeatureFlags => state,
+  get(): FeatureFlags {
+    return state;
+  },
 
-  setState: (nextState: FeatureFlags): void => {
+  set(nextState: FeatureFlags): void {
     state = { ...nextState };
   },
 };

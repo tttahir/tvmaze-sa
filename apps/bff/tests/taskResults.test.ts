@@ -68,16 +68,16 @@ test("adding a favorite returns scenario errors and leaves favorites unchanged",
     assert.deepEqual(await addFavorite("failed@example.com", 1), {
       errorCode: entry.code,
     });
-    assert.equal(favoritesStore["failed@example.com"], undefined);
+    assert.equal(favoritesStore.get("failed@example.com"), undefined);
   }
 });
 
-test("adding a saved show restores its favorite flag without fetching or replacing it", async (context) => {
+test("adding a saved show restores its favorite flag without fetching it again", async (context) => {
   const favorite = {
     show: { ...shows[0], image: null, isFavorite: false },
     addedAt: 123,
   };
-  favoritesStore["saved@example.com"] = { [favorite.show.id]: favorite };
+  favoritesStore.set("saved@example.com", favorite.show.id, favorite);
   const fetch = context.mock.method(globalThis, "fetch", async () => {
     throw new Error("Unexpected upstream request");
   });
@@ -85,11 +85,10 @@ test("adding a saved show restores its favorite flag without fetching or replaci
   assert.deepEqual(await addFavorite("saved@example.com", favorite.show.id), {
     data: undefined,
   });
-  assert.equal(
-    favoritesStore["saved@example.com"]?.[favorite.show.id],
-    favorite,
+  assert.deepEqual(
+    favoritesStore.get("saved@example.com")?.[favorite.show.id],
+    { show: { ...favorite.show, isFavorite: true }, addedAt: 123 },
   );
-  assert.equal(favorite.show.isFavorite, true);
-  assert.equal(favorite.addedAt, 123);
+  assert.equal(favorite.show.isFavorite, false);
   assert.equal(fetch.mock.callCount(), 0);
 });

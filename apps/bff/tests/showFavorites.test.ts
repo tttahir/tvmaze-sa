@@ -1,11 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { favoritesStore } from "store/favorites.js";
 import { createAuthenticatedServer as createServers } from "./fixtures/createAuthenticatedServer.ts";
-
-test.beforeEach(() => {
-  for (const email of Object.keys(favoritesStore)) delete favoritesStore[email];
-});
 
 test("returns current favorite flags in cached searches across favorites pages", async (context) => {
   const server = await createServers(context);

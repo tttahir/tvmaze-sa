@@ -2,13 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { FavoritesResponse } from "@tvmaze-sa/types/favorites";
 import { tvMazeApi } from "lib/tvMaze/core/tvMazeApi.js";
-import { favoritesStore } from "store/favorites.js";
 import { createAuthenticatedServer } from "./fixtures/createAuthenticatedServer.ts";
 import { shows } from "./fixtures/shows.ts";
-
-test.beforeEach(() => {
-  for (const email of Object.keys(favoritesStore)) delete favoritesStore[email];
-});
 
 test("favorites adapt summaries when loading a show directly from TVmaze", async (context) => {
   const show = {
@@ -18,7 +13,10 @@ test("favorites adapt summaries when loading a show directly from TVmaze", async
     summary: "<p>A <b>show</b> &amp; more</p>",
   };
   const getShow = context.mock.method(tvMazeApi, "getShow", async () => show);
-  const server = await createAuthenticatedServer(context);
+  const server = await createAuthenticatedServer(
+    context,
+    "summary@example.com",
+  );
 
   const added = await server.apiRequest(`/favorites/${show.id}`, {
     method: "PUT",
@@ -50,7 +48,7 @@ test("favorites preserve decoded text from the search cache without parsing it a
   const getShow = context.mock.method(tvMazeApi, "getShow", async () => {
     throw new Error("Expected the adapted show from the cache");
   });
-  const server = await createAuthenticatedServer(context);
+  const server = await createAuthenticatedServer(context, "cached@example.com");
   const search = await server.search("query=cached-summary");
   assert.equal(search.items[0].summary, "<b>Literal</b> &amp;");
 

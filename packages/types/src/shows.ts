@@ -16,9 +16,8 @@ interface Link {
   name?: string;
 }
 
-export interface Show {
+export interface TvMazeShow {
   id: number;
-  isFavorite: boolean;
   url: string;
   name: string;
   type: string;
@@ -41,7 +40,7 @@ export interface Show {
     thetvdb: number | null;
     imdb: string | null;
   };
-  image: { medium: string; original: string } | null;
+  image: { medium?: string | null; original?: string | null } | null;
   summary: string | null;
   updated: number;
   _links: {
@@ -49,6 +48,14 @@ export interface Show {
     previousepisode?: Link;
     nextepisode?: Link;
   };
+}
+
+export type CatalogShow = Omit<TvMazeShow, "image"> & {
+  image: string | null;
+};
+
+export interface Show extends CatalogShow {
+  isFavorite: boolean;
 }
 
 export interface SearchShowsParams {

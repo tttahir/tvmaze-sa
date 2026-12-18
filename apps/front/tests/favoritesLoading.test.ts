@@ -1,13 +1,17 @@
 import { authenticate, deferred, favoritesData } from "./fixtures/client";
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getSessionStatus } from "store/session/sessionStore";
+import { getSessionStatus } from "store/sessionStore";
 import { getFavoritesCount } from "store/favoritesCountStore";
 import { favoritesStore } from "App/FavoritesPage/store/favoritesStore";
+import { resetFavoritesStore } from "App/FavoritesPage/store/writes";
 import { loadFavoritesPage } from "App/FavoritesPage/logic/tasks/loadFavoritesPage";
 import { expireSession } from "tasks/expireSession";
 
-test.beforeEach(() => authenticate());
+test.beforeEach(() => {
+  authenticate();
+  resetFavoritesStore();
+});
 
 test("loads the first page and ignores duplicate calls while loading", async (context) => {
   const response = deferred<Response>();

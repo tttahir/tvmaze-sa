@@ -1,11 +1,11 @@
 import { authenticate } from "./fixtures/client";
 import assert from "node:assert/strict";
 import test from "node:test";
-import { Api } from "api/Api";
-import { ApiError } from "api/ApiError";
+import { Api } from "lib/api/core/Api";
+import { ApiError } from "lib/api/core/ApiError";
 import { login } from "App/LoginPage/logic/tasks/login";
 import { restoreSession } from "App/logic/tasks/restoreSession";
-import { getSessionStatus } from "store/session/sessionStore";
+import { getSessionStatus } from "store/sessionStore";
 
 const api = new Api({ baseUrl: "http://client.test/api" });
 
@@ -76,5 +76,5 @@ test("login preserves the invalid parameters error", async (context) => {
     "fetch",
     async () => new Response("INVALID_PARAMS", { status: 400 }),
   );
-  assert.equal(await login("invalid"), "INVALID_PARAMS");
+  assert.deepEqual(await login("invalid"), { errorCode: "INVALID_PARAMS" });
 });

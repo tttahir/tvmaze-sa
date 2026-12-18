@@ -1,0 +1,55 @@
+.poster,
+.title,
+.action,
+.genres,
+.line {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+}
+
+.poster {
+  aspect-ratio: 210 / 295;
+  border-radius: var(--radius-md);
+}
+
+.content {
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  width: 65%;
+  height: 26px;
+}
+
+.action {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+}
+
+.genres {
+  width: 45%;
+  height: 14px;
+  margin-top: 8px;
+}
+
+.summary {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.line {
+  height: 14px;
+}
+
+.line:last-child {
+  width: 70%;
+}

@@ -1,16 +1,18 @@
 import type { SessionError } from "@tvmaze-sa/types/sessions";
-import { sessionsApi } from "api/sessions/sessions.api";
-import { setAuthenticatedSession } from "store/session/sessionStore";
+import { sessionsApi } from "lib/api";
+import { setAuthenticatedSession } from "store/sessionStore";
 import { resetClientFavorites } from "tasks/resetClientFavorites";
 
-export async function login(email: string): Promise<SessionError | null> {
+type LoginError = { errorCode: SessionError };
+
+export async function login(email: string): Promise<LoginError | null> {
   try {
     const result = await sessionsApi.createSession(email.trim());
-    if (typeof result === "string") return result;
+    if (typeof result === "string") return { errorCode: result };
     setAuthenticatedSession(result.user);
     resetClientFavorites();
     return null;
   } catch {
-    return "SERVICE_UNAVAILABLE";
+    return { errorCode: "SERVICE_UNAVAILABLE" };
   }
 }

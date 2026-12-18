@@ -1,0 +1,38 @@
+.list {
+  container: shows / inline-size;
+  display: grid;
+  gap: 24px;
+}
+
+.list[data-design="POSTER"] {
+  justify-content: center;
+  grid-template-columns: minmax(0, 300px);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .list {
+    animation: appear var(--transition);
+  }
+
+  .list[data-loading="true"] {
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+}

@@ -1,5 +1,5 @@
 import type { Show } from "@tvmaze-sa/types/shows";
-import { setAuthenticatedSession } from "store/session/sessionStore";
+import { setAuthenticatedSession } from "store/sessionStore";
 import { resetClientFavorites } from "tasks/resetClientFavorites";
 
 Object.defineProperty(globalThis, "window", {

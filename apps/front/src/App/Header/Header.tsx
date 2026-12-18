@@ -1,10 +1,9 @@
 import { HeartIcon, SignOutIcon } from "@phosphor-icons/react";
 import { Button } from "uikit/Button/Button";
 import { usePresenter } from "./logic/usePresenter";
-import type { HeaderProps } from "./types";
 import styles from "./Header.module.css";
 
-export function Header(props: HeaderProps) {
+export function Header() {
   const {
     favoriteCount,
     isAuthenticated,
@@ -14,7 +13,7 @@ export function Header(props: HeaderProps) {
     handleFavoritesClick,
     handleLoginClick,
     handleLogout,
-  } = usePresenter(props);
+  } = usePresenter();
 
   return (
     <header className={styles.header}>

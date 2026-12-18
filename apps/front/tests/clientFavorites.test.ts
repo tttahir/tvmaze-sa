@@ -1,16 +1,14 @@
-import { authenticate, favoritesData } from "./fixtures/client";
+import { authenticate } from "./fixtures/client";
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getSessionStatus } from "store/session/sessionStore";
+import { getSessionStatus } from "store/sessionStore";
 import {
   getFavoritesCount,
   setFavoritesCount,
 } from "store/favoritesCountStore";
-import { searchStore } from "App/SearchPage/store/searchStore";
-import { favoritesStore } from "App/FavoritesPage/store/favoritesStore";
 import { expireSession } from "tasks/expireSession";
 import { loadFavorites } from "tasks/loadFavorites";
-import { toggleFavorite } from "components/ShowList/ShowCard/FavoriteToggle/logic/tasks/toggleFavorite";
+import { toggleFavorite } from "App/components/ShowList/ShowListItem/FavoriteToggle/logic/tasks/toggleFavorite";
 
 test.beforeEach(() => expireSession());
 
@@ -59,10 +57,8 @@ test("request failure rolls back the optimistic count", async (context) => {
   assert.equal(getFavoritesCount(), 4);
 });
 
-test("401 clears the session, count, list and search flags", async (context) => {
+test("401 clears the session and favorites count", async (context) => {
   authenticate();
-  searchStore.setState({ items: favoritesData().items });
-  favoritesStore.setState(favoritesData());
   setFavoritesCount(1);
   context.mock.method(
     globalThis,
@@ -75,6 +71,4 @@ test("401 clears the session, count, list and search flags", async (context) => 
   );
   assert.equal(getSessionStatus(), "GUEST");
   assert.equal(getFavoritesCount(), 0);
-  assert.deepEqual(favoritesStore.getState().items, []);
-  assert.equal(searchStore.getState().items[0].isFavorite, false);
 });

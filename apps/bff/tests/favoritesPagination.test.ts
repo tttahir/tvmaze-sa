@@ -4,10 +4,6 @@ import type { FavoritesResponse } from "@tvmaze-sa/types/favorites";
 import { favoritesStore } from "store/favorites.js";
 import { createAuthenticatedServer as createServers } from "./fixtures/createAuthenticatedServer.ts";
 
-test.beforeEach(() => {
-  for (const email of Object.keys(favoritesStore)) delete favoritesStore[email];
-});
-
 test("paginates newest favorites first and marks each show as favorite", async (context) => {
   const server = await createServers(context);
   let now = Date.now();
@@ -69,7 +65,8 @@ test("paginates newest favorites first and marks each show as favorite", async (
 });
 
 test("validates pagination only when reading favorites", async (context) => {
-  const server = await createServers(context);
+  const email = "pagination-validation@example.com";
+  const server = await createServers(context, email);
   for (const query of [
     "page=0",
     "page=1.5",
@@ -82,7 +79,7 @@ test("validates pagination only when reading favorites", async (context) => {
     assert.equal(await response.text(), "INVALID_PARAMS");
   }
   assert.equal(server.requests.length, 0);
-  assert.deepEqual(favoritesStore["alice@example.com"] ?? {}, {});
+  assert.deepEqual(favoritesStore.get(email) ?? {}, {});
 
   await server.search("query=favorites-query-validation");
   const added = await server.apiRequest("/favorites/1?page=0&size=0", {
@@ -90,15 +87,12 @@ test("validates pagination only when reading favorites", async (context) => {
   });
   assert.equal(added.status, 204);
   assert.equal(await added.text(), "");
-  assert.equal(
-    Object.keys(favoritesStore["alice@example.com"] ?? {}).length,
-    1,
-  );
+  assert.equal(Object.keys(favoritesStore.get(email) ?? {}).length, 1);
 
   const removed = await server.apiRequest("/favorites/1?page=0&size=0", {
     method: "DELETE",
   });
   assert.equal(removed.status, 204);
   assert.equal(await removed.text(), "");
-  assert.deepEqual(favoritesStore["alice@example.com"], {});
+  assert.deepEqual(favoritesStore.get(email), {});
 });

@@ -13,6 +13,8 @@ export interface ButtonProps extends BaseButtonProps {
 export function Button(props: ButtonProps) {
   const { loading, ...buttonProps } = props;
 
+  // Блокировка при загрузке — часть поведения кнопки.
+  // Отдельный Presenter для этого преобразования пропсов избыточен.
   return (
     <BaseButton
       {...buttonProps}

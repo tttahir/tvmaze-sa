@@ -1,10 +1,11 @@
 import { loadFavorites } from "tasks/loadFavorites";
-import { getSessionStatus } from "store/session/sessionStore";
+import { getSessionStatus } from "store/sessionStore";
 import { getFavoritesStoreStatus } from "App/FavoritesPage/store/reads";
 import {
   startRequestInFavoritesStore,
   completeRequestInFavoritesStore,
   failRequestInFavoritesStore,
+  resetFavoritesStore,
 } from "App/FavoritesPage/store/writes";
 
 export async function loadFavoritesPage(page = 1): Promise<void> {
@@ -21,5 +22,7 @@ export async function loadFavoritesPage(page = 1): Promise<void> {
     completeRequestInFavoritesStore(result.data);
   } else if (result.status === "ERROR") {
     failRequestInFavoritesStore("SERVICE_UNAVAILABLE");
+  } else {
+    resetFavoritesStore();
   }
 }

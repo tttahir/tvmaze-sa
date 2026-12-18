@@ -34,7 +34,7 @@ sessionsRouter.post("/login", (request, response) => {
   // При повторном входе новая сессия заменяет предыдущую.
   const previousSessionId = readSessionId(request.get("Cookie"));
   const { sessionId, user } = createSession(email, previousSessionId);
-  // В cookie отправляем только ID; email хранится на сервере в sessionsStore.
+  // В cookie отправляем только ID. Email хранится в сессии на сервере.
   response.cookie(SESSION_COOKIE_NAME, sessionId, getSessionCookieOptions());
   response.status(201).json({ user });
 });

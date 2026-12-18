@@ -1,4 +1,4 @@
-import { sessionsApi } from "api/sessions/sessions.api";
+import { sessionsApi } from "lib/api";
 import {
   getSessionUser,
   getSessionStatus,
@@ -6,7 +6,7 @@ import {
   setGuestSession,
   startSessionRestore,
   failSessionRestore,
-} from "store/session/sessionStore";
+} from "store/sessionStore";
 
 let activeRequest: Promise<void> | null = null;
 

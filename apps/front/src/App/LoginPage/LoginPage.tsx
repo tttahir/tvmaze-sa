@@ -3,10 +3,9 @@ import { Button } from "uikit/Button/Button";
 import { Message } from "uikit/Message/Message";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { usePresenter } from "./logic/usePresenter";
-import type { LoginPageProps } from "./types";
 import styles from "./LoginPage.module.css";
 
-export function LoginPage(props: LoginPageProps) {
+export function LoginPage() {
   const {
     email,
     isSubmitting,
@@ -14,7 +13,7 @@ export function LoginPage(props: LoginPageProps) {
     handleEmailChange,
     handleSubmit,
     handleBack,
-  } = usePresenter(props);
+  } = usePresenter();
 
   return (
     <div className={styles.page}>

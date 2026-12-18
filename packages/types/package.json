@@ -12,6 +12,12 @@
     },
     "./shows": {
       "types": "./dist/shows.d.ts"
+    },
+    "./featureFlags": {
+      "types": "./dist/featureFlags.d.ts"
+    },
+    "./serverMessages": {
+      "types": "./dist/serverMessages.d.ts"
     }
   },
   "files": [

@@ -1,20 +1,23 @@
 import { useEffect, useState } from "react";
 import debounce from "lodash/debounce";
-import { cancelLoadShows } from "App/SearchPage/tasks/loadShows";
-import { searchShows } from "App/SearchPage/tasks/searchShows";
+import type { SearchShowsParams } from "@tvmaze-sa/types/shows";
+import {
+  cancelLoadShows,
+  loadShows,
+} from "App/SearchPage/logic/tasks/loadShows";
 
 const SEARCH_DEBOUNCE_DELAY = 350;
 
 export function useSearch() {
   const [debouncedSearch] = useState(() =>
-    debounce(searchShows, SEARCH_DEBOUNCE_DELAY),
+    debounce(loadShows, SEARCH_DEBOUNCE_DELAY),
   );
 
   useEffect(() => () => debouncedSearch.cancel(), [debouncedSearch]);
 
-  function search(value: string) {
+  function search(params: SearchShowsParams) {
     cancelLoadShows();
-    debouncedSearch(value);
+    debouncedSearch(params, { isNewQuery: true });
   }
 
   return { search, flushSearch: debouncedSearch.flush };

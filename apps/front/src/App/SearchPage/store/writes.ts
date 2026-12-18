@@ -1,26 +1,15 @@
 import type {
   SearchShowsError,
-  SearchShowsParams,
   SearchShowsResponse,
 } from "@tvmaze-sa/types/shows";
 import { initialState, searchStore } from "./searchStore";
 
-export const startRequestInSearchStore = ({
-  query = "",
-  page = 1,
-  genre,
-}: SearchShowsParams): void => {
-  searchStore.setState((state) => ({
-    ...(query === state.query ? {} : initialState),
-    query,
-    pagination: {
-      ...(query === state.query ? state.pagination : initialState.pagination),
-      page,
-    },
-    genre: genre ?? null,
-    isLoading: Boolean(query),
-    error: null,
-  }));
+export const resetSearchStore = (isLoading: boolean): void => {
+  searchStore.setState({ ...initialState, isLoading });
+};
+
+export const startRequestInSearchStore = (): void => {
+  searchStore.setState({ isLoading: true, error: null });
 };
 
 export const completeRequestInSearchStore = ({
@@ -31,7 +20,8 @@ export const completeRequestInSearchStore = ({
   searchStore.setState({
     items,
     genres,
-    pagination,
+    totalElements: pagination.totalElements,
+    totalPages: pagination.totalPages,
     error: null,
     hasSearched: true,
     isLoading: false,
@@ -43,13 +33,8 @@ export const failRequestInSearchStore = (error: SearchShowsError): void => {
     error,
     items: [],
     genres: [],
-    pagination: initialState.pagination,
+    totalElements: initialState.totalElements,
+    totalPages: initialState.totalPages,
     isLoading: false,
   });
 };
-
-export function resetSearchFavorites(): void {
-  searchStore.setState((state) => ({
-    items: state.items.map((show) => ({ ...show, isFavorite: false })),
-  }));
-}

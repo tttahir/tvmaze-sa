@@ -1,7 +1,7 @@
 import { authenticate, deferred } from "./fixtures/client";
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getSessionUser } from "store/session/sessionStore";
+import { getSessionUser } from "store/sessionStore";
 import { logout } from "App/Header/logic/tasks/logout";
 
 test("a late logout does not clear a newer local session", async (context) => {

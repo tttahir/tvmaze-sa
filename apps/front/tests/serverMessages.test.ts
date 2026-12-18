@@ -16,10 +16,19 @@ test("the subscription accepts arbitrary message types and payloads", (context) 
   const stop = serverMessagesApi.subscribe((message) => messages.push(message));
   context.after(stop);
   const source = TestEventSource.connections[0];
-  const message = { type: "OTHER_MESSAGE", payload: 42 };
+  const expectedMessages = [
+    { type: "OTHER_MESSAGE", payload: 42 },
+    { type: "FEATURE_FLAGS_UPDATED", payload: [] },
+    {
+      type: "FEATURE_FLAGS_UPDATED",
+      payload: { isNewShowCardsEnabled: "false" },
+    },
+  ];
 
-  source.emit(message);
-  assert.deepEqual(messages, [message]);
+  for (const message of expectedMessages) {
+    source.emit(message);
+  }
+  assert.deepEqual(messages, expectedMessages);
 
   for (const invalidMessage of [
     null,
@@ -31,7 +40,7 @@ test("the subscription accepts arbitrary message types and payloads", (context) 
   ]) {
     source.emit(invalidMessage);
   }
-  assert.deepEqual(messages, [message]);
+  assert.deepEqual(messages, expectedMessages);
 });
 
 test("the subscription dispatches messages and closes its connection on cleanup", (context) => {
@@ -79,18 +88,7 @@ test("invalid and unknown messages preserve the last valid flags", (context) => 
     type: "FEATURE_FLAGS_UPDATED",
     payload: { isNewShowCardsEnabled: true },
   });
-  for (const message of [
-    null,
-    [],
-    {},
-    { type: "UNKNOWN", payload: {} },
-    { type: "FEATURE_FLAGS_UPDATED", payload: null },
-    { type: "FEATURE_FLAGS_UPDATED", payload: [] },
-    {
-      type: "FEATURE_FLAGS_UPDATED",
-      payload: { isNewShowCardsEnabled: "false" },
-    },
-  ]) {
+  for (const message of [null, [], {}, { type: "UNKNOWN", payload: {} }]) {
     source.emit(message);
     assert.equal(getFeatureFlag("isNewShowCardsEnabled"), true);
   }

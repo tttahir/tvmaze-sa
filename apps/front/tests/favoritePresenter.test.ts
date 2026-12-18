@@ -4,7 +4,7 @@ import test from "node:test";
 import React, { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { startSessionRestore } from "store/session/sessionStore";
+import { startSessionRestore } from "store/sessionStore";
 import { expireSession } from "tasks/expireSession";
 import { usePresenter as useHeaderPresenter } from "App/Header/logic/usePresenter";
 import { requireSession } from "App/logic/requireSession";

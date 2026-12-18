@@ -5,18 +5,16 @@ import type { GetShowsResult } from "../types.js";
 import { adaptShow } from "./adaptShow.js";
 
 export async function getShows(query?: string): Promise<GetShowsResult> {
-  const cachedShows = tvMazeCache.get(query);
-
-  if (cachedShows) {
-    return { data: cachedShows };
-  }
-
   try {
-    const results = await tvMazeApi.searchShows(query);
-    const shows = results.map(({ show }) => adaptShow(show));
-    tvMazeCache.set(query, shows);
+    const cachedResults = tvMazeCache.get(query);
+    const results = cachedResults ?? (await tvMazeApi.searchShows(query));
+    const data = results.map(({ show }) => adaptShow(show));
 
-    return { data: shows };
+    if (cachedResults === undefined) {
+      tvMazeCache.set(query, results);
+    }
+
+    return { data };
   } catch (error) {
     return {
       errorCode:

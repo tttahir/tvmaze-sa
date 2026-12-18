@@ -36,7 +36,7 @@ test("favorites adapt summaries when loading a show directly from TVmaze", async
   assert.equal(getShow.mock.calls[0].arguments[0], show.id);
 });
 
-test("favorites preserve decoded text from the search cache without parsing it again", async (context) => {
+test("favorites adapt summaries from cached TVmaze shows", async (context) => {
   const show = {
     ...shows[0],
     id: 301,
@@ -46,7 +46,7 @@ test("favorites preserve decoded text from the search cache without parsing it a
     { score: 1, show },
   ]);
   const getShow = context.mock.method(tvMazeApi, "getShow", async () => {
-    throw new Error("Expected the adapted show from the cache");
+    throw new Error("Expected the show from the search cache");
   });
   const server = await createAuthenticatedServer(context, "cached@example.com");
   const search = await server.search("query=cached-summary");

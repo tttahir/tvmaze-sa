@@ -1,5 +1,8 @@
-import type { CatalogShow } from "types/shows.js";
+import type { TvMazeShow } from "@tvmaze-sa/types/shows";
 
-export type TvMazeShow = Omit<CatalogShow, "image"> & {
-  image: { medium?: string | null; original?: string | null } | null;
-};
+export type { TvMazeShow };
+
+export interface ShowSearchResult {
+  score: number;
+  show: TvMazeShow;
+}

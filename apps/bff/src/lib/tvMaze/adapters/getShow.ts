@@ -6,13 +6,8 @@ import { adaptShow } from "./adaptShow.js";
 
 export async function getShow(showId: number): Promise<GetShowResult> {
   try {
-    const cachedShow = getCachedTvMazeShow(showId);
-
-    if (cachedShow) {
-      return { data: cachedShow };
-    }
-
-    const show = await tvMazeApi.getShow(showId);
+    const show =
+      getCachedTvMazeShow(showId) ?? (await tvMazeApi.getShow(showId));
 
     return { data: adaptShow(show) };
   } catch (error) {

@@ -6,7 +6,7 @@ import type { TvMazeShow } from "lib/tvMaze/core/types.js";
 import { createAuthenticatedServer } from "./fixtures/createAuthenticatedServer.ts";
 import { shows } from "./fixtures/shows.ts";
 
-test("search adapts image URLs before caching and adding favorites", async (context) => {
+test("search and favorites adapt image URLs from cached shows", async (context) => {
   const images: [TvMazeShow["image"], string | null][] = [
     [null, null],
     [

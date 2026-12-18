@@ -1,10 +1,5 @@
-import type { TvMazeShow } from "./types.js";
+import type { ShowSearchResult, TvMazeShow } from "./types.js";
 import { TvMazeApiError } from "./TvMazeApiError.js";
-
-interface ShowSearchResult {
-  score: number;
-  show: TvMazeShow;
-}
 
 interface RequestOptions {
   params?: Record<string, string | undefined>;

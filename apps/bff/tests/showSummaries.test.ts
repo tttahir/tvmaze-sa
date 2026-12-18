@@ -4,7 +4,7 @@ import { tvMazeApi } from "lib/tvMaze/core/tvMazeApi.js";
 import { createServers } from "./fixtures/createServers.ts";
 import { shows } from "./fixtures/shows.ts";
 
-test("search returns plain text summaries and caches the adapted shows", async (context) => {
+test("search returns plain text summaries for fresh and cached shows", async (context) => {
   const summaries: [string | null, string | null][] = [
     [null, null],
     ["", null],

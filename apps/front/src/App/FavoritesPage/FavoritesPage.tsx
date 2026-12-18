@@ -10,10 +10,9 @@ export function FavoritesPage() {
     shows,
     page,
     totalPages,
-    status,
     isLoading,
     isShowListVisible,
-    error,
+    errorMessage,
     statusMessage,
     handlePageChange,
     handleHomeClick,
@@ -24,7 +23,7 @@ export function FavoritesPage() {
       <Breadcrumbs currentPageLabel="Избранное" onHomeClick={handleHomeClick} />
       <h1 className={styles.title}>Избранные шоу</h1>
       {statusMessage && <Message>{statusMessage}</Message>}
-      {status === "ERROR" && <Message type="error">{error}</Message>}
+      {errorMessage && <Message type="error">{errorMessage}</Message>}
       {isShowListVisible && <ShowList shows={shows} isLoading={isLoading} />}
       {totalPages > 1 && (
         <Pagination

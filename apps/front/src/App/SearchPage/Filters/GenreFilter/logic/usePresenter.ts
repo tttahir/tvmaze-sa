@@ -4,7 +4,7 @@ import {
   buildSearchParams,
   readSearchParams,
 } from "App/SearchPage/logic/queryUrl";
-import { loadShows } from "App/SearchPage/tasks/loadShows";
+import { loadShows } from "App/SearchPage/logic/tasks/loadShows";
 
 export function usePresenter() {
   const [searchParams, setSearchParams] = useSearchParams();

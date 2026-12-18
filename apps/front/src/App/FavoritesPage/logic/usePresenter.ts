@@ -7,7 +7,6 @@ import {
   useFavoritesStoreTotalElements,
   useFavoritesStoreTotalPages,
   useFavoritesStoreStatus,
-  useFavoritesStoreError,
 } from "../store";
 import { loadFavoritesPage } from "./tasks/loadFavoritesPage";
 import { getStatusMessage } from "./getStatusMessage";
@@ -22,7 +21,6 @@ export function usePresenter() {
   const totalElements = useFavoritesStoreTotalElements();
   const totalPages = useFavoritesStoreTotalPages();
   const status = useFavoritesStoreStatus();
-  const error = useFavoritesStoreError();
 
   useEffect(() => {
     loadFavoritesPage();
@@ -44,10 +42,9 @@ export function usePresenter() {
     shows,
     page,
     totalPages,
-    status,
     isLoading,
     isShowListVisible: isLoading || shows.length > 0,
-    error: error ? "Не удалось загрузить избранное." : null,
+    errorMessage: status === "ERROR" ? "Не удалось загрузить избранное." : null,
     statusMessage,
     handlePageChange: loadFavoritesPage,
     handleHomeClick,

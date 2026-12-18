@@ -9,7 +9,7 @@ import {
   useSearchStoreHasSearched,
   useSearchStoreTotalPages,
 } from "App/SearchPage/store";
-import { cancelLoadShows, loadShows } from "App/SearchPage/tasks/loadShows";
+import { cancelLoadShows, loadShows } from "./tasks/loadShows";
 import { errorMessages } from "./errorMessages";
 import { getStatusMessage } from "./getStatusMessage";
 import { buildSearchParams, readSearchParams } from "./queryUrl";

@@ -1,6 +1,7 @@
 import type { ServerMessage } from "@tvmaze-sa/types/serverMessages";
 import { Api } from "../core/Api";
 
+// SSE-адаптер проверяет общий формат сообщения и передаёт payload как есть.
 function isServerMessage(value: unknown): value is ServerMessage {
   return (
     value !== null &&

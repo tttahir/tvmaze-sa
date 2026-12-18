@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import debounce from "lodash/debounce";
 import type { SearchShowsParams } from "@tvmaze-sa/types/shows";
-import { cancelLoadShows, loadShows } from "App/SearchPage/tasks/loadShows";
+import {
+  cancelLoadShows,
+  loadShows,
+} from "App/SearchPage/logic/tasks/loadShows";
 
 const SEARCH_DEBOUNCE_DELAY = 350;
 

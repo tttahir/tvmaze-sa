@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { openServerMessageStream } from "lib/serverMessages/index.js";
-import { getFeatureFlags } from "tasks/getFeatureFlags.js";
+import { getFeatureFlags } from "./logic/tasks/getFeatureFlags.ts";
 
 export const eventsRouter = Router();
 

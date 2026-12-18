@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { getSessionStatus } from "store/sessionStore";
 import { toggleFavorite } from "./tasks/toggleFavorite";
 import {
@@ -11,6 +11,7 @@ import type { FavoriteToggleProps } from "../types";
 
 export function usePresenter(props: FavoriteToggleProps) {
   const navigate = useNavigate();
+  const { pathname, search } = useLocation();
   // Состояние избранного намеренно контролируется локальным стейтом.
   // Синхронизация с сервером происходит через результат запроса: при успехе
   // подтверждаем новое значение, при ошибке откатываем оптимистичное.
@@ -24,7 +25,6 @@ export function usePresenter(props: FavoriteToggleProps) {
   const isFavorite = isOptimisticFavorite ?? isConfirmedFavorite;
 
   function openLogin(options?: { replace?: boolean }) {
-    const { pathname, search } = window.location;
     if (pathname === "/login") return;
     navigate({ pathname: "/login", search }, options);
   }

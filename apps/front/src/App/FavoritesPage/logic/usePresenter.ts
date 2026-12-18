@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useNavigate, useRevalidator } from "react-router";
+import { useLocation, useNavigate, useRevalidator } from "react-router";
 import { useSessionStatus } from "store/sessionStore";
 import {
   useFavoritesStoreShows,
@@ -14,6 +14,7 @@ import { getStatusMessage } from "./getStatusMessage";
 
 export function usePresenter() {
   const navigate = useNavigate();
+  const { pathname, search } = useLocation();
   const { revalidate } = useRevalidator();
   const isAuthenticated = useSessionStatus() === "AUTHENTICATED";
   const shows = useFavoritesStoreShows();
@@ -35,7 +36,6 @@ export function usePresenter() {
   const statusMessage = getStatusMessage(status, totalElements);
 
   function handleHomeClick() {
-    const { pathname, search } = window.location;
     if (pathname === "/") return;
     navigate({ pathname: "/", search });
   }

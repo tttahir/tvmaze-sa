@@ -3,7 +3,7 @@ import type {
   FavoritesResponse,
 } from "@tvmaze-sa/types/favorites";
 import { favoritesStore } from "store/favorites.js";
-import { paginateShows } from "tasks/paginateShows.js";
+import { paginateShows } from "utils/paginateShows.js";
 
 export function getFavorites(
   email: string,

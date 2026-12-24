@@ -28,4 +28,4 @@ dist-ssr
 .env
 /.deploy/
 /app-release.tar.gz
-conspects/
+data/

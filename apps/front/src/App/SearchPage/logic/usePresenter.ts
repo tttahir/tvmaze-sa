@@ -44,16 +44,19 @@ export function usePresenter() {
     loadShows(readSearchParams(params));
   }
 
+  const hasShows = shows.length > 0;
   const statusMessage = getStatusMessage(
     isLoading,
     hasSearched,
     error,
     totalShows,
+    hasShows,
   );
 
   return {
     isLoading,
-    isShowListVisible: isLoading || shows.length > 0,
+    isShowListVisible: isLoading || hasShows,
+    isPaginationVisible: hasShows && totalPages > 1,
     errorMessage: error ? errorMessages[error] : "",
     statusMessage,
     shows,

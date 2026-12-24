@@ -55,20 +55,22 @@ test("filters before pagination and preserves all available genres", async (cont
   assert.equal(server.requests[0].searchParams.has("size"), false);
 });
 
-test("clamps pages beyond the results and handles unmatched genres", async (context) => {
+test("returns empty pages beyond the results and for unmatched genres", async (context) => {
   const server = await createServers(context);
-  const last = await server.search("query=boundaries&page=999");
-  assert.equal(last.pagination.page, 3);
-  assert.deepEqual(
-    last.items.map(({ id }) => id),
-    [7],
-  );
+  const outOfRange = await server.search("query=boundaries&genre=Drama&page=3");
+  assert.deepEqual(outOfRange.items, []);
+  assert.deepEqual(outOfRange.pagination, {
+    page: 3,
+    size: 3,
+    totalElements: 4,
+    totalPages: 2,
+  });
 
   const empty = await server.search("query=boundaries&genre=Unknown&page=2");
   assert.deepEqual(empty.items, []);
   assert.equal(empty.pagination.totalElements, 0);
   assert.equal(empty.pagination.totalPages, 0);
-  assert.equal(empty.pagination.page, 1);
+  assert.equal(empty.pagination.page, 2);
 });
 
 test("rejects invalid pagination and genre before contacting TVmaze", async (context) => {

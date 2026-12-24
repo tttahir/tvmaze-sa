@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { FeatureFlags } from "@tvmaze-sa/types/featureFlags";
+import type { ServerMessage } from "@tvmaze-sa/types/serverMessages";
+import { publishServerMessage } from "lib/serverMessages/index.js";
 import { featureFlagsStore } from "store/featureFlags.js";
 import { connectEventStream } from "./fixtures/connectEventStream.ts";
 import { createServers } from "./fixtures/createServers.ts";
@@ -28,6 +30,14 @@ test(
 
     assert.deepEqual(await first.nextMessage(), message(initialFlags));
     assert.deepEqual(await second.nextMessage(), message(initialFlags));
+
+    const incompleteMessages: unknown[] = [
+      { payload: initialFlags },
+      { type: "FEATURE_FLAGS_UPDATED" },
+    ];
+    for (const incompleteMessage of incompleteMessages) {
+      publishServerMessage(incompleteMessage as ServerMessage);
+    }
 
     const enableCards = () =>
       server.apiRequest("/feature-flags/isNewShowCardsEnabled?isEnabled=true");

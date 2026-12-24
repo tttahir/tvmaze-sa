@@ -3,9 +3,9 @@ import type {
   SearchShowsResponse,
 } from "@tvmaze-sa/types/shows";
 import { getShows } from "lib/tvMaze/index.js";
-import { paginateShows } from "tasks/paginateShows.js";
 import { favoritesStore } from "store/favorites.js";
 import type { TaskResult } from "tasks/TaskResult.js";
+import { paginateShows } from "utils/paginateShows.js";
 
 type SearchShowsResult = TaskResult<
   SearchShowsResponse,

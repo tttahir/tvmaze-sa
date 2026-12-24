@@ -23,6 +23,7 @@ export function openServerMessageStream(
   };
 
   const sendMessage = (message: ServerMessage): void => {
+    if (message.type === undefined || message.payload === undefined) return;
     send("data: " + JSON.stringify(message) + "\n\n");
   };
 

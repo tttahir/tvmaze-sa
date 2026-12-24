@@ -1,11 +1,18 @@
 # Инструкции проекта
 
+## Изменения кода
+
+При исправлении багов, добавлении функциональности, рефакторинге и ревью
+применяй скилл [agents-guidlines](.agents/skills/agents-guidlines/SKILL.md),
+когда нужно уточнить ожидаемое поведение, удержать изменения в рамках задачи
+или заранее определить, как проверить результат.
+
 ## Архитектура
 
 При разработке, рефакторинге и ревью React-компонентов и бизнес-логики,
 изменении Presenter, задач (`tasks`) и структуры файлов используй скилл
 [architecture](.agents/skills/architecture/SKILL.md).
-В нём собраны правила первых четырёх уроков Simple Architecture.
+В нём собраны правила первых пяти уроков Simple Architecture.
 
 Presenter используется только в клиентских приложениях. В BFF обработчики
 маршрутов проверяют HTTP-параметры, вызывают tasks и формируют HTTP-ответы;
@@ -50,23 +57,6 @@ Presenter используется только в клиентских прил
 ## Вызовы функций
 
 Вызывай функции без оператора `void`, например `revalidate()`.
-
-## Именование
-
-Следуй правилам из
-[api-and-interface-design — «5. Predictable Naming»](https://github.com/addyosmani/agent-skills/blob/main/skills/api-and-interface-design/SKILL.md#5-predictable-naming):
-
-- REST-эндпоинты называй существительными во множественном числе, без глаголов:
-  `GET /api/tasks`, `POST /api/tasks`.
-- Для query-параметров используй `camelCase`: `sortBy`, `pageSize`.
-- Для полей ответов используй `camelCase`: `createdAt`, `updatedAt`, `taskId`.
-- Булевые переменные, поля объектов и пропсы называй с префиксами `is`, `has`
-  или `can`: `isLoading`, `isComplete`, `hasAttachments`, `canEdit`.
-  Используй `is` для состояния или свойства, `has` для наличия, `can` для
-  возможности или разрешения.
-  Исключение: для пропса загрузки `Button` и соответствующей локальной
-  переменной используй `loading` вместо `isLoading`.
-- Для значений перечислений используй `UPPER_SNAKE_CASE`: `IN_PROGRESS`, `COMPLETED`.
 
 ## UI-компоненты и иконки
 

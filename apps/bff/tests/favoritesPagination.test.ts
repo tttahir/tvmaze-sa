@@ -30,7 +30,7 @@ test("paginates newest favorites first and marks each show as favorite", async (
 
   await server.apiRequest("/favorites/7", { method: "PUT" });
   const last = (await (
-    await server.apiRequest("/favorites?page=999")
+    await server.apiRequest("/favorites?page=2")
   ).json()) as FavoritesResponse;
   assert.deepEqual(
     last.items.map(({ id }) => id),
@@ -47,12 +47,13 @@ test("paginates newest favorites first and marks each show as favorite", async (
   const afterRemoval = (await (
     await server.apiRequest("/favorites?page=2")
   ).json()) as FavoritesResponse;
-  assert.equal(afterRemoval.pagination.page, 1);
-  assert.equal(afterRemoval.pagination.totalPages, 1);
-  assert.deepEqual(
-    afterRemoval.items.map(({ id }) => id),
-    [6, 3, 1],
-  );
+  assert.deepEqual(afterRemoval.items, []);
+  assert.deepEqual(afterRemoval.pagination, {
+    page: 2,
+    size: 3,
+    totalElements: 3,
+    totalPages: 1,
+  });
 
   await server.apiRequest("/favorites/7", { method: "PUT" });
   const afterReadd = (await (

@@ -5,11 +5,14 @@ export function getStatusMessage(
   hasSearched: boolean,
   error: SearchShowsError | null,
   totalShows: number,
+  hasShows: boolean,
 ) {
   if (!isLoading && hasSearched && error === null) {
+    if (hasShows) return `Найдено шоу: ${totalShows}`;
+
     return totalShows === 0
       ? "Ничего не найдено. Попробуйте другое название."
-      : `Найдено шоу: ${totalShows}`;
+      : "Ничего не найдено.";
   }
 
   return "";

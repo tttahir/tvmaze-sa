@@ -31,7 +31,8 @@ export function usePresenter() {
   }, [isAuthenticated, revalidate]);
 
   const isLoading = status === "LOADING";
-  const statusMessage = getStatusMessage(status, totalElements);
+  const hasShows = shows.length > 0;
+  const statusMessage = getStatusMessage(status, totalElements, hasShows);
 
   function handleHomeClick() {
     if (pathname === "/") return;
@@ -43,7 +44,8 @@ export function usePresenter() {
     page,
     totalPages,
     isLoading,
-    isShowListVisible: isLoading || shows.length > 0,
+    isShowListVisible: isLoading || hasShows,
+    isPaginationVisible: hasShows && totalPages > 1,
     errorMessage: status === "ERROR" ? "Не удалось загрузить избранное." : null,
     statusMessage,
     handlePageChange: loadFavoritesPage,

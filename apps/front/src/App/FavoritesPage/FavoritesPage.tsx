@@ -12,6 +12,7 @@ export function FavoritesPage() {
     totalPages,
     isLoading,
     isShowListVisible,
+    isPaginationVisible,
     errorMessage,
     statusMessage,
     handlePageChange,
@@ -25,7 +26,7 @@ export function FavoritesPage() {
       {statusMessage && <Message>{statusMessage}</Message>}
       {errorMessage && <Message type="error">{errorMessage}</Message>}
       {isShowListVisible && <ShowList shows={shows} isLoading={isLoading} />}
-      {totalPages > 1 && (
+      {isPaginationVisible && (
         <Pagination
           page={page}
           totalPages={totalPages}

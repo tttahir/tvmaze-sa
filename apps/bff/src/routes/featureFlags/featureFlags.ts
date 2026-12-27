@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { sendErrorResponse } from "../logic/sendErrorResponse.ts";
+import { sendErrorResponse } from "../logic/utils/sendErrorResponse.ts";
 import { setFeatureFlag } from "./logic/tasks/setFeatureFlag.ts";
 
 export const featureFlagsRouter = Router();

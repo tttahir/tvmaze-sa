@@ -2,9 +2,9 @@ import { Router } from "express";
 import { addFavorite } from "./logic/tasks/addFavorite.ts";
 import { getFavorites } from "./logic/tasks/getFavorites.ts";
 import { removeFavorite } from "./logic/tasks/removeFavorite.ts";
-import { parsePaginationParams } from "../logic/parsePaginationParams.ts";
-import { sendErrorResponse } from "../logic/sendErrorResponse.ts";
-import { readSessionId } from "../logic/sessionCookie.ts";
+import { parsePaginationParams } from "../logic/utils/parsePaginationParams.ts";
+import { sendErrorResponse } from "../logic/utils/sendErrorResponse.ts";
+import { readSessionId } from "../logic/utils/sessionCookie.ts";
 import { getSession } from "tasks/getSession.js";
 
 export const favoritesRouter = Router();

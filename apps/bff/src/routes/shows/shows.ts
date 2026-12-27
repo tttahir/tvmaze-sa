@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { parseSearchParams } from "./logic/parseSearchParams.ts";
-import { ParamsError } from "../logic/parsePaginationParams.ts";
-import { sendErrorResponse } from "../logic/sendErrorResponse.ts";
+import { parseSearchParams } from "./logic/utils/parseSearchParams.ts";
+import { ParamsError } from "../logic/utils/parsePaginationParams.ts";
+import { sendErrorResponse } from "../logic/utils/sendErrorResponse.ts";
 import { searchShows } from "./logic/tasks/searchShows.ts";
-import { readSessionId } from "../logic/sessionCookie.ts";
+import { readSessionId } from "../logic/utils/sessionCookie.ts";
 import { getSession } from "tasks/getSession.js";
 
 export const showsRouter = Router();

@@ -3,7 +3,7 @@ import type { SearchShowsParams } from "@tvmaze-sa/types/shows";
 import {
   ParamsError,
   parsePaginationParams,
-} from "routes/logic/parsePaginationParams.js";
+} from "routes/logic/utils/parsePaginationParams.js";
 
 export function parseSearchParams(
   searchParams: Request["query"],

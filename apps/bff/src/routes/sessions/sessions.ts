@@ -1,15 +1,16 @@
 import { json, Router } from "express";
-import { sendErrorResponse } from "../logic/sendErrorResponse.ts";
-import { parseEmail } from "./logic/parseEmail.ts";
+import type { NextFunction, Request, Response } from "express";
+import { sendErrorResponse } from "../logic/utils/sendErrorResponse.ts";
+import { parseEmail } from "./logic/utils/parseEmail.ts";
 import {
   SESSION_COOKIE_NAME,
   getSessionCookieOptions,
   readSessionId,
-} from "../logic/sessionCookie.ts";
+} from "../logic/utils/sessionCookie.ts";
 import { createSession } from "./logic/tasks/createSession.ts";
 import { getSession } from "tasks/getSession.js";
 import { deleteSession } from "./logic/tasks/deleteSession.ts";
-import { handleSessionError } from "./logic/handleSessionError.ts";
+import { getSessionErrorCode } from "./logic/utils/getSessionErrorCode.ts";
 
 // По решению проекта POST /api/sessions/login и POST /api/sessions/logout —
 // согласованное исключение из REST-именования в AGENTS.md.
@@ -58,4 +59,13 @@ sessionsRouter.post("/logout", (request, response) => {
   response.status(204).end();
 });
 
-sessionsRouter.use(handleSessionError);
+sessionsRouter.use(
+  (
+    error: unknown,
+    _request: Request,
+    response: Response,
+    _next: NextFunction,
+  ) => {
+    sendErrorResponse(response, getSessionErrorCode(error));
+  },
+);
